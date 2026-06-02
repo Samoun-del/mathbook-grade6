@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>កម្មវិធីប្រមាណវិធីលើប្រភាគ ថ្នាក់ទី៦</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;600;700&family=Koh+Santepheap:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Kantumruy Pro', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+    }
+    .khmer-title {
+      font-family: 'Koh Santepheap', serif;
+    }
+    /* GORGEOUS VERTICAL FRACTIONS STYLE (Traditional Blackboard Look) */
+    .fraction {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      padding: 0 4px;
+    }
+    .num {
+      font-size: 0.9em;
+      padding-bottom: 2px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .den {
+      font-size: 0.9em;
+      border-top: 2px solid currentColor; /* Automatically matches parent text color */
+      padding-top: 2px;
+      width: 100%;
+      text-align: center;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-12">
+
+  <!-- Header Banner (Edu Blue Theme & customized for Teacher Mech Samoun) -->
+  <header class="bg-gradient-to-r from-blue-900 via-blue-800 to-slate-900 text-white py-6 px-4 shadow-xl text-center relative overflow-hidden">
+    <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:20px_20px]"></div>
+    <div class="relative z-10 max-w-4xl mx-auto">
+      <div class="inline-block bg-yellow-400 text-blue-950 font-bold px-4 py-1 rounded-full text-xs md:text-sm mb-2 tracking-wide uppercase shadow">
+        🎓 ឧបករណ៍ជំនួយការបង្រៀនរបស់ លោកគ្រូ មិច សំអូន
+      </div>
+      <h1 class="khmer-title text-3xl md:text-5xl font-bold text-yellow-300 drop-shadow-lg">គណិតវិទ្យា || ថ្នាក់ទី៦</h1>
+      <p class="text-xs md:text-base text-blue-100 mt-2 font-semibold">មេរៀនទី ១០៖ វិធីបូក វិធីដក វិធីគុណ និងវិធីចែកប្រភាគ (២ ឬ ៣ ប្រភាគ)</p>
+      <p class="text-[11px] md:text-xs text-yellow-300/90 mt-1 font-bold tracking-wider">រៀបចំ និងបង្រៀនដោយ៖ លោកគ្រូ មិច សំអូន</p>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-6xl mx-auto px-4 mt-6">
+    
+    <!-- Tab Navigation (5 Columns Responsive Grid) -->
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-2 mb-6">
+      <button onclick="switchTab('add')" id="tab-add" class="tab-btn py-2.5 px-1 rounded-2xl font-bold text-xs md:text-sm shadow bg-white text-gray-700">
+        <span>➕</span>
+        <span>វិធីបូកប្រភាគ</span>
+      </button>
+      
+      <button onclick="switchTab('sub')" id="tab-sub" class="tab-btn py-2.5 px-1 rounded-2xl font-bold text-xs md:text-sm shadow bg-white text-gray-700">
+        <span>➖</span>
+        <span>វិធីដកប្រភាគ</span>
+      </button>
+
+      <button onclick="switchTab('mul')" id="tab-mul" class="tab-btn py-2.5 px-1 rounded-2xl font-bold text-xs md:text-sm shadow bg-white text-gray-700">
+        <span>✖️</span>
+        <span>វិធីគុណប្រភាគ</span>
+      </button>
+
+      <button onclick="switchTab('div')" id="tab-div" class="tab-btn py-2.5 px-1 rounded-2xl font-bold text-xs md:text-sm shadow bg-white text-gray-700">
+        <span>➗</span>
+        <span>វិធីចែកប្រភាគ</span>
+      </button>
+      
+      <button onclick="switchTab('theory')" id="tab-theory" class="tab-btn col-span-2 md:col-span-1 py-2.5 px-1 rounded-2xl font-bold text-xs md:text-sm shadow bg-white text-gray-700">
+        <span>📖</span>
+        <span>វិធាន និងច្បាប់</span>
+      </button>
+    </div>
+
+    <!-- MAIN GRID -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- ================= LEFT COLUMN: INPUTS ================= -->
+      <section class="lg:col-span-5 bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-xl border border-white/25 flex flex-col justify-between">
+        
+        <div class="space-y-4">
+          <!-- Fraction Count Switcher (Only visible for Add & Sub tabs) -->
+          <div id="fraction-count-container" class="bg-slate-50 border border-slate-100 rounded-2xl p-4 shadow-sm">
+            <div class="flex items-center gap-2 mb-3 text-slate-800 font-extrabold text-xs md:text-sm">
+              <span class="text-blue-600 text-base">🔢</span>
+              <span>ចំនួនប្រភាគគណនា (Fractions Count)</span>
+            </div>
+            <div class="bg-slate-200/50 p-1 rounded-2xl flex gap-1 relative border border-slate-200">
+              <button onclick="setFractionCount(2)" id="btn-count-2" class="flex-1 py-2.5 rounded-xl text-center text-xs md:text-sm font-extrabold transition-all duration-300 shadow bg-blue-600 text-white">
+                ២ ប្រភាគ
+              </button>
+              <button onclick="setFractionCount(3)" id="btn-count-3" class="flex-1 py-2.5 rounded-xl text-center text-xs md:text-sm font-extrabold transition-all duration-300 text-slate-500 hover:text-slate-800">
+                ៣ ប្រភាគ
+              </button>
+            </div>
+          </div>
+
+          <h2 class="text-base font-bold text-gray-800 flex items-center gap-2 border-b pb-2">
+            <span class="text-blue-700">✍️</span> បញ្ចូលប្រភាគចង់គណនា
+          </h2>
+
+          <div id="fraction-inputs-area" class="space-y-6 pt-2">
+            <!-- Dynamically populated via JS depending on fractionCount (2 or 3) -->
+          </div>
+        </div>
+
+        <!-- Calculate Buttons (Tighter Spacing mt-3.5 and pt-3) -->
+        <div class="mt-3.5 pt-3 border-t border-gray-100">
+          <button onclick="calculateFraction()" class="w-full bg-gradient-to-r from-blue-700 to-blue-800 hover:from-blue-800 hover:to-blue-900 text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+            <span>🚀</span> គណនា និង បង្ហាញការសម្រួល
+          </button>
+          <button onclick="resetInputs()" class="w-full mt-2 bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold py-2 px-6 rounded-xl text-xs transition-colors">
+            កំណត់ឡើងវិញ
+          </button>
+        </div>
+
+      </section>
+
+      <!-- ================= RIGHT COLUMN: VISUALIZER & CALCULATIONS ================= -->
+      <section class="lg:col-span-7 flex flex-col gap-6">
+        
+        <!-- Live Animation Box (Fraction Visualizer) -->
+        <div class="bg-white rounded-3xl p-6 shadow-xl border border-gray-100 relative overflow-hidden">
+          <h2 class="text-sm md:text-base font-bold text-gray-800 flex items-center gap-2 mb-4">
+            <span>📊</span> រូបភាពតំណាងប្រភាគពន្យល់មេរៀន
+          </h2>
+
+          <div class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 min-h-[160px] flex flex-col gap-4 justify-center">
+            
+            <!-- Fraction 1 Visual Rows -->
+            <div class="space-y-1">
+              <span class="text-xs font-bold text-blue-800 flex items-center gap-1" id="vis-label-f1">ប្រភាគទី១៖ </span>
+              <div class="flex h-5 w-full bg-gray-200 rounded-md overflow-hidden border border-gray-300" id="vis-bar-f1">
+                <!-- Inner parts will be appended here -->
+              </div>
+            </div>
+
+            <!-- Fraction 2 Visual Rows -->
+            <div class="space-y-1">
+              <span class="text-xs font-bold text-emerald-800 flex items-center gap-1" id="vis-label-f2">ប្រភាគទី២៖ </span>
+              <div class="flex h-5 w-full bg-gray-200 rounded-md overflow-hidden border border-gray-300" id="vis-bar-f2">
+                <!-- Inner parts will be appended here -->
+              </div>
+            </div>
+
+            <!-- Fraction 3 Visual Rows (Orange/Amber Color Theme!) -->
+            <div class="space-y-1 hidden" id="vis-container-f3">
+              <span class="text-xs font-bold text-amber-800 flex items-center gap-1" id="vis-label-f3">ប្រភាគទី៣៖ </span>
+              <div class="flex h-5 w-full bg-gray-200 rounded-md overflow-hidden border border-gray-300" id="vis-bar-f3">
+                <!-- Inner parts will be appended here -->
+              </div>
+            </div>
+
+            <!-- Result Visual Rows (Purple Color Theme) -->
+            <div class="space-y-1 border-t border-slate-200 pt-3 hidden" id="vis-result-container">
+              <span class="text-xs font-bold text-violet-800 flex items-center gap-1" id="vis-label-res">ប្រភាគលទ្ធផលសម្រួលរួច៖ </span>
+              <div class="flex flex-col gap-1.5" id="vis-bar-res-container">
+                <!-- Inner parts will be appended here dynamically -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Solutions & Step-by-Step Worksheet Card (Corrected spelling for title) [1] -->
+        <div class="bg-white rounded-3xl p-6 shadow-xl border border-gray-100 flex-1">
+          <h2 class="text-sm md:text-base font-bold text-gray-800 mb-3 border-b pb-2 flex items-center gap-2">
+            <span>📝</span> ស្វែងយល់ពីជំហានដោះស្រាយលម្អិត
+          </h2>
+          
+          <div id="solution-box" class="space-y-4 text-xs md:text-sm text-gray-700 leading-relaxed">
+            <p class="text-gray-400 text-center py-6">សូមបញ្ចូលប្រភាគនៅខាងឆ្វេង រួចចុចប៊ូតុង <strong class="text-blue-800">"គណនា និង បង្ហាញការសម្រួល"</strong> ដើម្បីទស្សនាដំណោះស្រាយលម្អិតទីនេះ。</p>
+          </div>
+        </div>
+
+        <!-- Saved History Card (New Data Storage Section Below Solutions!) [1] -->
+        <div class="bg-white rounded-3xl p-6 shadow-xl border border-gray-100">
+          <div class="flex justify-between items-center border-b pb-2.5 mb-3">
+            <h2 class="text-sm md:text-base font-bold text-gray-800 flex items-center gap-2">
+              <span>📋</span> ប្រវត្តិលំហាត់ដែលបានរក្សាទុក (Saved History)
+            </h2>
+            <button onclick="clearAllHistory()" id="btn-clear-all" class="text-xs text-red-600 hover:text-red-800 font-bold hidden">
+              លុបទាំងអស់
+            </button>
+          </div>
+          <div id="history-list" class="space-y-3">
+            <!-- Dynamic history rows will be appended here -->
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    let currentTab = 'add'; // 'add', 'sub', 'mul', 'div', 'theory'
+    let fractionCount = 2; // 2 or 3 fractions mode [1]
+    let savedHistory = []; // Data storage array [1]
+    
+    // Global result storage variables [1]
+    let currentSimpNum = null;
+    let currentSimpDen = null;
+
+    // HTML vertical fraction generator [1]
+    function makeFractionHTML(num, den) {
+      return '<span class="fraction">' +
+               '<span class="num">' + num + '</span>' +
+               '<span class="den">' + den + '</span>' +
+             '</span>';
+    }
+
+    // Math Utility functions
+    function gcd(x, y) {
+      x = Math.abs(x);
+      y = Math.abs(y);
+      while(y) {
+        var t = y;
+        y = x % y;
+        x = t;
+      }
+      return x;
+    }
+
+    function lcm(x, y) {
+      return (x * y) / gcd(x, y);
+    }
+
+    // DOM Ready hook
+    document.addEventListener('DOMContentLoaded', function() {
+      switchTab('add');
+      loadHistory(); // Load saved calculations on load! [1]
+    });
+
+    function setFractionCount(count) {
+      fractionCount = count;
+      
+      const btn2 = document.getElementById('btn-count-2');
+      const btn3 = document.getElementById('btn-count-3');
+
+      if (count === 2) {
+        btn2.className = "flex-1 py-2.5 rounded-xl text-center text-xs md:text-sm font-extrabold transition-all duration-300 shadow bg-blue-600 text-white";
+        btn3.className = "flex-1 py-2.5 rounded-xl text-center text-xs md:text-sm font-extrabold transition-all duration-300 text-slate-500 hover:text-slate-800";
+        document.getElementById('vis-container-f3').classList.add('hidden');
+      } else {
+        btn3.className = "flex-1 py-2.5 rounded-xl text-center text-xs md:text-sm font-extrabold transition-all duration-300 shadow bg-blue-600 text-white";
+        btn2.className = "flex-1 py-2.5 rounded-xl text-center text-xs md:text-sm font-extrabold transition-all duration-300 text-slate-500 hover:text-slate-800";
+        document.getElementById('vis-container-f3').classList.remove('hidden');
+      }
+
+      renderInputs();
+      resetRoadVisualizer();
+      
+      document.getElementById('solution-box').innerHTML = `
+        <p class="text-gray-400 text-center py-6">សូមបញ្ចូលប្រភាគនៅខាងឆ្វេង រួចចុចប៊ូតុង <strong class="text-blue-800">"គណនា និង បង្ហាញការសម្រួល"</strong> ដើម្បីទស្សនាដំណោះស្រាយលម្អិតទីនេះ。</p>
+      `;
+    }
+
+    function switchTab(tabName) {
+      currentTab = tabName;
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.className = "tab-btn py-2.5 px-1 rounded-2xl font-bold text-xs md:text-sm shadow bg-white text-gray-700 transition-all duration-300";
+      });
+
+      const activeBtn = document.getElementById('tab-' + tabName);
+      if (activeBtn) {
+        activeBtn.className = "tab-btn py-2.5 px-1 rounded-2xl font-bold text-xs md:text-sm shadow bg-blue-800 text-white scale-105 border-b-4 border-yellow-500 transition-all duration-300";
+      }
+
+      const countToggle = document.getElementById('fraction-count-container');
+      
+      if (tabName === 'mul' || tabName === 'div' || tabName === 'theory') {
+        if (countToggle) countToggle.classList.add('hidden');
+        fractionCount = 2;
+        document.getElementById('vis-container-f3').classList.add('hidden');
+      } else {
+        if (countToggle) countToggle.classList.remove('hidden');
+        setFractionCount(fractionCount);
+      }
+
+      document.getElementById('vis-result-container').classList.add('hidden');
+
+      if (tabName === 'theory') {
+        showTheory();
+      } else {
+        renderInputs();
+      }
+    }
+
+    // Central function to render input fields dynamically
+    function renderInputs() {
+      const opSign = currentTab === 'add' ? '+' : currentTab === 'sub' ? '-' : currentTab === 'mul' ? '×' : '÷';
+
+      if (fractionCount === 2) {
+        // Render 2 Fractions (Matches textbook example 2/5 + 3/4!) [1]
+        let dNum1 = 2, dDen1 = 5, dNum2 = 3, dDen2 = 4;
+        if (currentTab === 'sub') { dNum1 = 5; dDen1 = 6; dNum2 = 1; dDen2 = 4; }
+        else if (currentTab === 'mul') { dNum1 = 2; dDen1 = 3; dNum2 = 1; dDen2 = 2; }
+        else if (currentTab === 'div') { dNum1 = 2; dDen1 = 3; dNum2 = 4; dDen2 = 5; }
+
+        document.getElementById('fraction-inputs-area').innerHTML = 
+          '<div class="flex items-center justify-around bg-slate-50 p-4 rounded-2xl border border-slate-100">' +
+            '<!-- Fraction 1 -->' +
+            '<div class="flex flex-col items-center gap-2 w-20">' +
+              '<input type="number" id="frac1-num" value="' + dNum1 + '" class="w-16 p-2 text-center text-lg font-bold border-2 border-blue-200 rounded-xl focus:outline-none focus:border-blue-500">' +
+              '<div class="w-16 h-1 bg-slate-800 rounded"></div>' +
+              '<input type="number" id="frac1-den" value="' + dDen1 + '" class="w-16 p-2 text-center text-lg font-bold border-2 border-blue-200 rounded-xl focus:outline-none focus:border-blue-500">' +
+            '</div>' +
+            '<!-- Operator -->' +
+            '<div class="text-3xl font-extrabold text-blue-800" id="lbl-operator">' + opSign + '</div>' +
+            '<!-- Fraction 2 -->' +
+            '<div class="flex flex-col items-center gap-2 w-20">' +
+              '<input type="number" id="frac2-num" value="' + dNum2 + '" class="w-16 p-2 text-center text-lg font-bold border-2 border-blue-200 rounded-xl focus:outline-none focus:border-blue-500">' +
+              '<div class="w-16 h-1 bg-slate-800 rounded"></div>' +
+              '<input type="number" id="frac2-den" value="' + dDen2 + '" class="w-16 p-2 text-center text-lg font-bold border-2 border-blue-200 rounded-xl focus:outline-none focus:border-blue-500">' +
+            '</div>' +
+          '</div>';
+
+        updateVisualizer(dNum1, dDen1, dNum2, dDen2);
+      } else {
+        // Render 3 Fractions (Matches textbook example 1/5 + 3/10 + 6/20!) [1]
+        let dNum1 = 1, dDen1 = 5, dNum2 = 3, dDen2 = 10, dNum3 = 6, dDen3 = 20;
+        if (currentTab === 'sub') { dNum1 = 18; dDen1 = 20; dNum2 = 3; dDen2 = 20; dNum3 = 1; dDen3 = 20; }
+
+        document.getElementById('fraction-inputs-area').innerHTML = 
+          '<div class="flex items-center justify-around bg-slate-50 p-3 rounded-2xl border border-slate-100 flex-wrap gap-1">' +
+            '<!-- Fraction 1 -->' +
+            '<div class="flex flex-col items-center gap-1.5 w-14">' +
+              '<input type="number" id="frac1-num" value="' + dNum1 + '" class="w-12 p-1.5 text-center text-sm font-bold border border-blue-200 rounded-lg focus:outline-none">' +
+              '<div class="w-12 h-0.5 bg-slate-800 rounded"></div>' +
+              '<input type="number" id="frac1-den" value="' + dDen1 + '" class="w-12 p-1.5 text-center text-sm font-bold border border-blue-200 rounded-lg focus:outline-none">' +
+            '</div>' +
+            '<!-- Operator 1 -->' +
+            '<div class="text-xl font-extrabold text-blue-800">' + opSign + '</div>' +
+            '<!-- Fraction 2 -->' +
+            '<div class="flex flex-col items-center gap-1.5 w-14">' +
+              '<input type="number" id="frac2-num" value="' + dNum2 + '" class="w-12 p-1.5 text-center text-sm font-bold border border-blue-200 rounded-lg focus:outline-none">' +
+              '<div class="w-12 h-0.5 bg-slate-800 rounded"></div>' +
+              '<input type="number" id="frac2-den" value="' + dDen2 + '" class="w-12 p-1.5 text-center text-sm font-bold border border-blue-200 rounded-lg focus:outline-none">' +
+            '</div>' +
+            '<!-- Operator 2 -->' +
+            '<div class="text-xl font-extrabold text-blue-800">' + opSign + '</div>' +
+            '<!-- Fraction 3 -->' +
+            '<div class="flex flex-col items-center gap-1.5 w-14">' +
+              '<input type="number" id="frac3-num" value="' + dNum3 + '" class="w-12 p-1.5 text-center text-sm font-bold border border-blue-200 rounded-lg focus:outline-none">' +
+              '<div class="w-12 h-0.5 bg-slate-800 rounded"></div>' +
+              '<input type="number" id="frac3-den" value="' + dDen3 + '" class="w-12 p-1.5 text-center text-sm font-bold border border-blue-200 rounded-lg focus:outline-none">' +
+            '</div>' +
+          '</div>';
+
+        updateVisualizer(dNum1, dDen1, dNum2, dDen2, dNum3, dDen3);
+      }
+    }
+
+    // Render Textbook Theory Page [1]
+    function showTheory() {
+      const solBox = document.getElementById('solution-box');
+      solBox.innerHTML = 
+        '<div class="bg-blue-50/50 p-5 rounded-2xl border border-blue-100 space-y-4 text-slate-800">' +
+          '<h3 class="text-sm md:text-base font-bold text-blue-900 border-b pb-1.5 flex items-center gap-2">📖 វិធាន និងច្បាប់នៃប្រមាណវិធីលើប្រភាគ (ថ្នាក់ទី៦)</h3>' +
+          '<div class="space-y-4 text-xs md:text-sm font-semibold">' +
+            
+            // Addition Card (Exact Textbook Quote!) [1]
+            '<div class="border-l-4 border-blue-600 pl-3 py-1 bg-white/60 rounded-r-xl p-3 shadow-sm">' +
+              '<p class="text-blue-800 font-bold mb-1 flex items-center gap-1.5">➕ វិធីបូកប្រភាគ</p>' +
+              '<p class="text-slate-700 font-normal leading-relaxed">ដើម្បីបូកប្រភាគមានភាគបែងខុសគ្នា យើងត្រូវតម្រូវភាគបែងឱ្យដូចគ្នា រួចបូកភាគយកនិងភាគយក និងភាគបែងរក្សាទុកនៅដដែល  ។</p>' +
+            '</div>' +
+
+            // Subtraction Card (Exact Textbook Quote!) [1]
+            '<div class="border-l-4 border-blue-600 pl-3 py-1 bg-white/60 rounded-r-xl p-3 shadow-sm">' +
+              '<p class="text-blue-800 font-bold mb-1 flex items-center gap-1.5">➖ វិធីដកប្រភាគ</p>' +
+              '<p class="text-slate-700 font-normal leading-relaxed">ដើម្បីដកប្រភាគដែលមានភាគបែងខុសគ្នា គេត្រូវតម្រូវភាគបែងឱ្យដូចគ្នា រួចដកភាគយកនិងភាគយក និងភាគបែងរក្សាទុកនៅដដែល  ។</p>' +
+            '</div>' +
+
+            // Multiplication Card (Exact Textbook Quote!) [1]
+            '<div class="border-l-4 border-blue-600 pl-3 py-1 bg-white/60 rounded-r-xl p-3 shadow-sm">' +
+              '<p class="text-blue-800 font-bold mb-1 flex items-center gap-1.5">✖️ វិធីគុណប្រភាគ</p>' +
+              '<p class="text-slate-700 font-normal leading-relaxed">ដើម្បីគុណប្រភាគនិងប្រភាគ គេគុណ ភាគយកនឹងភាគយក ហើយភាគបែងគុណនឹងភាគបែង  ។</p>' +
+            '</div>' +
+
+            // Division Card (Exact Textbook Quote!) [1]
+            '<div class="border-l-4 border-blue-600 pl-3 py-1 bg-white/60 rounded-r-xl p-3 shadow-sm">' +
+              '<p class="text-blue-800 font-bold mb-1 flex items-center gap-1.5">➗ វិធីចែកប្រភាគ</p>' +
+              '<p class="text-slate-700 font-normal leading-relaxed">ដើម្បីចែកប្រភាគនឹងប្រភាគយើងត្រូវយកប្រភាគទី១ គុណនឹងចម្រាស់ប្រភាគទី២  ។</p>' +
+            '</div>' +
+
+          '</div>' +
+        '</div>';
+      
+      updateVisualizer(1, 2, 1, 3);
+    }
+
+    function updateVisualizer(n1, d1, n2, d2, n3, d3) {
+      const bar1 = document.getElementById('vis-bar-f1');
+      const bar2 = document.getElementById('vis-bar-f2');
+      const bar3 = document.getElementById('vis-bar-f3');
+      const label1 = document.getElementById('vis-label-f1');
+      const label2 = document.getElementById('vis-label-f2');
+      const label3 = document.getElementById('vis-label-f3');
+
+      if (!bar1 || !bar2) return;
+
+      label1.innerHTML = 'ប្រភាគទី១៖ ' + makeFractionHTML(n1, d1);
+      label2.innerHTML = 'ប្រភាគទី២៖ ' + makeFractionHTML(n2, d2);
+
+      // Clear old rows
+      bar1.innerHTML = "";
+      bar2.innerHTML = "";
+
+      // Append segments for Fraction 1 (Blue)
+      for (let i = 0; i < d1; i++) {
+        const seg = document.createElement('div');
+        seg.className = "flex-1 border-r border-white last:border-r-0 transition-all duration-500 h-full " + (i < n1 ? "bg-blue-600" : "bg-slate-200");
+        bar1.appendChild(seg);
+      }
+
+      // Append segments for Fraction 2 (Emerald)
+      for (let i = 0; i < d2; i++) {
+        const seg = document.createElement('div');
+        seg.className = "flex-1 border-r border-white last:border-r-0 transition-all duration-500 h-full " + (i < n2 ? "bg-emerald-600" : "bg-slate-200");
+        bar2.appendChild(seg);
+      }
+
+      // Append segments for Fraction 3 (Amber/Orange) [1]
+      if (fractionCount === 3 && bar3 && d3) {
+        label3.innerHTML = 'ប្រភាគទី៣៖ ' + makeFractionHTML(n3, d3);
+        bar3.innerHTML = "";
+        for (let i = 0; i < d3; i++) {
+          const seg = document.createElement('div');
+          seg.className = "flex-1 border-r border-white last:border-r-0 transition-all duration-500 h-full " + (i < n3 ? "bg-amber-600" : "bg-slate-200");
+          bar3.appendChild(seg);
+        }
+      }
+    }
+
+    // New Result Visualizer Logic [1]
+    function updateResultVisualizer(simpNum, simpDen) {
+      const resContainer = document.getElementById('vis-result-container');
+      const resBarContainer = document.getElementById('vis-bar-res-container');
+      const resLabel = document.getElementById('vis-label-res');
+
+      resContainer.classList.remove('hidden');
+      resBarContainer.innerHTML = "";
+      resLabel.innerHTML = 'ប្រភាគលទ្ធផលសម្រួលរួច៖ ' + makeFractionHTML(simpNum, simpDen);
+
+      if (simpNum === 0) {
+        const bar = document.createElement('div');
+        bar.className = "flex h-5 w-full bg-gray-200 rounded-md overflow-hidden border border-gray-300";
+        for (let i = 0; i < simpDen; i++) {
+          const seg = document.createElement('div');
+          seg.className = "flex-1 border-r border-white last:border-r-0 bg-slate-200";
+          bar.appendChild(seg);
+        }
+        resBarContainer.appendChild(bar);
+      } else if (simpNum <= simpDen) {
+        const bar = document.createElement('div');
+        bar.className = "flex h-5 w-full bg-gray-200 rounded-md overflow-hidden border border-gray-300";
+        for (let i = 0; i < simpDen; i++) {
+          const seg = document.createElement('div');
+          seg.className = "flex-1 border-r border-white last:border-r-0 h-full " + (i < simpNum ? "bg-violet-600" : "bg-slate-200");
+          bar.appendChild(seg);
+        }
+        resBarContainer.appendChild(bar);
+      } else {
+        const numBars = Math.ceil(simpNum / simpDen);
+        let remainingColored = simpNum;
+        
+        for (let b = 0; b < numBars; b++) {
+          const bar = document.createElement('div');
+          bar.className = "flex h-5 w-full bg-gray-200 rounded-md overflow-hidden border border-gray-300";
+          
+          for (let i = 0; i < simpDen; i++) {
+            const seg = document.createElement('div');
+            let isColored = false;
+            if (remainingColored > 0) {
+              isColored = true;
+              remainingColored--;
+            }
+            seg.className = "flex-1 border-r border-white last:border-r-0 h-full " + (isColored ? "bg-violet-600" : "bg-slate-200");
+            bar.appendChild(seg);
+          }
+          resBarContainer.appendChild(bar);
+        }
+      }
+    }
+
+    // ================= DATA STORAGE / SAVING LOGIC =================
+
+    function loadHistory() {
+      const stored = localStorage.getItem('fraction_history');
+      if (stored) {
+        savedHistory = JSON.parse(stored);
+      } else {
+        savedHistory = [];
+      }
+      renderHistoryTable();
+    }
+
+    function saveCurrentCalculation() {
+      const num1 = parseInt(document.getElementById('frac1-num').value);
+      const den1 = parseInt(document.getElementById('frac1-den').value);
+      const num2 = parseInt(document.getElementById('frac2-num').value);
+      const den2 = parseInt(document.getElementById('frac2-den').value);
+      let num3 = 0, den3 = 1;
+      if (fractionCount === 3) {
+        num3 = parseInt(document.getElementById('frac3-num').value);
+        den3 = parseInt(document.getElementById('frac3-den').value);
+      }
+
+      // Check if solved
+      const solBox = document.getElementById('solution-box');
+      if (solBox.innerHTML.includes('សូមបញ្ចូលប្រភាគ')) {
+        alert('សូមចុចគណនាលំហាត់ជាមុនសិន ទើបអាចរក្សាទុកបាន។');
+        return;
+      }
+
+      const newItem = {
+        id: Date.now(),
+        tab: currentTab,
+        count: fractionCount,
+        n1: num1, d1: den1,
+        n2: num2, d2: den2,
+        n3: num3, d3: den3,
+        res_n: currentSimpNum, // Save solved simplified result numerator [1]
+        res_d: currentSimpDen  // Save solved simplified result denominator [1]
+      };
+
+      savedHistory.push(newItem);
+      localStorage.setItem('fraction_history', JSON.stringify(savedHistory));
+      renderHistoryTable();
+    }
+
+    function deleteSavedItem(id) {
+      savedHistory = savedHistory.filter(x => x.id !== id);
+      localStorage.setItem('fraction_history', JSON.stringify(savedHistory));
+      renderHistoryTable();
+    }
+
+    function clearAllHistory() {
+      if (confirm("តើលោកគ្រូពិតជាចង់លុបប្រវត្តិលំហាត់ដែលបានរក្សាទុកទាំងអស់មែនទេ?")) {
+        savedHistory = [];
+        localStorage.removeItem('fraction_history');
+        renderHistoryTable();
+      }
+    }
+
+    function loadSavedItem(id) {
+      const item = savedHistory.find(x => x.id === id);
+      if (!item) return;
+
+      switchTab(item.tab);
+      setFractionCount(item.count);
+
+      document.getElementById('frac1-num').value = item.n1;
+      document.getElementById('frac1-den').value = item.d1;
+      document.getElementById('frac2-num').value = item.n2;
+      document.getElementById('frac2-den').value = item.d2;
+      if (item.count === 3) {
+        document.getElementById('frac3-num').value = item.n3;
+        document.getElementById('frac3-den').value = item.d3;
+      }
+
+      calculateFraction();
+    }
+
+    // Modified history table renderer to BEAUTIFULLY include the solved vertical fraction answer! [1]
+    function renderHistoryTable() {
+      const listContainer = document.getElementById('history-list');
+      const clearBtn = document.getElementById('btn-clear-all');
+
+      if (savedHistory.length === 0) {
+        listContainer.innerHTML = '<p class="text-gray-400 text-center py-4 text-xs">មិនទាន់មានទិន្នន័យរក្សាទុកឡើយ។</p>';
+        clearBtn.classList.add('hidden');
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+      listContainer.innerHTML = "";
+
+      for (let i = 0; i < savedHistory.length; i++) {
+        const item = savedHistory[i];
+        
+        const opSign = item.tab === 'add' ? ' + ' : item.tab === 'sub' ? ' - ' : item.tab === 'mul' ? ' × ' : ' ÷ ';
+        let opName = "";
+        if (item.tab === 'add') opName = "វិធីបូក";
+        else if (item.tab === 'sub') opName = "វិធីដក";
+        else if (item.tab === 'mul') opName = "វិធីគុណ";
+        else if (item.tab === 'div') opName = "វិធីចែក";
+
+        const countText = item.count === 3 ? " (៣ ប្រភាគ)" : " (២ ប្រភាគ)";
+
+        // Build vertical fraction representation of the equation
+        let equationHTML = makeFractionHTML(item.n1, item.d1) + opSign + makeFractionHTML(item.n2, item.d2);
+        if (item.count === 3) {
+          equationHTML += opSign + makeFractionHTML(item.n3, item.d3);
+        }
+
+        // Dynamically append the solved answer and mixed number if applicable! [1]
+        if (item.res_n !== undefined && item.res_d !== undefined) {
+          equationHTML += ' = ' + makeFractionHTML(item.res_n, item.res_d);
+          
+          if (item.res_n > item.res_d && item.res_d !== 1) {
+            const w = Math.floor(item.res_n / item.res_d);
+            const r = item.res_n % item.res_d;
+            if (r > 0) {
+              equationHTML += ' = ' + w + ' ' + makeFractionHTML(r, item.res_d);
+            } else {
+              equationHTML += ' = ' + w;
+            }
+          } else if (item.res_d === 1) {
+            equationHTML += ' = ' + item.res_n;
+          }
+        }
+
+        const row = document.createElement('div');
+        row.className = "flex items-center justify-between bg-slate-50 border border-slate-200/60 p-3 rounded-2xl shadow-sm hover:shadow-md transition-all gap-4";
+        
+        row.innerHTML = 
+          '<div class="flex flex-col gap-1">' +
+            '<span class="text-[10px] bg-blue-100 text-blue-800 font-extrabold px-2 py-0.5 rounded-full w-max">' + opName + countText + '</span>' +
+            '<div class="flex items-center gap-1.5 text-slate-800 font-bold mt-1 text-sm md:text-base">' +
+              '<span>លំហាត់៖ </span>' + equationHTML +
+            '</div>' +
+          '</div>' +
+          '<div class="flex gap-1.5">' +
+            '<button onclick="loadSavedItem(' + item.id + ')" class="bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-xl transition-all shadow-sm">មើលឡើងវិញ</button>' +
+            '<button onclick="deleteSavedItem(' + item.id + ')" class="bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-bold px-2.5 py-1.5 rounded-xl transition-all border border-red-200">លុប</button>' +
+          '</div>';
+
+        listContainer.appendChild(row);
+      }
+    }
+
+    // ================= CENTRAL CALCULATION CONTROLLERS =================
+
+    // Central calculation and layout rendering (Supports both 2 and 3 Fractions) [1]
+    function calculateFraction() {
+      if (currentTab === 'theory') {
+        alert("សូមចុចជ្រើសរើសផ្ទាំងគណនាណាមួយជាមុនសិន។");
+        return;
+      }
+
+      const num1 = parseInt(document.getElementById('frac1-num').value);
+      const den1 = parseInt(document.getElementById('frac1-den').value);
+      const num2 = parseInt(document.getElementById('frac2-num').value);
+      const den2 = parseInt(document.getElementById('frac2-den').value);
+
+      let num3 = 0, den3 = 1;
+      if (fractionCount === 3) {
+        num3 = parseInt(document.getElementById('frac3-num').value);
+        den3 = parseInt(document.getElementById('frac3-den').value);
+      }
+
+      const solBox = document.getElementById('solution-box');
+
+      // Input Validations
+      if (isNaN(num1) || isNaN(den1) || isNaN(num2) || isNaN(den2) || num1 < 0 || den1 <= 0 || num2 < 0 || den2 <= 0) {
+        solBox.innerHTML = '<span class="text-red-600 font-bold">⚠️ សូមបញ្ចូលភាគយក និងភាគបែងជាចំនួនគត់វិជ្ជមាន។</span>';
+        return;
+      }
+      if (fractionCount === 3 && (isNaN(num3) || isNaN(den3) || num3 < 0 || den3 <= 0)) {
+        solBox.innerHTML = '<span class="text-red-600 font-bold">⚠️ សូមបញ្ចូលភាគយក និងភាគបែងទី៣ ជាចំនួនគត់វិជ្ជមាន។</span>';
+        return;
+      }
+
+      if (den1 > 50 || den2 > 50 || (fractionCount === 3 && den3 > 50)) {
+        solBox.innerHTML = '<span class="text-red-600 font-bold">⚠️ ដើម្បីងាយស្រួលបង្ហាញរូបភាពពន្យល់សិស្សានុសិស្ស សូមបញ្ចូលភាគបែងត្រឹម ៥០ ចុះក្រោម។</span>';
+        return;
+      }
+
+      if (currentTab === 'div' && num2 === 0) {
+        solBox.innerHTML = '<span class="text-red-600 font-bold">⚠️ ភាគយកទី២ មិនអាចស្មើ ០ សម្រាប់ការចែកប្រភាគបានឡើយ។</span>';
+        return;
+      }
+
+      // Update basic visualizer
+      updateVisualizer(num1, den1, num2, den2, num3, den3);
+
+      let resultNum = 0;
+      let resultDen = 1;
+      let stepsHTML = "";
+      let signText = currentTab === 'add' ? ' + ' : ' - ';
+
+      const f1 = makeFractionHTML(num1, den1);
+      const f2 = makeFractionHTML(num2, den2);
+      const op = signText;
+
+      // ================= TWO FRACTIONS CALCULATION =================
+      if (fractionCount === 2) {
+        if (currentTab === 'add' || currentTab === 'sub') {
+          const commonDen = lcm(den1, den2);
+          const factor1 = commonDen / den1;
+          const factor2 = commonDen / den2;
+          const newNum1 = num1 * factor1;
+          const newNum2 = num2 * factor2;
+
+          if (currentTab === 'add') {
+            resultNum = newNum1 + newNum2;
+            resultDen = commonDen;
+          } else {
+            if (newNum1 < newNum2) {
+              solBox.innerHTML = 
+                '<div class="p-4 bg-yellow-50 rounded-2xl border border-yellow-100 text-yellow-800 font-semibold space-y-2">' +
+                  '<p class="text-red-600 font-bold">⚠️ ប្រភាគទី១ តូចជាងប្រភាគទី២៖</p>' +
+                  '<p class="text-xs md:text-sm font-normal text-slate-700 flex items-center wrap gap-1">សម្រាប់កម្រិតថ្នាក់ទី៦ លំហាត់ដកប្រភាគតម្រូវឱ្យប្រភាគទី១ ត្រូវតែមានតម្លៃធំជាង ឬស្មើប្រភាគទី២។ នាំឱ្យ ' + makeFractionHTML(newNum1, commonDen) + ' មិនអាចដកនឹង ' + makeFractionHTML(newNum2, commonDen) + ' បានឡើយ។ សូមកែតម្រូវភាគយកជាថ្មី។</p>' +
+                '</div>';
+              return;
+            }
+            resultNum = newNum1 - newNum2;
+            resultDen = commonDen;
+          }
+
+          // Format steps EXACTLY like MoEYS textbook Page 67 Example 1! [1]
+          stepsHTML += '<div class="space-y-3 font-semibold text-slate-700 text-xs md:text-sm">';
+          stepsHTML += '<p class="flex items-center gap-1.5 font-bold">👉 គណនា ' + f1 + op + f2 + ' = [ ]</p>';
+
+          if (den1 === den2) {
+            stepsHTML += '<p class="pl-4 text-slate-500 font-normal">វិធាន៖ បូក/ដកភាគយក និងភាគយក រក្សាភាគបែងរួមទុកដដែល</p>';
+            stepsHTML += '<div class="pl-4 flex items-center gap-1.5 font-bold text-red-600 text-sm md:text-base">' +
+                           f1 + op + f2 + ' = ' +
+                           makeFractionHTML(num1 + signText.trim() + ' ' + num2, den1) + ' = ' +
+                           makeFractionHTML(resultNum, resultDen) +
+                         '</div>';
+          } else {
+            stepsHTML += '<p class="pl-4">• តម្រូវភាគបែងរួមនៃប្រភាគ ' + f1 + ' ; ' + f2 + '</p>';
+            stepsHTML += '<p class="pl-4">ភាគបែងរួមតូចបំផុតនៃ ' + f1 + ' និង ' + f2 + ' គឺ <strong class="text-slate-900">' + commonDen + '</strong></p>';
+            
+            stepsHTML += '<div class="pl-8 flex flex-col gap-2 my-2">';
+            stepsHTML += '<div class="flex items-center gap-1.5">' + f1 + ' = ' + makeFractionHTML(num1 + ' × ' + factor1, den1 + ' × ' + factor1) + ' = ' + makeFractionHTML(newNum1, commonDen) + '</div>';
+            stepsHTML += '<div class="flex items-center gap-1.5">' + f2 + ' = ' + makeFractionHTML(num2 + ' × ' + factor2, den2 + ' × ' + factor2) + ' = ' + makeFractionHTML(newNum2, commonDen) + '</div>';
+            stepsHTML += '</div>';
+            
+            let calcLine = f1 + op + f2 + ' = ' + makeFractionHTML(newNum1, commonDen) + op + makeFractionHTML(newNum2, commonDen) + ' = ' + makeFractionHTML(newNum1 + signText.trim() + ' ' + newNum2, commonDen) + ' = ' + makeFractionHTML(resultNum, commonDen);
+            
+            const rGcd = gcd(resultNum, commonDen);
+            if (rGcd > 1) {
+              calcLine += ' = ' + makeFractionHTML(resultNum / rGcd, commonDen / rGcd);
+            }
+            
+            stepsHTML += '<div class="pl-4 flex items-center gap-1.5 font-bold text-red-600 text-sm md:text-base">ដូចនេះ៖ ' + calcLine + ' ។</div>';
+          }
+          stepsHTML += '</div>';
+        }
+
+        if (currentTab === 'mul') {
+          resultNum = num1 * num2;
+          resultDen = den1 * den2;
+
+          stepsHTML += '<div class="space-y-3 font-semibold text-slate-700 text-xs md:text-sm">';
+          stepsHTML += '<p class="flex items-center gap-1.5 font-bold">👉 គណនា ' + f1 + ' × ' + f2 + ' = [ ]</p>';
+          stepsHTML += '<p class="pl-4 text-slate-500 font-normal flex items-center wrap gap-1">វិធាន៖ ' + makeFractionHTML('a', 'b') + ' × ' + makeFractionHTML('c', 'd') + ' = ' + makeFractionHTML('a × c', 'b × d') + '</p>';
+          
+          let calcLine = f1 + ' × ' + f2 + ' = ' + makeFractionHTML(num1 + ' × ' + num2, den1 + ' × ' + den2) + ' = ' + makeFractionHTML(resultNum, resultDen);
+          const rGcd = gcd(resultNum, resultDen);
+          if (rGcd > 1) {
+            calcLine += ' = ' + makeFractionHTML(resultNum / rGcd, resultDen / rGcd);
+          }
+          
+          stepsHTML += '<div class="pl-4 flex items-center gap-1.5 font-bold text-red-600 text-sm md:text-base">ដូចនេះ៖ ' + calcLine + ' ។</div>';
+          stepsHTML += '</div>';
+        }
+
+        if (currentTab === 'div') {
+          resultNum = num1 * den2;
+          resultDen = den1 * num2;
+
+          stepsHTML += '<div class="space-y-3 font-semibold text-slate-700 text-xs md:text-sm">';
+          stepsHTML += '<p class="flex items-center gap-1.5 font-bold">👉 គណនា ' + f1 + ' ÷ ' + f2 + ' = [ ]</p>';
+          stepsHTML += '<p class="pl-4 text-slate-500 font-normal flex items-center wrap gap-1">វិធាន៖ ' + makeFractionHTML('a', 'b') + ' ÷ ' + makeFractionHTML('c', 'd') + ' = ' + makeFractionHTML('a', 'b') + ' × ' + makeFractionHTML('d', 'c') + '</p>';
+          
+          let calcLine = f1 + ' ÷ ' + f2 + ' = ' + f1 + ' × ' + makeFractionHTML(den2, num2) + ' = ' + makeFractionHTML(num1 + ' × ' + den2, den1 + ' × ' + num2) + ' = ' + makeFractionHTML(resultNum, resultDen);
+          const rGcd = gcd(resultNum, resultDen);
+          if (rGcd > 1) {
+            calcLine += ' = ' + makeFractionHTML(resultNum / rGcd, resultDen / rGcd);
+          }
+          
+          stepsHTML += '<div class="pl-4 flex items-center gap-1.5 font-bold text-red-600 text-sm md:text-base">ដូចនេះ៖ ' + calcLine + ' ។</div>';
+          stepsHTML += '</div>';
+        }
+      }
+
+      // ================= THREE FRACTIONS CALCULATION =================
+      else if (fractionCount === 3) {
+        const commonDen = lcm(lcm(den1, den2), den3);
+        const factor1 = commonDen / den1;
+        const factor2 = commonDen / den2;
+        const factor3 = commonDen / den3;
+
+        const newNum1 = num1 * factor1;
+        const newNum2 = num2 * factor2;
+        const newNum3 = num3 * factor3;
+
+        if (currentTab === 'add') {
+          resultNum = newNum1 + newNum2 + newNum3;
+          resultDen = commonDen;
+        } else {
+          // Subtraction [1]
+          if (newNum1 < newNum2) {
+            solBox.innerHTML = 
+              '<div class="p-4 bg-yellow-50 rounded-2xl border border-yellow-100 text-yellow-800 font-semibold space-y-2">' +
+                '<p class="text-red-600 font-bold">⚠️ ប្រភាគទី១ តូចជាងប្រភាគទី២៖</p>' +
+                '<p class="text-xs md:text-sm font-normal text-slate-700 flex items-center wrap gap-1">ចម្ងាយតម្រូវ៖ ' + makeFractionHTML(newNum1, commonDen) + ' មិនអាចដក ' + makeFractionHTML(newNum2, commonDen) + ' ឡើយ。</p>' +
+              '</div>';
+            return;
+          }
+          const tempNum = newNum1 - newNum2;
+          if (tempNum < newNum3) {
+            solBox.innerHTML = 
+              '<div class="p-4 bg-yellow-50 rounded-2xl border border-yellow-100 text-yellow-800 font-semibold space-y-2">' +
+                '<p class="text-red-600 font-bold">⚠️ ប្រភាគគណនាតូចជាងប្រភាគទី៣៖</p>' +
+                '<p class="text-xs md:text-sm font-normal text-slate-700 flex items-center wrap gap-1">ចម្ងាយតម្រូវ៖ ' + makeFractionHTML(tempNum, commonDen) + ' មិនអាចដក ' + makeFractionHTML(newNum3, commonDen) + ' ឡើយ。</p>' +
+              '</div>';
+            return;
+          }
+          resultNum = tempNum - newNum3;
+          resultDen = commonDen;
+        }
+
+        // Format steps EXACTLY like MoEYS textbook Page 67 Example 2! [1]
+        const f3 = makeFractionHTML(num3, den3);
+        
+        stepsHTML += '<div class="space-y-3 font-semibold text-slate-700 text-xs md:text-sm">';
+        stepsHTML += '<p class="flex items-center gap-1.5 font-bold">👉 គណនា ' + f1 + op + f2 + op + f3 + ' = [ ]</p>';
+
+        if (den1 === den2 && den2 === den3) {
+          stepsHTML += '<p class="pl-4 text-slate-500 font-normal">វិធាន៖ បូក/ដកភាគយកទាំងបី រក្សាភាគបែងរួមទុកដដែល</p>';
+          stepsHTML += '<div class="pl-4 flex items-center gap-1.5 font-bold text-red-600 text-sm md:text-base">' +
+                         f1 + op + f2 + op + f3 + ' = ' +
+                         makeFractionHTML(num1 + signText.trim() + ' ' + num2 + signText.trim() + ' ' + num3, den1) + ' = ' +
+                         makeFractionHTML(resultNum, resultDen) +
+                       '</div>';
+        } else {
+          stepsHTML += '<p class="pl-4">• តម្រូវភាគបែងរួមនៃប្រភាគ ' + f1 + ' ; ' + f2 + ' និង ' + f3 + '</p>';
+          stepsHTML += '<p class="pl-4">ភាគបែងរួមតូចបំផុតនៃ ' + f1 + ' ; ' + f2 + ' និង ' + f3 + ' គឺ <strong class="text-slate-900">' + commonDen + '</strong></p>';
+          
+          stepsHTML += '<div class="pl-8 flex flex-col gap-2 my-2">';
+          // Render multiplication steps selectively [1]
+          if (factor1 > 1) {
+            stepsHTML += '<div class="flex items-center gap-1.5">' + f1 + ' = ' + makeFractionHTML(num1 + ' × ' + factor1, den1 + ' × ' + factor1) + ' = ' + makeFractionHTML(newNum1, commonDen) + '</div>';
+          } else {
+            stepsHTML += '<div class="flex items-center gap-1.5">' + f1 + ' = ' + makeFractionHTML(num1, den1) + '</div>';
+          }
+          if (factor2 > 1) {
+            stepsHTML += '<div class="flex items-center gap-1.5">' + f2 + ' = ' + makeFractionHTML(num2 + ' × ' + factor2, den2 + ' × ' + factor2) + ' = ' + makeFractionHTML(newNum2, commonDen) + '</div>';
+          } else {
+            stepsHTML += '<div class="flex items-center gap-1.5">' + f2 + ' = ' + makeFractionHTML(num2, den2) + '</div>';
+          }
+          if (factor3 > 1) {
+            stepsHTML += '<div class="flex items-center gap-1.5">' + f3 + ' = ' + makeFractionHTML(num3 + ' × ' + factor3, den3 + ' × ' + factor3) + ' = ' + makeFractionHTML(newNum3, commonDen) + '</div>';
+          } else {
+            stepsHTML += '<div class="flex items-center gap-1.5">' + f3 + ' = ' + makeFractionHTML(num3, den3) + '</div>';
+          }
+          stepsHTML += '</div>';
+          
+          let calcLine = f1 + op + f2 + op + f3 + ' = ' + makeFractionHTML(newNum1, commonDen) + op + makeFractionHTML(newNum2, commonDen) + op + makeFractionHTML(newNum3, commonDen) + ' = ' + makeFractionHTML(newNum1 + signText.trim() + ' ' + newNum2 + signText.trim() + ' ' + newNum3, commonDen) + ' = ' + makeFractionHTML(resultNum, commonDen);
+          
+          const rGcd = gcd(resultNum, commonDen);
+          if (rGcd > 1) {
+            calcLine += ' = ' + makeFractionHTML(resultNum / rGcd, commonDen / rGcd);
+          }
+          
+          stepsHTML += '<div class="pl-4 flex items-center gap-1.5 font-bold text-red-600 text-sm md:text-base">ដូចនេះ៖ ' + calcLine + ' ។</div>';
+        }
+        stepsHTML += '</div>';
+      }
+
+      // Common Simplification Step [1]
+      const rGcd = gcd(resultNum, resultDen);
+      const simpNum = resultNum / rGcd;
+      const simpDen = resultDen / rGcd;
+
+      // Update Global Saved results variables so saveCurrentCalculation can use them [1]
+      currentSimpNum = simpNum;
+      currentSimpDen = simpDen;
+
+      // Update Result Visualizer
+      updateResultVisualizer(simpNum, simpDen);
+
+      // Conversion to Mixed Numbers (If improper fraction) [1]
+      let mixedNumHTML = "";
+      if (simpNum > simpDen && simpDen !== 1) {
+        const wholePart = Math.floor(simpNum / simpDen);
+        const remPart = simpNum % simpDen;
+        if (remPart > 0) {
+          mixedNumHTML = 
+            '<p class="font-bold text-blue-800 flex items-center gap-1.5 text-xs md:text-sm mt-3 border-t border-slate-100 pt-2">📌 ជំហានបន្ថែម៖ បំប្លែងទៅជាចំនួនចម្រុះ</p>' +
+            '<p class="pl-5 text-xs md:text-sm font-semibold text-slate-700 mt-1">បំបែកដោយការចែក៖ ' + simpNum + ' ÷ ' + simpDen + ' = ' + wholePart + ' នៅសល់សំណល់ ' + remPart + '</p>' +
+            '<div class="pl-5 text-base font-extrabold text-indigo-700 mt-1 flex items-center gap-1.5 wrap">លទ្ធផលចុងក្រោយ៖ ' +
+              '<span>' + wholePart + '</span>' + makeFractionHTML(remPart, simpDen) +
+            '</div>';
+        } else {
+          mixedNumHTML = 
+            '<p class="font-bold text-blue-800 flex items-center gap-1.5 text-xs md:text-sm mt-3 border-t border-slate-100 pt-2">📌 ជំហានបន្ថែម៖ សម្រួលទៅជាចំនួនគត់</p>' +
+            '<p class="pl-5 text-xs md:text-sm font-semibold text-slate-700 mt-1">ចែកដាច់៖ ' + simpNum + ' ÷ ' + simpDen + ' = ' + wholePart + '</p>' +
+            '<div class="pl-5 text-base font-extrabold text-indigo-700 mt-1 flex items-center gap-1.5 wrap">លទ្ធផលចុងក្រោយ៖ ' +
+              '<span>' + wholePart + '</span>' +
+            '</div>';
+        }
+      }
+
+      // Add a premium Save exercise button inside the solved card! [1]
+      const saveBtnHTML = 
+        '<div class="pt-3 border-t border-slate-100 flex justify-end">' +
+          '<button onclick="saveCurrentCalculation()" class="flex items-center gap-1.5 bg-blue-50 hover:bg-blue-100 text-blue-800 px-4 py-2 rounded-xl text-xs font-bold border border-blue-200 transition-colors shadow-sm">' +
+            '💾 រក្សាទុកលំហាត់នេះ' +
+          '</button>' +
+        '</div>';
+
+      // Core solution wrap [1]
+      let formulaHeaderLabel = "ដំណោះស្រាយគំរូ និងសម្រួលប្រភាគលទ្ធផល";
+      let countLabel = fractionCount === 3 ? " ៣ ប្រភាគ" : " ២ ប្រភាគ";
+      if (currentTab === 'add') formulaHeaderLabel = "ដំណោះស្រាយគំរូ វិធីបូក" + countLabel;
+      else if (currentTab === 'sub') formulaHeaderLabel = "ដំណោះស្រាយគំរូ វិធីដក" + countLabel;
+      else if (currentTab === 'mul') formulaHeaderLabel = "ដំណោះស្រាយគំរូ វិធីគុណប្រភាគ";
+      else if (currentTab === 'div') formulaHeaderLabel = "ដំណោះស្រាយគំរូ វិធីចែកប្រភាគ";
+
+      solBox.innerHTML = 
+        '<div class="bg-white rounded-2xl border border-gray-200 p-5 space-y-4 shadow-sm text-slate-800">' +
+          '<div class="bg-blue-800 text-yellow-300 text-xs font-bold py-1.5 px-3 rounded-lg text-center shadow">' +
+            formulaHeaderLabel +
+          '</div>' +
+          
+          '<div class="space-y-4 pt-2">' +
+            stepsHTML +
+            mixedNumHTML +
+            saveBtnHTML +
+          '</div>' +
+        '</div>';
+    }
+  </script>
+</body>
+</html>

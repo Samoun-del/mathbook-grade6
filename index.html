@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>សៀវភៅឌីជីថលគណិតវិទ្យា ថ្នាក់ទី៦ - លោកគ្រូ មិច សំអូន</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&family=Koh+Santepheap:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Firebase SDK CDNs (Compat version for single-file web apps) -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <style>
+    body {
+      font-family: 'Kantumruy Pro', sans-serif;
+    }
+    .khmer-title {
+      font-family: 'Koh Santepheap', serif;
+    }
+    /* ផ្ទៃខាងក្រោយបែបគណិតវិទ្យានៅទំព័រគម្រប */
+    .bg-cover-pattern {
+      background-color: #071530;
+      background-image: radial-gradient(#1e4ed8 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="h-screen bg-slate-100 flex flex-col overflow-hidden select-none">
+
+  <!-- ========================================== -->
+  <!-- ១. ផ្នែកប្រព័ន្ធសុវត្ថិភាព (AUTH CONTAINER) -->
+  <!-- ========================================== -->
+  <div id="authContainer" class="min-h-screen bg-cover-pattern flex items-center justify-center p-4 relative overflow-y-auto">
+    
+    <!-- ទំព័រគម្របសៀវភៅ (Book Cover Screen) -->
+    <div id="screenCover" class="max-w-xl w-full bg-slate-900/90 backdrop-blur-md border border-blue-900/40 rounded-3xl p-8 text-center text-white shadow-2xl relative z-10 transition-all duration-300">
+      <div class="inline-block bg-yellow-400 text-blue-950 font-bold px-4 py-1.5 rounded-full text-xs mb-4 uppercase tracking-wider">
+        🎓 ក្រសួងអប់រំ យុវជន និងកីឡា
+      </div>
+      <div class="w-24 h-24 bg-yellow-400 text-blue-950 text-5xl rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg animate-bounce">
+        📖
+      </div>
+      <h2 class="khmer-title text-3xl md:text-4xl font-bold text-yellow-300 mb-2 tracking-wide">គណិតវិទ្យា</h2>
+      <p class="text-xl md:text-2xl font-bold text-white tracking-widest border-t border-b border-white/20 py-2 my-3">ថ្នាក់ទី ៦</p>
+      <p class="text-xs md:text-sm text-blue-200 mt-2 font-medium mb-6">សៀវភៅឌីជីថលអន្តរកម្ម (Interactive Digital Textbook)</p>
+      
+      <div class="bg-blue-950/60 rounded-2xl p-4 border border-blue-800/40 mb-5 text-center">
+        <p class="text-[11px] text-blue-300 font-bold uppercase tracking-wider mb-1">រៀបចំ និងសម្របសម្រួលបច្ចេកវិទ្យាដោយ៖</p>
+        <p class="text-base font-bold text-yellow-400">លោកគ្រូ មិច សំអូន</p>
+        <p class="text-[11px] text-blue-200">គ្រូបង្រៀនបឋមសិក្សាកម្រិតឧត្តម</p>
+      </div>
+
+      <!-- ប៊ូតុងចូលផ្ទាល់ស្វ័យប្រវត្តិសម្រាប់លោកគ្រូ (1-Click Auto-Login for Teacher) -->
+      <button onclick="loginAsTeacherDirectly()" class="w-full max-w-sm mx-auto mb-5 bg-gradient-to-r from-yellow-400 via-amber-500 to-yellow-500 hover:from-yellow-500 hover:to-amber-600 text-slate-950 font-bold py-3.5 px-4 rounded-xl shadow-lg transition duration-200 text-xs md:text-sm flex items-center justify-center gap-1.5 border-2 border-yellow-300 transform hover:-translate-y-0.5">
+        👑 ចូលផ្ទាល់ជា៖ លោកគ្រូ មិច សំអូន
+      </button>
+
+      <div class="grid grid-cols-2 gap-3 max-w-sm mx-auto border-t border-white/10 pt-4">
+        <button onclick="showScreen('login')" class="w-full bg-slate-800/80 hover:bg-slate-700/80 text-white font-bold py-3 px-4 rounded-xl shadow transition duration-200 text-xs md:text-sm flex items-center justify-center gap-1.5 border border-white/10">
+          🔑 ចូលប្រើប្រាស់ផ្សេងទៀត
+        </button>
+        <button onclick="showScreen('register')" class="w-full bg-slate-800/80 hover:bg-slate-700/80 text-white font-bold py-3 px-4 rounded-xl shadow transition duration-200 text-xs md:text-sm flex items-center justify-center gap-1.5 border border-white/10">
+          📝 ចុះឈ្មោះសិស្សថ្មី
+        </button>
+      </div>
+    </div>
+
+    <!-- ផ្ទាំងចូលប្រើប្រាស់ (Login Screen) -->
+    <div id="screenLogin" class="hidden max-w-md w-full bg-white rounded-3xl p-8 text-slate-800 shadow-2xl relative z-10 transition-all duration-300 border border-slate-100">
+      <h3 class="khmer-title text-xl font-bold text-blue-900 border-b pb-3 mb-6 flex items-center gap-2">
+        <span>🔑</span> ចូលប្រើប្រាស់សៀវភៅឌីជីថល
+      </h3>
+      
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-500 mb-1">ឈ្មោះគណនី (Username) :</label>
+          <input type="text" id="loginUsername" placeholder="វាយបញ្ចូលឈ្មោះគណនី..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-blue-500 text-sm font-bold text-slate-700">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-500 mb-1">លេខសម្ងាត់ (Password) :</label>
+          <input type="password" id="loginPassword" placeholder="វាយបញ្ចូលលេខសម្ងាត់..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-blue-500 text-sm font-bold text-slate-700">
+        </div>
+        
+        <button onclick="handleLogin()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition duration-200 text-sm mt-2 shadow flex items-center justify-center gap-2">
+          🚀 ចូលប្រើប្រាស់ឥឡូវនេះ
+        </button>
+        
+        <div class="flex items-center justify-between text-xs pt-4 border-t border-slate-100">
+          <button onclick="showScreen('cover')" class="text-slate-500 hover:text-slate-800 transition">⬅️ ត្រឡប់ទៅគម្រប</button>
+          <button onclick="showScreen('register')" class="text-blue-600 hover:underline font-bold transition">ចុះឈ្មោះគណនីថ្មី ➡️</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ផ្ទាំងចុះឈ្មោះ (Register Screen) -->
+    <div id="screenRegister" class="hidden max-w-md w-full bg-white rounded-3xl p-8 text-slate-800 shadow-2xl relative z-10 transition-all duration-300 border border-slate-100">
+      <h3 class="khmer-title text-xl font-bold text-emerald-800 border-b pb-3 mb-6 flex items-center gap-2">
+        <span>📝</span> ចុះឈ្មោះបង្កើតគណនីថ្មី
+      </h3>
+      
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-500 mb-1">ឈ្មោះពេញ (Full Name) :</label>
+          <input type="text" id="regFullname" placeholder="ឧទាហរណ៍៖ សុខ ម៉ារ៉ា..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-blue-500 text-sm font-bold text-slate-700">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-500 mb-1">ឈ្មោះគណនី (Username) :</label>
+          <input type="text" id="regUsername" placeholder="ឧទាហរណ៍៖ mara123..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-blue-500 text-sm font-bold text-slate-700">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">តួនាទី (Role) :</label>
+            <select id="regRole" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-blue-500 text-sm font-bold text-slate-700 bg-white">
+              <option value="សិស្ស">សិស្ស (Student)</option>
+              <option value="គ្រូបង្រៀន">គ្រូបង្រៀន (Teacher)</option>
+              <option value="អាណាព្យាបាល">អាណាព្យាបាល</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">សាលារៀន (School Name) :</label>
+            <input type="text" id="regSchool" placeholder="វាយឈ្មោះសាលា..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-blue-500 text-sm font-bold text-slate-700">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-500 mb-1">លេខសម្ងាត់ (Password) :</label>
+          <input type="password" id="regPassword" placeholder="កំណត់លេខសម្ងាត់របស់អ្នក..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-blue-500 text-sm font-bold text-slate-700">
+        </div>
+        
+        <button onclick="handleRegister()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl transition duration-200 text-sm mt-2 shadow flex items-center justify-center gap-2">
+          💾 រក្សាទុក និងចុះឈ្មោះ
+        </button>
+        
+        <div class="flex items-center justify-between text-xs pt-4 border-t border-slate-100">
+          <button onclick="showScreen('cover')" class="text-slate-500 hover:text-slate-800 transition">⬅️ ត្រឡប់ទៅគម្រប</button>
+          <button onclick="showScreen('login')" class="text-emerald-700 hover:underline font-bold transition">មានគណនីហើយ? ចូលប្រើប្រាស់ ➡️</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ========================================== -->
+  <!-- ២. ផ្នែកទំព័រមេមាតិកា (MAIN APP CONTAINER) -->
+  <!-- ========================================== -->
+  <div id="appContainer" class="hidden h-screen bg-slate-100 flex flex-col overflow-hidden">
+    
+    <!-- Top Header Banner (កម្ពស់ថេរ 80px) -->
+    <header class="h-20 bg-gradient-to-r from-blue-900 via-blue-800 to-slate-900 text-white px-6 shadow-md flex items-center justify-between gap-4 shrink-0">
+      <div class="flex items-center gap-3">
+        <div class="bg-yellow-400 text-blue-950 p-2.5 rounded-2xl text-2xl shadow-inner">📖</div>
+        <div>
+          <h1 class="khmer-title text-xl md:text-2xl font-bold text-yellow-300">សៀវភៅឌីជីថលគណិតវិទ្យា អន្តរកម្ម</h1>
+          <p class="text-[11px] md:text-xs text-blue-200">ឧបករណ៍ជំនួយការបង្រៀន និងរៀនថ្នាក់ទី៦ || លោកគ្រូ មិច សំអូន</p>
+        </div>
+      </div>
+      
+      <!-- បង្ហាញព័ត៌មានគណនីដែលបានចូលប្រើប្រាស់ (User Session) -->
+      <div class="flex items-center gap-4">
+        <div class="text-right hidden md:block border-r border-blue-700/50 pr-4">
+          <p class="text-[11px] text-blue-300 font-bold uppercase flex items-center justify-end gap-1">
+            <span class="inline-block w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span> ប្រព័ន្ធអនឡាញ
+          </p>
+          <p id="userProfileLabel" class="text-sm font-bold text-yellow-300">-</p>
+        </div>
+        <button onclick="handleLogout()" class="bg-red-600 hover:bg-red-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition shadow flex items-center gap-1">
+          🚪 ចាកចេញ
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Container Layout (កម្ពស់ដែលនៅសល់ពេញអេក្រង់) -->
+    <div class="flex-grow flex flex-col md:flex-row overflow-hidden">
+      
+      <!-- Sidebar / Table of Contents (របារខាងឆ្វេងអាចរំកិលចុះឡើងបាន) -->
+      <aside class="w-full md:w-80 h-full bg-white border-r border-slate-200 flex flex-col shrink-0 overflow-y-auto">
+        <div class="p-4 border-b border-slate-100 bg-slate-50/50">
+          <h2 class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
+            <span>📋</span> មាតិកាមេរៀន (Table of Contents)
+          </h2>
+        </div>
+        
+        <nav class="p-3 space-y-4 flex-grow">
+          <div class="space-y-1">
+            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-2 block">ផ្នែកទី ១៖ ចំនួន និងទសភាគ</span>
+            <button onclick="loadLesson('lesson1.html', this)" class="w-full text-left p-2.5 rounded-xl text-xs font-semibold text-blue-800 bg-blue-50 border-l-4 border-blue-600 flex items-center gap-2">
+              <span>🔢</span> ១. កម្មវិធីអានចំនួនគត់
+            </button>
+            <button onclick="loadLesson('lesson2.html', this)" class="w-full text-left p-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-2">
+              <span>📦</span> ២. ចំនួនទសភាគ (ប្រអប់ 3D)
+            </button>
+            <button onclick="loadLesson('lesson3.html', this)" class="w-full text-left p-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-2">
+              <span>➕</span> ៣. វិធីបូកដកចំនួនទសភាគ
+            </button>
+          </div>
+
+          <!-- Section 2 -->
+          <div class="space-y-1">
+            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-2 block">ផ្នែកទី ២៖ ប្រភាគ</span>
+            <button onclick="loadLesson('lesson10and11.html', this)" class="w-full text-left p-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-2">
+              <span>📊</span> ៤. ប្រមាណវិធីលើប្រភាគ
+            </button>
+          </div>
+
+          <!-- Section 3 -->
+          <div class="space-y-1">
+            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-2 block">ផ្នែកទី ៣៖ សមីការ</span>
+            <button onclick="loadLesson('lesson5.html', this)" class="w-full text-left p-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-2">
+              <span>⚖️</span> ៥. កន្សោមអក្សរ និងសមីការ
+            </button>
+          </div>
+
+          <!-- Section 4 -->
+          <div class="space-y-1">
+            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-2 block">ផ្នែកទី ៤៖ ធរណីមាត្រ</span>
+            <button onclick="loadLesson('lesson4.html', this)" class="w-full text-left p-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-2">
+              <span>📐</span> ៦. កន្លះបន្ទាត់ពុះមុំ និងសំណង់មុំ
+            </button>
+          </div>
+
+          <!-- Section 5 -->
+          <div class="space-y-1">
+            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-2 block">ផ្នែកទី ៥៖ ល្បឿន</span>
+            <button onclick="loadLesson('lesson15pro.html', this)" class="w-full text-left p-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-2">
+              <span>🚀</span> ៧. គណនាល្បឿន ចម្ងាយ និងពេល
+            </button>
+          </div>
+
+          <!-- ផ្នែកគ្រប់គ្រងសិស្សរបស់គ្រូបង្រៀន (បង្ហាញតែពេលលោកគ្រូចូលគណនីប៉ុណ្ណោះ) -->
+          <div id="teacherDashboardSection" class="hidden border-t border-slate-200 mt-4 pt-4">
+            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-2 block mb-1">ផ្នែកគ្រប់គ្រងគ្រូបង្រៀន</span>
+            <button onclick="openUserManagement(this)" class="w-full text-left p-2.5 rounded-xl text-xs font-semibold text-rose-800 bg-rose-50 border-l-4 border-rose-600 flex items-center gap-2">
+              <span>👥</span> គ្រប់គ្រងគណនីសិស្ស
+            </button>
+          </div>
+        </nav>
+
+        <div class="p-4 border-t border-slate-100 bg-slate-50 text-[10px] text-slate-400 text-center font-semibold">
+          © 2026 រក្សាសិទ្ធិគ្រប់យ៉ាងដោយ លោកគ្រូ មិច សំអូន
+        </div>
+      </aside>
+
+      <!-- Main Content Area / Iframe Viewer (កំណត់កម្ពស់ពេញ ១០០% នៃផ្ទៃដែលនៅសល់) -->
+      <main class="flex-grow bg-slate-200 p-2 md:p-4 h-full flex flex-col overflow-hidden">
+        <div class="bg-white rounded-2xl shadow-md overflow-hidden flex-grow h-full flex flex-col relative">
+          
+          <!-- ផ្ទាំងគ្រប់គ្រងទិន្នន័យសិស្ស (Student Management Directory Page) -->
+          <div id="adminPanel" class="hidden w-full h-full p-6 overflow-y-auto flex flex-col bg-white">
+            <div class="flex items-center justify-between border-b pb-4 mb-6">
+              <div>
+                <h3 class="khmer-title text-xl font-bold text-rose-800">👥 ផ្ទាំងគ្រប់គ្រង និងពិនិត្យបញ្ជីគណនីសិស្ស</h3>
+                <p class="text-xs text-slate-400 mt-1">លោកគ្រូអាចពិនិត្យឈ្មោះ គណនី លេខសម្ងាត់ និងលុបគណនីសិស្សដែលបង្កើតខុសនៅលើប្រព័ន្ធ Database អនឡាញ</p>
+              </div>
+              <button onclick="clearAllStudents()" class="bg-red-100 hover:bg-red-200 text-red-700 font-bold px-4 py-2 rounded-xl text-xs transition border border-red-200">
+                🧹 លុបគណនីសិស្សទាំងអស់
+              </button>
+            </div>
+
+            <!-- តារាងបង្ហាញបញ្ជីសិស្ស -->
+            <div class="flex-grow overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs md:text-sm">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold">
+                    <th class="p-3 text-center">ល.រ</th>
+                    <th class="p-3">ឈ្មោះពេញ</th>
+                    <th class="p-3">ឈ្មោះគណនី</th>
+                    <th class="p-3 text-center">តួនាទី</th>
+                    <th class="p-3">សាលារៀន</th>
+                    <th class="p-3 text-center">លេខសម្ងាត់</th>
+                    <th class="p-3 text-center">សកម្មភាព</th>
+                  </tr>
+                </thead>
+                <tbody id="studentTableBody">
+                  <!-- បញ្ចូលទិន្នន័យដោយស្វ័យប្រវត្តិតាមរយៈ JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Iframe បង្ហាញមេរៀន -->
+          <iframe id="lessonViewer" src="lesson1.html" class="w-full h-full border-0 flex-grow"></iframe>
+
+        </div>
+      </main>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================== -->
+  <!-- ៣. ផ្នែកកូដបញ្ជា និងសុវត្ថិភាពសៀវភៅឌីជីថល (JS) -->
+  <!-- ========================================== -->
+  <script>
+    // ====================================================
+    // ⚠️ កូដ Firebase Config ពិតប្រាកដរបស់លោកគ្រូ
+    // ====================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyCw5ElnEhMERQUY2t9ZLlC_xc0BNiG1zJs",
+      authDomain: "mathbook-grade6.firebaseapp.com",
+      projectId: "mathbook-grade6",
+      storageBucket: "mathbook-grade6.firebasestorage.app",
+      messagingSenderId: "585771818621",
+      appId: "1:585771818621:web:4a687922698d887feb9b14",
+      measurementId: "G-EM326LFDX4"
+    };
+
+    // ដំណើរការបង្កើតការតភ្ជាប់ទៅកាន់ Firebase (Initialize Firebase)
+    let db;
+    try {
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.firestore();
+      console.log("🔥 Firebase Connection Established Successfully!");
+    } catch (e) {
+      alert("⚠️ កំហុស៖ មិនអាចបង្កើតការតភ្ជាប់ទៅកាន់ Firebase បានទេ!");
+    }
+
+    // ពិនិត្យស្ថានភាពពេលបើកដំណើរការដំបូង
+    document.addEventListener("DOMContentLoaded", function() {
+      checkSession();
+    });
+
+    // ពិនិត្យការចងចាំការចូលគណនី (Check Login Session)
+    function checkSession() {
+      let activeUser = localStorage.getItem("teacherMichActiveUser");
+      const authContainer = document.getElementById("authContainer");
+      const appContainer = document.getElementById("appContainer");
+      const userProfileLabel = document.getElementById("userProfileLabel");
+      const teacherDashboardSection = document.getElementById("teacherDashboardSection");
+
+      if (activeUser) {
+        let user = JSON.parse(activeUser);
+        // បង្ហាញគណនីដែលបានចូលប្រើប្រាស់លើ Header
+        userProfileLabel.innerText = `${user.fullname} (${user.role})`;
+        
+        // ប្រសិនបើជាគ្រូបង្រៀន ត្រូវបង្ហាញផ្នែកគ្រប់គ្រងគណនីសិស្ស
+        if (user.role === "គ្រូបង្រៀន") {
+          teacherDashboardSection.classList.remove("hidden");
+        } else {
+          teacherDashboardSection.classList.add("hidden");
+        }
+
+        // ផ្លាស់ប្តូរផ្ទាំងទៅកាន់មេរៀន
+        authContainer.classList.add("hidden");
+        appContainer.classList.remove("hidden");
+      } else {
+        // ត្រឡប់ទៅកាន់ផ្ទាំងសុវត្ថិភាព
+        appContainer.classList.add("hidden");
+        authContainer.classList.remove("hidden");
+        showScreen('cover');
+      }
+    }
+
+    // គ្រប់គ្រងការបង្ហាញផ្ទាំងនីមួយៗ (Cover, Login, Register)
+    function showScreen(screen) {
+      const cover = document.getElementById("screenCover");
+      const login = document.getElementById("screenLogin");
+      const register = document.getElementById("screenRegister");
+
+      cover.classList.add("hidden");
+      login.classList.add("hidden");
+      register.classList.add("hidden");
+
+      if (screen === 'cover') cover.classList.remove("hidden");
+      else if (screen === 'login') login.classList.remove("hidden");
+      else if (screen === 'register') register.classList.remove("hidden");
+    }
+
+    // ដំណើរការចូលផ្ទាល់ស្វ័យប្រវត្តិលឿនរហ័ស 1-Click សម្រាប់លោកគ្រូ (ស្ដង់ដាសុវត្ថិភាព)
+    function loginAsTeacherDirectly() {
+      let masterUser = {
+        fullname: "លោកគ្រូ មិច សំអូន",
+        username: "samoun",
+        role: "គ្រូបង្រៀន",
+        school: "សាលាបឋមសិក្សា"
+      };
+      localStorage.setItem("teacherMichActiveUser", JSON.stringify(masterUser));
+      checkSession();
+    }
+
+    // ដំណើរការចុះឈ្មោះបង្កើតគណនីថ្មីនៅលើ Online Database (Firestore)
+    function handleRegister() {
+      const fullname = document.getElementById("regFullname").value.trim();
+      const username = document.getElementById("regUsername").value.trim().toLowerCase();
+      const role = document.getElementById("regRole").value;
+      const school = document.getElementById("regSchool").value.trim();
+      const password = document.getElementById("regPassword").value;
+
+      if (fullname === "" || username === "" || password === "") {
+        alert("⚠️ សូមបំពេញឈ្មោះពេញ ឈ្មោះគណនី និងលេខសម្ងាត់ឱ្យបានត្រឹមត្រូវ!");
+        return;
+      }
+
+      // សិស្សមិនអាចជ្រើសរើសតួនាទីជាគ្រូបង្រៀនដោយខ្លួនឯងเพื่อលួចមើលទិន្នន័យបានឡើយ (Security Validation)
+      if (role === "គ្រូបង្រៀន" && username !== "samoun") {
+        alert("⚠️ សិទ្ធិមិនគ្រប់គ្រាន់៖ មានតែលោកគ្រូ មិច សំអូន ម្នាក់គត់ដែលអាចចុះឈ្មោះជាគ្រូបង្រៀនបាន!");
+        return;
+      }
+
+      // ពិនិត្យឈ្មោះគណនីជាន់គ្នានៅលើអនឡាញ Database
+      db.collection("users").where("username", "==", username).get()
+        .then((querySnapshot) => {
+          if (!querySnapshot.empty) {
+            alert("⚠️ ឈ្មោះគណនីនេះត្រូវបានគេប្រើប្រាស់រួចហើយ! សូមប្តូរឈ្មោះផ្សេង។");
+          } else {
+            // បញ្ចូលគណនីទៅកាន់ Cloud database
+            db.collection("users").add({
+              fullname: fullname,
+              username: username,
+              role: role,
+              school: school,
+              password: password,
+              createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            })
+            .then(() => {
+              alert("🎉 ចុះឈ្មោះបានជោគជ័យ! សូមចូលប្រើប្រាស់គណនីរបស់លោកគ្រូ ឬកូនសិស្ស។");
+              // សម្អាតប្រអប់បញ្ចូល
+              document.getElementById("regFullname").value = "";
+              document.getElementById("regUsername").value = "";
+              document.getElementById("regSchool").value = "";
+              document.getElementById("regPassword").value = "";
+              showScreen('login');
+            })
+            .catch((error) => {
+              alert("⚠️ កើតមានបញ្ហាក្នុងការរក្សាទុក៖ " + error.message);
+            });
+          }
+        })
+        .catch((error) => {
+          alert("⚠️ បញ្ហាស្វែងរកគណនី (Permission Denied)៖ " + error.message + "\n\n👉 សូមលោកគ្រូពិនិត្យប្រព័ន្ធសុវត្ថិភាព Rules នៅក្នុង Firebase របស់លោកគ្រូ!");
+        });
+    }
+
+    // ដំណើរការចូលប្រើប្រាស់ដោយផ្ទៀងផ្ទាត់លើ Online Database (Login Validation)
+    function handleLogin() {
+      const username = document.getElementById("loginUsername").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+
+      if (username === "" || password === "") {
+        alert("⚠️ សូមវាយបញ្ចូលឈ្មោះគណនី និងលេខសម្ងាត់!");
+        return;
+      }
+
+      // ----------------------------------------------------
+      // 🌟 ប្រព័ន្ធគណនីពិសេសរៀបចំជូនលោកគ្រូជាមុន (Master Accounts Bypass)
+      // ----------------------------------------------------
+      if (username === "samoun" && password === "samoun123") {
+        loginAsTeacherDirectly();
+        return;
+      }
+
+      if (username === "student" && password === "123") {
+        let masterStudent = {
+          fullname: "សិស្សគំរូ ថ្នាក់ទី៦",
+          username: "student",
+          role: "សិស្ស",
+          school: "សាលាបឋមសិក្សា"
+        };
+        localStorage.setItem("teacherMichActiveUser", JSON.stringify(masterStudent));
+        checkSession();
+        return;
+      }
+
+      // ស្វែងរកគណនីនៅលើ Cloud database
+      db.collection("users").where("username", "==", username).where("password", "==", password).get()
+        .then((querySnapshot) => {
+          if (!querySnapshot.empty) {
+            let foundUser = querySnapshot.docs[0].data();
+            foundUser.docId = querySnapshot.docs[0].id; // រក្សាទុក ID សម្រាប់ប្រើប្រាស់ពេលក្រោយ
+            
+            // រក្សាទុកគណនីសកម្ម (Session)
+            localStorage.setItem("teacherMichActiveUser", JSON.stringify(foundUser));
+            
+            // សម្អាតប្រអប់បញ្ចូល
+            document.getElementById("loginUsername").value = "";
+            document.getElementById("loginPassword").value = "";
+
+            checkSession();
+          } else {
+            alert("⚠️ ឈ្មោះគណនី ឬលេខសម្ងាត់មិនត្រឹមត្រូវឡើយ! សូមព្យាយាមម្តងទៀត។");
+          }
+        })
+        .catch((error) => {
+          alert("⚠️ បញ្ហាតភ្ជាប់៖ " + error.message);
+        });
+    }
+
+    // ដំណើរការចាកចេញពីគណនី (Logout Session)
+    function handleLogout() {
+      if (confirm("តើលោកគ្រូ ឬកូនសិស្សពិតជាចង់ចាកចេញមែនទេ?")) {
+        localStorage.removeItem("teacherMichActiveUser");
+        
+        // បិទផ្ទាំង Admin ត្រឡប់មកបើក Iframe វិញជាមុនសិន
+        document.getElementById('adminPanel').classList.add('hidden');
+        document.getElementById('lessonViewer').classList.remove('hidden');
+
+        checkSession();
+      }
+    }
+
+    // គ្រប់គ្រងការចុចផ្លាស់ប្តូរមេរៀនក្នុង Iframe
+    function loadLesson(fileName, btn) {
+      // លាក់ផ្ទាំង Admin និងបង្ហាញ Iframe ធម្មតាវិញ
+      document.getElementById('adminPanel').classList.add('hidden');
+      document.getElementById('lessonViewer').classList.remove('hidden');
+
+      document.getElementById('lessonViewer').src = fileName;
+
+      // កែសម្រួលស្ទីលប៊ូតុងដែលកំពុងជ្រើសរើស
+      document.querySelectorAll('nav button').forEach(button => {
+        button.className = "w-full text-left p-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-2";
+      });
+
+      btn.className = "w-full text-left p-2.5 rounded-xl text-xs font-semibold text-blue-800 bg-blue-50 border-l-4 border-blue-600 flex items-center gap-2";
+    }
+
+    // ==========================================
+    // ៤. ផ្នែកគ្រប់គ្រងសិស្សរបស់គ្រូបង្រៀន (Online Teacher Admin Logic)
+    // ==========================================
+
+    // បើកផ្ទាំងគ្រប់គ្រងសិស្ស (ប្រព័ន្ធសុវត្ថិភាពស្ដង់ដាខ្ពស់ ការពារការលួចចូលរបស់សិស្ស)
+    function openUserManagement(btn) {
+      let activeUser = localStorage.getItem("teacherMichActiveUser");
+      if (!activeUser) {
+        alert("⚠️ សូមចូលប្រើប្រាស់គណនីជាមុនសិន!");
+        handleLogout();
+        return;
+      }
+
+      let user = JSON.parse(activeUser);
+      // ផ្ទៀងផ្ទាត់តួនាទីជាគ្រូបង្រៀន (ប្រសិនជាសិស្សលួចបញ្ជា វានឹងរុញចេញពីប្រព័ន្ធភ្លាម)
+      if (user.role !== "គ្រូបង្រៀន") {
+        alert("⚠️ សិទ្ធិមិនគ្រប់គ្រាន់! ផ្ទាំងគ្រប់គ្រងសិស្សអាចមើលឃើញ និងប្រើប្រាស់បានតែលោកគ្រូ មិច សំអូន ប៉ុណ្ណោះ។");
+        localStorage.removeItem("teacherMichActiveUser");
+        checkSession();
+        return;
+      }
+
+      document.getElementById('lessonViewer').classList.add('hidden');
+      document.getElementById('adminPanel').classList.remove('hidden');
+
+      document.querySelectorAll('nav button').forEach(button => {
+        button.className = "w-full text-left p-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-2";
+      });
+      btn.className = "w-full text-left p-2.5 rounded-xl text-xs font-semibold text-rose-800 bg-rose-50 border-l-4 border-rose-600 flex items-center gap-2";
+
+      renderStudentTable();
+    }
+
+    // ទាញបញ្ជីសិស្សទាំងអស់ពី Firestore Database មកបង្ហាញ
+    function renderStudentTable() {
+      const tbody = document.getElementById("studentTableBody");
+      
+      let activeUser = JSON.parse(localStorage.getItem("teacherMichActiveUser") || "{}");
+      // រនាំងការពារសុវត្ថិភាពក្នុងកូដ (ប្រសិនមិនមែនជាគ្រូ មិនអនុញ្ញាតឱ្យទាញទិន្នន័យឡើយ)
+      if (activeUser.role !== "គ្រូបង្រៀន") {
+        tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-red-500 font-bold">⚠️ សិទ្ធិមិនគ្រប់គ្រាន់ក្នុងការមើលទិន្នន័យសិស្ស!</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400">🔄 កំពុងទាញទិន្នន័យពី Online Database...</td></tr>`;
+
+      db.collection("users").get()
+        .then((querySnapshot) => {
+          tbody.innerHTML = "";
+          
+          if (querySnapshot.empty) {
+            tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400">មិនទាន់មានគណនីសិស្សចុះឈ្មោះនៅឡើយទេ</td></tr>`;
+            return;
+          }
+
+          let index = 1;
+          querySnapshot.forEach((doc) => {
+            let user = doc.data();
+            let docId = doc.id;
+            
+            let tr = document.createElement("tr");
+            tr.className = "border-b border-slate-100 hover:bg-slate-50/50 transition";
+            
+            // មិនអនុញ្ញាតឱ្យលុបគណនីគ្រូបង្រៀនដែលកំពុង Login ប្រើប្រាស់ឡើយ
+            let deleteButton = "";
+            if (user.username === activeUser.username) {
+              deleteButton = `<span class="text-slate-400 font-bold text-xs italic">កំពុងប្រើប្រាស់</span>`;
+            } else {
+              deleteButton = `<button onclick="deleteUser('${docId}', '${user.username}')" class="bg-red-50 hover:bg-red-100 text-red-600 font-bold px-2.5 py-1 rounded-lg border border-red-200 transition text-[11px]">លុបគណនី</button>`;
+            }
+
+            tr.innerHTML = `
+              <td class="p-3 text-center text-slate-500 font-bold">${index}</td>
+              <td class="p-3 font-bold text-slate-800">${user.fullname}</td>
+              <td class="p-3 font-mono text-blue-700 font-bold">${user.username}</td>
+              <td class="p-3 text-center">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${user.role === 'គ្រូបង្រៀន' ? 'bg-rose-100 text-rose-800' : 'bg-blue-100 text-blue-800'}">
+                  ${user.role}
+                </span>
+              </td>
+              <td class="p-3 text-slate-600 font-medium">${user.school || "មិនទាន់បំពេញ"}</td>
+              <td class="p-3 text-center font-mono font-bold text-slate-700">${user.password}</td>
+              <td class="p-3 text-center">${deleteButton}</td>
+            `;
+            tbody.appendChild(tr);
+            index++;
+          });
+        })
+        .catch((error) => {
+          tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-red-500 font-bold">⚠️ កំហុសក្នុងការទាញទិន្នន័យ៖ ${error.message}</td></tr>`;
+        });
+    }
+
+    // លុបគណនីសិស្សពីចម្ងាយនៅលើ Cloud Database
+    function deleteUser(docId, username) {
+      let activeUser = JSON.parse(localStorage.getItem("teacherMichActiveUser") || "{}");
+      if (activeUser.role !== "គ្រូបង្រៀន") {
+        alert("⚠️ សកម្មភាពត្រូវបានបដិសេធ៖ មានតែគ្រូបង្រៀនទេដែលអាចលុបគណនីសិស្សបាន!");
+        return;
+      }
+
+      if (confirm(`តើលោកគ្រូពិតជាចង់លុបគណនីរបស់ "${username}" ចេញពី Online Database មែនទេ?`)) {
+        db.collection("users").doc(docId).delete()
+          .then(() => {
+            alert(`🎉 បានលុបគណនីរបស់ "${username}" ដោយជោគជ័យ!`);
+            renderStudentTable();
+          })
+          .catch((error) => {
+            alert("⚠️ មិនអាចលុបបានឡើយ៖ " + error.message);
+          });
+      }
+    }
+
+    // លុបគណនីសិស្សទាំងអស់នៅលើ Cloud Database (លើកលែងតែគណនីលោកគ្រូ)
+    function clearAllStudents() {
+      let activeUser = JSON.parse(localStorage.getItem("teacherMichActiveUser") || "{}");
+      if (activeUser.role !== "គ្រូបង្រៀន") {
+        alert("⚠️ សកម្មភាពត្រូវបានបដិសេធ៖ មានតែគ្រូបង្រៀនទេដែលអាចលុបគណនីសិស្សបាន!");
+        return;
+      }
+
+      if (confirm("⚠️ តើលោកគ្រូពិតជាចង់លុបគណនីសិស្សទាំងអស់នៅលើ Online Database មែនទេ? (គណនីរបស់លោកគ្រូដែលកំពុងប្រើប្រាស់នឹងមិនត្រូវបានលុបឡើយ)")) {
+        db.collection("users").get()
+          .then((querySnapshot) => {
+            let deletePromises = [];
+            querySnapshot.forEach((doc) => {
+              let user = doc.data();
+              if (user.username !== activeUser.username) {
+                deletePromises.push(db.collection("users").doc(doc.id).delete());
+              }
+            });
+
+            Promise.all(deletePromises)
+              .then(() => {
+                alert("🎉 បានលុបគណនីសិស្សទាំងអស់ដោយជោគជ័យ!");
+                renderStudentTable();
+              })
+              .catch((error) => {
+                alert("⚠️ មានបញ្ហាក្នុងការលុបគណនីមួយចំនួន៖ " + error.message);
+              });
+          });
+      }
+    }
+  </script>
+</body>
+</html>

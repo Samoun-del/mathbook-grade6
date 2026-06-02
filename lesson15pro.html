@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>កម្មវិធីគណនាល្បឿន និងបំប្លែងខ្នាត ថ្នាក់ទី៦</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;600;700&family=Koh+Santepheap:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Kantumruy Pro', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+    }
+    .khmer-title {
+      font-family: 'Koh Santepheap', serif;
+    }
+    .road-bg {
+      background: linear-gradient(180deg, #4b5563 0%, #1f2937 100%);
+    }
+    .road-line {
+      background-image: linear-gradient(to right, #ffffff 50%, rgba(255, 255, 255, 0) 0%);
+      background-position: bottom;
+      background-size: 35px 6px;
+      background-repeat: repeat-x;
+    }
+    /* Animated Clouds */
+    @keyframes floatCloud {
+      0% { transform: translateX(-10%); }
+      100% { transform: translateX(110%); }
+    }
+    .cloud-anim {
+      animation: floatCloud 25s linear infinite;
+    }
+    /* Vehicle engine rumble animation */
+    @keyframes rumble {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-1.5px) rotate(0.5deg); }
+    }
+    .car-rumble {
+      animation: rumble 0.15s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-12">
+
+  <!-- Header Banner -->
+  <header class="bg-gradient-to-r from-red-800 via-red-700 to-red-950 text-white py-6 px-4 shadow-xl text-center relative overflow-hidden">
+    <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:20px_20px]"></div>
+    <div class="relative z-10 max-w-4xl mx-auto">
+      <div class="inline-block bg-yellow-400 text-red-950 font-bold px-4 py-1 rounded-full text-xs md:text-sm mb-2 tracking-wide uppercase shadow">
+        🎓 ឧបករណ៍ជំនួយការបង្រៀនរូបមន្តល្បឿន និងបំប្លែងខ្នាត
+      </div>
+      <h1 class="khmer-title text-3xl md:text-5xl font-bold text-yellow-300 drop-shadow-lg">គណិតវិទ្យា || ថ្នាក់ទី៦</h1>
+      <p class="text-xs md:text-base text-red-100 mt-2 font-semibold">សមត្ថភាព៖ គណនាល្បឿន ចម្ងាយ ពេល (ចលនាស្របទិស និង ចលនាច្រាសទិស)</p>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-6xl mx-auto px-4 mt-6">
+    
+    <!-- Tab Navigation -->
+    <div class="grid grid-cols-3 gap-2 md:gap-4 mb-6">
+      <button onclick="switchTab('basic')" id="tab-basic" class="tab-btn py-3 md:py-4 px-2 rounded-2xl font-bold text-xs md:text-base shadow-md transition-all duration-300 flex flex-col items-center justify-center gap-1 bg-red-800 text-white scale-105 border-b-4 border-yellow-500">
+        <span class="text-lg">📏</span>
+        <span>រូបមន្តគ្រឹះ និងប្ដូរខ្នាត</span>
+      </button>
+      
+      <button onclick="switchTab('same')" id="tab-same" class="tab-btn py-3 md:py-4 px-2 rounded-2xl font-bold text-xs md:text-base shadow-md transition-all duration-300 flex flex-col items-center justify-center gap-1 bg-white text-gray-700 hover:bg-gray-50 border-b-4 border-transparent">
+        <span class="text-lg">🏍️ 🚗</span>
+        <span>ចលនាស្របទិស</span>
+      </button>
+      
+      <button onclick="switchTab('oppose')" id="tab-oppose" class="tab-btn py-3 md:py-4 px-2 rounded-2xl font-bold text-xs md:text-base shadow-md transition-all duration-300 flex flex-col items-center justify-center gap-1 bg-white text-gray-700 hover:bg-gray-50 border-b-4 border-transparent">
+        <span class="text-lg">🚗 ↔️ 🚙</span>
+        <span>ចលនាច្រាសទិស</span>
+      </button>
+    </div>
+
+    <!-- MAIN GRID -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- ================= LEFT COLUMN: INPUTS ================= -->
+      <section class="lg:col-span-5 bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-xl border border-white/25 flex flex-col justify-between">
+        
+        <div class="space-y-4">
+          <!-- Beautiful Unit System Switcher (Matching User Image) -->
+          <div class="bg-slate-50 border border-slate-100 rounded-2xl p-4 shadow-sm">
+            <div class="flex items-center gap-2 mb-3 text-slate-800 font-extrabold text-xs md:text-sm">
+              <span class="text-blue-600 text-base">🔄</span>
+              <span>ជ្រើសរើសប្រព័ន្ធខ្នាត (Unit System)</span>
+            </div>
+            <div class="bg-slate-200/50 p-1 rounded-2xl flex gap-1 relative border border-slate-200">
+              <button onclick="setUnitSystem('km-h')" id="btn-system-kmh" class="flex-1 py-2.5 rounded-xl text-center text-xs md:text-sm font-extrabold transition-all duration-300 shadow bg-blue-600 text-white">
+                km, h, km/h
+              </button>
+              <button onclick="setUnitSystem('ms')" id="btn-system-ms" class="flex-1 py-2.5 rounded-xl text-center text-xs md:text-sm font-extrabold transition-all duration-300 text-slate-500 hover:text-slate-800">
+                m, s, m/s
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab 1: Basic Formula Inputs -->
+          <div id="input-basic" class="tab-content space-y-4">
+            <h2 class="text-base font-bold text-gray-800 flex items-center gap-2 border-b pb-2">
+              <span class="text-red-700">⚙️</span> កំណត់ទិន្នន័យ (រូបមន្តគ្រឹះ)
+            </h2>
+            
+            <!-- Sub-tabs for Basic Formulations -->
+            <div class="grid grid-cols-3 gap-1 bg-gray-100 p-1 rounded-xl text-xs md:text-sm">
+              <button onclick="switchBasicType('v')" id="btn-sub-v" class="sub-tab-btn py-2 rounded-lg font-bold bg-white text-red-800 shadow-sm">រកល្បឿន (v)</button>
+              <button onclick="switchBasicType('d')" id="btn-sub-d" class="sub-tab-btn py-2 rounded-lg font-bold text-gray-600">រកចម្ងាយ (d)</button>
+              <button onclick="switchBasicType('t')" id="btn-sub-t" class="sub-tab-btn py-2 rounded-lg font-bold text-gray-600">រកពេល (t)</button>
+            </div>
+
+            <!-- Input Fields for Basic -->
+            <div id="basic-fields" class="space-y-4 pt-2">
+              <!-- Dynamically populated via JS -->
+            </div>
+          </div>
+
+          <!-- Tab 2: Same Direction Inputs -->
+          <div id="input-same" class="tab-content hidden space-y-4">
+            <h2 class="text-base font-bold text-gray-800 flex items-center gap-2 border-b pb-2">
+              <span class="text-red-700">🏍️ 🚘</span> កំណត់ទិន្នន័យ (ចលនាស្របទិស)
+            </h2>
+            
+            <div class="space-y-3 pt-2" id="same-fields">
+              <!-- Dynamically populated via JS -->
+            </div>
+          </div>
+
+          <!-- Tab 3: Opposite Direction Inputs -->
+          <div id="input-oppose" class="tab-content hidden space-y-4">
+            <h2 class="text-base font-bold text-gray-800 flex items-center gap-2 border-b pb-2">
+              <span class="text-red-700">🚗 ↔️ 🚙</span> កំណត់ទិន្នន័យ (ចលនាច្រាសទិស)
+            </h2>
+            
+            <div class="space-y-3 pt-2" id="opp-fields">
+              <!-- Dynamically populated via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Calculate Buttons -->
+        <div class="mt-6 pt-4 border-t border-gray-100">
+          <button onclick="calculateAndAnimate()" class="w-full bg-gradient-to-r from-red-700 to-red-800 hover:from-red-800 hover:to-red-900 text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+            <span>🚀</span> គណនា និង បង្ហាញចលនា
+          </button>
+          <button onclick="resetInputs()" class="w-full mt-2 bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold py-2 px-6 rounded-xl text-xs transition-colors">
+            កំណត់ឡើងវិញ
+          </button>
+        </div>
+
+      </section>
+
+      <!-- ================= RIGHT COLUMN: VISUALIZER & CALCULATIONS ================= -->
+      <section class="lg:col-span-7 flex flex-col gap-6">
+        
+        <!-- Live Animation Box -->
+        <div class="bg-white rounded-3xl p-6 shadow-xl border border-gray-100 relative overflow-hidden">
+          <div class="flex justify-between items-center mb-4">
+            <h2 class="text-sm md:text-base font-bold text-gray-800 flex items-center gap-2">
+              <span>📺</span> ទិដ្ឋភាពចលនាពន្យល់មេរៀន
+            </h2>
+            <span id="live-timer" class="text-xs bg-red-100 text-red-800 px-3 py-1 rounded-full font-bold hidden">ម៉ោង៖ 0h 0mn</span>
+          </div>
+
+          <!-- Screen Container -->
+          <div class="w-full bg-gradient-to-b from-sky-200 to-sky-100 border border-sky-300 rounded-2xl p-4 min-h-[220px] flex items-center justify-center relative overflow-hidden shadow-inner">
+            
+            <!-- Animated Scenery Clouds -->
+            <div class="absolute top-4 left-0 w-full overflow-hidden pointer-events-none">
+              <div class="cloud-anim text-3xl opacity-40 select-none">☁️</div>
+              <div class="cloud-anim text-2xl opacity-30 select-none" style="animation-delay: 8s; animation-duration: 32s;">☁️</div>
+            </div>
+
+            <!-- Hills / Trees Scenery background -->
+            <div class="absolute bottom-12 left-0 right-0 h-8 flex justify-between px-6 opacity-30 text-3xl select-none pointer-events-none">
+              <span>⛰️</span><span>🌳</span><span>🌳</span><span>⛰️</span>
+            </div>
+            
+            <!-- A. Dynamic Simulator for Basic Formulas -->
+            <div id="sim-basic" class="w-full z-10 flex justify-center items-center">
+              
+              <!-- Speedometer View -->
+              <div id="sim-speedometer" class="hidden flex flex-col items-center gap-2">
+                <div class="relative w-40 h-24 overflow-hidden">
+                  <svg class="w-full h-full" viewBox="0 0 100 50">
+                    <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round"/>
+                    <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="url(#speedGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="126" stroke-dashoffset="126" id="speed-progress-arc"/>
+                    <defs>
+                      <linearGradient id="speedGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#10b981" />
+                        <stop offset="60%" stop-color="#f59e0b" />
+                        <stop offset="100%" stop-color="#ef4444" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <div id="speed-needle" class="absolute bottom-0 left-1/2 -ml-1 w-2.5 h-16 bg-red-600 origin-bottom rounded-full transition-transform duration-1000 transform -rotate-90"></div>
+                  <div class="absolute bottom-0 left-1/2 -ml-2.5 -mb-2.5 w-5 h-5 rounded-full bg-slate-800 border-2 border-white"></div>
+                </div>
+                <div class="text-center">
+                  <span id="speed-val" class="text-3xl font-extrabold text-slate-800">0.0</span> 
+                  <span id="speed-unit-lbl" class="text-xs text-slate-500 font-bold">km/h</span>
+                </div>
+              </div>
+
+              <!-- Distance Path View -->
+              <div id="sim-distance" class="hidden w-full px-4">
+                <div class="relative w-full h-20 bg-gray-800/20 backdrop-blur rounded-2xl border-2 border-white/50 flex items-center px-4">
+                  <div class="absolute left-3 -top-2 text-center">
+                    <span class="text-2xl">🏫</span>
+                    <span class="block text-[10px] font-bold text-slate-700">សាលារៀន (A)</span>
+                  </div>
+                  <div class="absolute right-3 -top-2 text-center">
+                    <span class="text-2xl">🏡</span>
+                    <span id="lbl-dest-dist" class="block text-[10px] font-bold text-slate-700">ផ្ទះ (B)</span>
+                  </div>
+                  <div class="w-full relative h-1.5 bg-sky-200 rounded-full">
+                    <div id="sim-dist-vehicle" class="absolute -top-6 -translate-x-1/2 car-rumble" style="left: 0%;">
+                      <svg class="w-12 h-8" viewBox="0 0 64 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="4" y="6" width="56" height="18" rx="4" fill="#f59e0b"/>
+                        <rect x="12" y="10" width="10" height="6" rx="1" fill="#e2e8f0"/>
+                        <rect x="26" y="10" width="10" height="6" rx="1" fill="#e2e8f0"/>
+                        <rect x="40" y="10" width="10" height="6" rx="1" fill="#e2e8f0"/>
+                        <circle cx="18" cy="24" r="5" fill="#1e293b"/>
+                        <circle cx="46" cy="24" r="5" fill="#1e293b"/>
+                      </svg>
+                      <span id="lbl-live-km" class="block text-[8px] bg-yellow-50 text-slate-900 px-1 rounded-md text-center font-extrabold -mt-1 shadow">0 km</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Time / Clock View -->
+              <div id="sim-time" class="hidden flex flex-col items-center gap-2">
+                <div class="relative w-28 h-28 rounded-full border-4 border-slate-700 bg-white flex items-center justify-center shadow-lg">
+                  <div class="w-3 h-3 rounded-full bg-red-600 z-10"></div>
+                  <div id="clock-hour" class="absolute w-1.5 h-8 bg-slate-800 rounded-full origin-bottom -translate-y-4" style="transform: rotate(0deg);"></div>
+                  <div id="clock-minute" class="absolute w-1 h-11 bg-slate-500 rounded-full origin-bottom -translate-y-5.5" style="transform: rotate(0deg);"></div>
+                  <div id="clock-second" class="absolute w-0.5 h-12 bg-red-500 rounded-full origin-bottom -translate-y-6" style="transform: rotate(0deg);"></div>
+                  <div class="absolute top-1 text-[9px] font-bold text-slate-700">12</div>
+                  <div class="absolute right-2 text-[9px] font-bold text-slate-700">3</div>
+                  <div class="absolute bottom-1 text-[9px] font-bold text-slate-700">6</div>
+                  <div class="absolute left-2 text-[9px] font-bold text-slate-700">9</div>
+                </div>
+                <div class="text-center font-bold text-slate-800 text-sm mt-1" id="sim-time-text">0 ម៉ោង 0 នាទី</div>
+              </div>
+
+            </div>
+
+            <!-- B. Road Simulation (for Same Direction & Opposite Direction) -->
+            <div id="sim-road-container" class="hidden w-full z-10 flex flex-col gap-2">
+              <div class="flex justify-between px-2 text-[10px] font-bold text-slate-700">
+                <span id="road-start-label">ចំណុច A</span>
+                <span id="road-end-label">ចំណុច B</span>
+              </div>
+              
+              <!-- Road Area -->
+              <div class="w-full h-24 road-bg rounded-2xl relative overflow-hidden flex flex-col justify-around py-1 shadow-2xl border-y-2 border-slate-600">
+                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-1 road-line opacity-50"></div>
+                
+                <!-- Upper Lane (Vehicle 1) -->
+                <div class="w-full relative h-9 flex items-center">
+                  <div id="vehicle1" class="absolute flex flex-col items-center car-rumble" style="left: 0%;">
+                    <!-- Cyclist / Moto 1 -->
+                    <svg class="w-10 h-7 filter drop-shadow-md" viewBox="0 0 48 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="8" y="14" width="30" height="10" rx="3" fill="#ef4444"/>
+                      <circle cx="14" cy="24" r="5" fill="#1e293b"/>
+                      <circle cx="32" cy="24" r="5" fill="#1e293b"/>
+                      <rect x="22" y="6" width="6" height="12" rx="1" fill="#475569"/>
+                      <circle cx="25" cy="4" r="3" fill="#fca5a5"/>
+                    </svg>
+                    <span id="v1-km-badge" class="text-[8px] bg-red-600 text-white font-extrabold px-1 rounded shadow mt-0.5">0 km</span>
+                  </div>
+                </div>
+
+                <!-- Lower Lane (Vehicle 2) -->
+                <div class="w-full relative h-9 flex items-center">
+                  <div id="vehicle2" class="absolute flex flex-col items-center car-rumble" style="left: 0%;">
+                    <!-- Blue Car / Motorcyclist 2 -->
+                    <svg class="w-11 h-7 filter drop-shadow-md" viewBox="0 0 48 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M6 14h36l-3-7H13l-3 7z" fill="#06b6d4"/>
+                      <path d="M2 22v-8h44v8H2z" fill="#0891b2"/>
+                      <circle cx="12" cy="22" r="5.5" fill="#1e293b"/>
+                      <circle cx="36" cy="22" r="5.5" fill="#1e293b"/>
+                    </svg>
+                    <span id="v2-km-badge" class="text-[8px] bg-cyan-600 text-white font-extrabold px-1 rounded shadow mt-0.5">0 km</span>
+                  </div>
+                </div>
+
+                <!-- Meeting Flag -->
+                <div id="meeting-flag" class="absolute top-1/2 -translate-y-1/2 hidden flex-col items-center z-20">
+                  <span class="text-2xl animate-bounce">🚩</span>
+                  <span class="text-[8px] bg-yellow-400 text-slate-955 font-bold px-1 py-0.5 rounded shadow">ជួបគ្នាត្រង់នេះ!</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Solutions & Step-by-Step Worksheet Card -->
+        <div class="bg-white rounded-3xl p-6 shadow-xl border border-gray-100 flex-1">
+          <h2 class="text-sm md:text-base font-bold text-gray-800 mb-3 flex items-center gap-2 border-b pb-2">
+            <span>📝</span> របៀបដោះស្រាយស្របតាមលំនាំសៀវភៅក្រសួង
+          </h2>
+          
+          <div id="solution-box" class="space-y-4 text-xs md:text-sm text-gray-700 leading-relaxed">
+            <p class="text-gray-400 text-center py-6">សូមបញ្ចូលទិន្នន័យនៅខាងឆ្វេង រួចចុចប៊ូតុង <strong class="text-red-800">"គណនា និង បង្ហាញចលនា"</strong> ដើម្បីទស្សនាដំណោះស្រាយលម្អិតទីនេះ。</p>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    // Global App State
+    let currentTab = 'basic';
+    let basicType = 'v';
+    let currentUnitSystem = 'km-h'; // 'km-h' or 'ms'
+    let animId = null;
+
+    // Default parameters for each system [1]
+    const defaults = {
+      'km-h': {
+        basic_v: { d: 12, t: 0.5 },
+        basic_d: { v: 60, t: 2 },
+        basic_t: { d: 120, v: 40 },
+        same: { v1: 12, v2: 30, tAhead: 1 },
+        oppose: { d: 84, v1: 12, v2: 30, tAhead: 0 } // MoEYS Page 96 [1]
+      },
+      'ms': {
+        basic_v: { d: 100, t: 10 },
+        basic_d: { v: 15, t: 10 },
+        basic_t: { d: 200, v: 20 },
+        same: { v1: 5, v2: 15, tAhead: 10 },
+        oppose: { d: 200, v1: 8, v2: 12, tAhead: 0 }
+      }
+    };
+
+    // DOM Ready hook
+    document.addEventListener('DOMContentLoaded', function() {
+      switchTab('basic');
+    });
+
+    // Global Unit System Toggle handler
+    function setUnitSystem(system) {
+      currentUnitSystem = system;
+      stopAnimation();
+
+      const btnKmh = document.getElementById('btn-system-kmh');
+      const btnMs = document.getElementById('btn-system-ms');
+
+      if (system === 'km-h') {
+        btnKmh.className = "flex-1 py-2.5 rounded-xl text-center text-xs md:text-sm font-extrabold transition-all duration-300 shadow bg-blue-600 text-white";
+        btnMs.className = "flex-1 py-2.5 rounded-xl text-center text-xs md:text-sm font-extrabold transition-all duration-300 text-slate-500 hover:text-slate-800";
+      } else {
+        btnMs.className = "flex-1 py-2.5 rounded-xl text-center text-xs md:text-sm font-extrabold transition-all duration-300 shadow bg-blue-600 text-white";
+        btnKmh.className = "flex-1 py-2.5 rounded-xl text-center text-xs md:text-sm font-extrabold transition-all duration-300 text-slate-500 hover:text-slate-800";
+      }
+
+      // Re-render current input panels with correct system defaults and labels
+      renderInputs();
+      resetRoadVisualizer();
+      
+      document.getElementById('solution-box').innerHTML = `
+        <p class="text-gray-400 text-center py-6">សូមបញ្ចូលទិន្នន័យនៅខាងឆ្វេង រួចចុចប៊ូតុង <strong class="text-red-800">"គណនា និង បង្ហាញចលនា"</strong> ដើម្បីទស្សនាដំណោះស្រាយលម្អិតទីនេះ。</p>
+      `;
+    }
+
+    // Central function to render input fields dynamically (Fixed to standard string concatenation!)
+    function renderInputs() {
+      const data = defaults[currentUnitSystem];
+      const dUnitName = currentUnitSystem === 'km-h' ? 'km' : 'm';
+      const tUnitName = currentUnitSystem === 'km-h' ? 'ម៉ោង - h' : 'វិនាទី - s';
+      const vUnitName = currentUnitSystem === 'km-h' ? 'km/h' : 'm/s';
+
+      if (currentTab === 'basic') {
+        const fieldsContainer = document.getElementById('basic-fields');
+        if (basicType === 'v') {
+          fieldsContainer.innerHTML = 
+            '<div>' +
+              '<label class="block text-xs font-bold text-gray-600 mb-1">🛣️ ចម្ងាយផ្លូវសរុប (d) (' + dUnitName + ') :</label>' +
+              '<input type="number" id="basic-d" value="' + data.basic_v.d + '" class="block w-full px-4 py-2 rounded-xl border border-gray-200 outline-none font-bold text-sm focus:ring-2 focus:ring-blue-500">' +
+            '</div>' +
+            '<div>' +
+              '<label class="block text-xs font-bold text-gray-600 mb-1">⏱️ រយៈពេលសរុប (t) (' + tUnitName + ') :</label>' +
+              '<input type="number" id="basic-t" value="' + data.basic_v.t + '" step="0.1" class="block w-full px-4 py-2 rounded-xl border border-gray-200 outline-none font-bold text-sm focus:ring-2 focus:ring-blue-500">' +
+            '</div>';
+        } else if (basicType === 'd') {
+          fieldsContainer.innerHTML = 
+            '<div>' +
+              '<label class="block text-xs font-bold text-gray-600 mb-1">⚡ ល្បឿនមធ្យម (v) (' + vUnitName + ') :</label>' +
+              '<input type="number" id="basic-v" value="' + data.basic_d.v + '" class="block w-full px-4 py-2 rounded-xl border border-gray-200 outline-none font-bold text-sm focus:ring-2 focus:ring-blue-500">' +
+            '</div>' +
+            '<div>' +
+              '<label class="block text-xs font-bold text-gray-600 mb-1">⏱️ រយៈពេលសរុប (t) (' + tUnitName + ') :</label>' +
+              '<input type="number" id="basic-t" value="' + data.basic_d.t + '" step="0.1" class="block w-full px-4 py-2 rounded-xl border border-gray-200 outline-none font-bold text-sm focus:ring-2 focus:ring-blue-500">' +
+            '</div>';
+        } else if (basicType === 't') {
+          fieldsContainer.innerHTML = 
+            '<div>' +
+              '<label class="block text-xs font-bold text-gray-600 mb-1">🛣️ ចម្ងាយផ្លូវសរុប (d) (' + dUnitName + ') :</label>' +
+              '<input type="number" id="basic-d" value="' + data.basic_t.d + '" class="block w-full px-4 py-2 rounded-xl border border-gray-200 outline-none font-bold text-sm focus:ring-2 focus:ring-blue-500">' +
+            '</div>' +
+            '<div>' +
+              '<label class="block text-xs font-bold text-gray-600 mb-1">⚡ ល្បឿនមធ្យម (v) (' + vUnitName + ') :</label>' +
+              '<input type="number" id="basic-v" value="' + data.basic_t.v + '" class="block w-full px-4 py-2 rounded-xl border border-gray-200 outline-none font-bold text-sm focus:ring-2 focus:ring-blue-500">' +
+            '</div>';
+        }
+      } else if (currentTab === 'same') {
+        const sameContainer = document.getElementById('same-fields');
+        sameContainer.innerHTML = 
+          '<div>' +
+            '<label class="block text-xs font-bold text-gray-600 mb-1">🏍️ ល្បឿនវត្ថុទី១ (ម៉ូតូចេញមុន) (' + vUnitName + ') :</label>' +
+            '<input type="number" id="same-v1" value="' + data.same.v1 + '" class="block w-full px-4 py-2 rounded-xl border border-gray-200 outline-none font-bold text-sm">' +
+          '</div>' +
+          '<div>' +
+            '<label class="block text-xs font-bold text-gray-600 mb-1">🚘 ល្បឿនវត្ថុទី២ (ឡានចេញក្រោយ) (' + vUnitName + ') :</label>' +
+            '<input type="number" id="same-v2" value="' + data.same.v2 + '" class="block w-full px-4 py-2 rounded-xl border border-gray-200 outline-none font-bold text-sm">' +
+          '</div>' +
+          '<div>' +
+            '<label class="block text-xs font-bold text-gray-600 mb-1">⏱️ រយៈពេលដែលម៉ូតូចេញមុន (' + tUnitName + ') :</label>' +
+            '<input type="number" id="same-t-ahead" value="' + data.same.tAhead + '" step="0.1" class="block w-full px-4 py-2 rounded-xl border border-gray-200 outline-none font-bold text-sm">' +
+          '</div>';
+      } else if (currentTab === 'oppose') {
+        const oppContainer = document.getElementById('opp-fields');
+        oppContainer.innerHTML = 
+          '<div>' +
+            '<label class="block text-xs font-bold text-gray-600 mb-1">🛣️ ចម្ងាយផ្លូវសរុប (A ទៅ B) (' + dUnitName + ') :</label>' +
+            '<input type="number" id="opp-total-d" value="' + data.oppose.d + '" class="block w-full px-4 py-2 rounded-xl border border-gray-200 outline-none font-bold text-sm">' +
+          '</div>' +
+          '<div>' +
+            '<label class="block text-xs font-bold text-gray-600 mb-1">🚗 ល្បឿនវត្ថុទី១ (កង់ចេញពី A) (' + vUnitName + ') :</label>' +
+            '<input type="number" id="opp-v1" value="' + data.oppose.v1 + '" class="block w-full px-4 py-2 rounded-xl border border-gray-200 outline-none font-bold text-sm">' +
+          '</div>' +
+          '<div>' +
+            '<label class="block text-xs font-bold text-gray-600 mb-1">🚙 ល្បឿនវត្ថុទី២ (ម៉ូតូចេញពី B) (' + vUnitName + ') :</label>' +
+            '<input type="number" id="opp-v2" value="' + data.oppose.v2 + '" class="block w-full px-4 py-2 rounded-xl border border-gray-200 outline-none font-bold text-sm">' +
+          '</div>' +
+          '<div>' +
+            '<label class="block text-xs font-bold text-gray-600 mb-1">⏱️ រយៈពេលចេញមុន (A ចេញមុន) (' + tUnitName + ') :</label>' +
+            '<input type="number" id="opp-t-ahead" value="' + data.oppose.tAhead + '" step="0.1" class="block w-full px-4 py-2 rounded-xl border border-gray-200 outline-none font-bold text-sm">' +
+          '</div>';
+      }
+    }
+
+    function switchTab(tabName) {
+      currentTab = tabName;
+      stopAnimation();
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-red-800', 'text-white', 'scale-105', 'border-yellow-500');
+        btn.classList.add('bg-white', 'text-gray-700', 'border-transparent');
+      });
+
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-white', 'text-gray-700', 'border-transparent');
+        activeBtn.classList.add('bg-red-800', 'text-white', 'scale-105', 'border-yellow-500');
+      }
+
+      document.querySelectorAll('.tab-content').forEach(content => content.classList.add('hidden'));
+      const activeInput = document.getElementById(`input-${tabName}`);
+      if (activeInput) activeInput.classList.remove('hidden');
+
+      document.getElementById('sim-basic').classList.add('hidden');
+      document.getElementById('sim-road-container').classList.add('hidden');
+      document.getElementById('live-timer').classList.add('hidden');
+      document.getElementById('meeting-flag').classList.add('hidden');
+
+      if (tabName === 'basic') {
+        document.getElementById('sim-basic').classList.remove('hidden');
+        switchBasicType(basicType);
+      } else {
+        document.getElementById('sim-road-container').classList.remove('hidden');
+        renderInputs();
+        resetRoadVisualizer();
+      }
+
+      document.getElementById('solution-box').innerHTML = `
+        <p class="text-gray-400 text-center py-6">សូមបញ្ចូលទិន្នន័យនៅខាងឆ្វេង រួចចុចប៊ូតុង <strong class="text-red-800">"គណនា និង បង្ហាញចលនា"</strong> ដើម្បីទស្សនាដំណោះស្រាយលម្អិតទីនេះ。</p>
+      `;
+    }
+
+    function switchBasicType(type) {
+      basicType = type;
+      stopAnimation();
+
+      document.querySelectorAll('.sub-tab-btn').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-red-800', 'shadow-sm');
+        btn.classList.add('text-gray-600');
+      });
+      const subBtn = document.getElementById(`btn-sub-${type}`);
+      if (subBtn) {
+        subBtn.classList.remove('text-gray-600');
+        subBtn.classList.add('bg-white', 'text-red-800', 'shadow-sm');
+      }
+
+      document.getElementById('sim-speedometer').classList.add('hidden');
+      document.getElementById('sim-distance').classList.add('hidden');
+      document.getElementById('sim-time').classList.add('hidden');
+
+      if (type === 'v') {
+        document.getElementById('sim-speedometer').classList.remove('hidden');
+        document.getElementById('speed-needle').style.transform = 'rotate(-90deg)';
+        document.getElementById('speed-progress-arc').style.strokeDashoffset = '126';
+        document.getElementById('speed-val').textContent = '0.0';
+      } else if (type === 'd') {
+        document.getElementById('sim-distance').classList.remove('hidden');
+        document.getElementById('sim-dist-vehicle').style.left = '0%';
+        document.getElementById('lbl-live-km').textContent = currentUnitSystem === 'km-h' ? '0 km' : '0 m';
+      } else if (type === 't') {
+        document.getElementById('sim-time').classList.remove('hidden');
+        document.getElementById('clock-hour').style.transform = 'rotate(0deg)';
+        document.getElementById('clock-minute').style.transform = 'rotate(0deg)';
+        document.getElementById('clock-second').style.transform = 'rotate(0deg)';
+        document.getElementById('sim-time-text').textContent = currentUnitSystem === 'km-h' ? '0 ម៉ោង' : '0 វិនាទី';
+      }
+
+      renderInputs();
+    }
+
+    function stopAnimation() {
+      if (animId) {
+        clearInterval(animId);
+        cancelAnimationFrame(animId);
+        animId = null;
+      }
+    }
+
+    function resetRoadVisualizer() {
+      const v1 = document.getElementById('vehicle1');
+      const v2 = document.getElementById('vehicle2');
+      const flag = document.getElementById('meeting-flag');
+
+      const dUnit = currentUnitSystem === 'km-h' ? 'km' : 'm';
+
+      if(v1 && v2 && flag) {
+        v1.style.left = '0%';
+        v2.style.left = '0%';
+        document.getElementById('v1-km-badge').textContent = '0 ' + dUnit;
+        document.getElementById('v2-km-badge').textContent = '0 ' + dUnit;
+        flag.classList.add('hidden');
+      }
+
+      if (currentTab === 'same') {
+        document.getElementById('road-start-label').textContent = 'ចំណុច A (0 ' + dUnit + ')';
+        document.getElementById('road-end-label').textContent = 'ចំណុចដែលទាន់គ្នា';
+      } else {
+        document.getElementById('road-start-label').textContent = 'ចំណុច A (0 ' + dUnit + ')';
+        document.getElementById('road-end-label').textContent = 'ចំណុច B (ចម្ងាយសរុប)';
+        if(v2) v2.style.left = '80%';
+      }
+    }
+
+    function formatTimeLabel(val) {
+      if (currentUnitSystem === 'km-h') {
+        return formatHoursToKhmer(val);
+      } else {
+        return Math.round(val) + " វិនាទី (s)";
+      }
+    }
+
+    function getUnit(type) {
+      if (type === 'd') return currentUnitSystem === 'km-h' ? 'km' : 'm';
+      if (type === 't') return currentUnitSystem === 'km-h' ? 'h' : 's';
+      if (type === 'v') return currentUnitSystem === 'km-h' ? 'km/h' : 'm/s';
+    }
+
+    // ================= CENTRAL CALCULATION CONTROLLERS =================
+
+    function calculateAndAnimate() {
+      stopAnimation();
+      const solBox = document.getElementById('solution-box');
+
+      if (currentTab === 'basic') {
+        handleBasicCalc(solBox);
+      } else if (currentTab === 'same') {
+        handleSameDirCalc(solBox);
+      } else if (currentTab === 'oppose') {
+        handleOppositeDirCalc(solBox);
+      }
+    }
+
+    // 1. Basic (រូបមន្តគ្រឹះ) - Fixed to Standard string concatenation!
+    function handleBasicCalc(solBox) {
+      const dUnit = getUnit('d');
+      const tUnit = getUnit('t');
+      const vUnit = getUnit('v');
+
+      if (basicType === 'v') {
+        const valD = parseFloat(document.getElementById('basic-d').value);
+        const valT = parseFloat(document.getElementById('basic-t').value);
+
+        if (isNaN(valD) || isNaN(valT) || valD <= 0 || valT <= 0) {
+          solBox.innerHTML = '<span class="text-red-600 font-bold">⚠️ សូមបញ្ចូលចម្ងាយ និងរយៈពេលជាលេខវិជ្ជមាន។</span>';
+          return;
+        }
+
+        const v = valD / valT;
+        const speedOut = v.toFixed(2);
+
+        solBox.innerHTML = 
+          '<div class="p-4 bg-red-50 rounded-2xl border border-red-100 space-y-3 font-semibold text-slate-800">' +
+            '<p class="text-red-800 text-sm md:text-base font-bold">🔍 ដំណោះស្រាយ៖</p>' +
+            '<p>១. រូបមន្តគ្រឹះរកល្បឿន៖ <span class="text-blue-700">v = d ÷ t</span></p>' +
+            '<p>២. ជំនួសលេខចូល៖</p>' +
+            '<ul class="list-disc pl-6 text-slate-700 font-normal space-y-1">' +
+              '<li>ចម្ងាយផ្លូវ <strong class="font-bold text-slate-800">d = ' + valD + ' ' + dUnit + '</strong></li>' +
+              '<li>រយៈពេល <strong class="font-bold text-slate-800">t = ' + valT + ' ' + tUnit + ' (' + formatTimeLabel(valT) + ')</strong></li>' +
+            '</ul>' +
+            '<p>៣. គណនាផលចែក៖</p>' +
+            '<div class="bg-white p-3 rounded-xl border border-dashed text-center font-bold text-red-700 text-base">' +
+              'v = ' + valD + ' ÷ ' + valT + ' = ' + speedOut + ' ' + vUnit +
+            '</div>' +
+            '<p class="text-sm text-green-700 font-bold">👉 ដូចនេះ៖ ល្បឿនមធ្យមនៃវត្ថុគឺ ' + speedOut + ' ' + vUnit + '។</p>' +
+          '</div>';
+
+        // Update Speedometer UI
+        document.getElementById('speed-unit-lbl').textContent = vUnit;
+        const speedArc = document.getElementById('speed-progress-arc');
+        const speedNeedle = document.getElementById('speed-needle');
+        const speedValSpan = document.getElementById('speed-val');
+
+        const maxScale = currentUnitSystem === 'km-h' ? 120 : 30;
+        const cappedV = Math.min(speedOut, maxScale);
+        const angle = -90 + (cappedV / maxScale) * 180;
+        const dashoffset = 126 - (cappedV / maxScale) * 126;
+
+        let curV = 0;
+        const steps = 30;
+        let step = 0;
+
+        animId = setInterval(() => {
+          step++;
+          curV += v / steps;
+          if (step >= steps) {
+            clearInterval(animId);
+            speedValSpan.textContent = speedOut;
+            speedNeedle.style.transform = "rotate(" + angle + "deg)";
+            speedArc.style.strokeDashoffset = dashoffset;
+          } else {
+            speedValSpan.textContent = curV.toFixed(1);
+            const liveCapped = Math.min(curV, maxScale);
+            const liveAngle = -90 + (liveCapped / maxScale) * 180;
+            const liveDash = 126 - (liveCapped / maxScale) * 126;
+            speedNeedle.style.transform = "rotate(" + liveAngle + "deg)";
+            speedArc.style.strokeDashoffset = liveDash;
+          }
+        }, 30);
+
+      } else if (basicType === 'd') {
+        const valV = parseFloat(document.getElementById('basic-v').value);
+        const valT = parseFloat(document.getElementById('basic-t').value);
+
+        if (isNaN(valV) || isNaN(valT) || valV <= 0 || valT <= 0) {
+          solBox.innerHTML = '<span class="text-red-600 font-bold">⚠️ សូមបញ្ចូលល្បឿន និងរយៈពេលជាលេខវិជ្ជមាន។</span>';
+          return;
+        }
+
+        const d = valV * valT;
+        const dOut = d.toFixed(2);
+
+        solBox.innerHTML = 
+          '<div class="p-4 bg-red-50 rounded-2xl border border-red-100 space-y-3 font-semibold text-slate-800">' +
+            '<p class="text-red-800 text-sm md:text-base font-bold">🔍 ដំណោះស្រាយ៖</p>' +
+            '<p>១. រូបមន្តគ្រឹះរកចម្ងាយ៖ <span class="text-blue-700">d = v × t</span></p>' +
+            '<p>២. ជំនួសលេខចូល៖</p>' +
+            '<ul class="list-disc pl-6 text-slate-700 font-normal space-y-1">' +
+              '<li>ល្បឿនមធ្យម <strong class="font-bold text-slate-800">v = ' + valV + ' ' + vUnit + '</strong></li>' +
+              '<li>រយៈពេល <strong class="font-bold text-slate-800">t = ' + valT + ' ' + tUnit + ' (' + formatTimeLabel(valT) + ')</strong></li>' +
+            '</ul>' +
+            '<p>៣. គណនាផលគុណ៖</p>' +
+            '<div class="bg-white p-3 rounded-xl border border-dashed text-center font-bold text-red-700 text-base">' +
+              'd = ' + valV + ' × ' + valT + ' = ' + dOut + ' ' + dUnit +
+            '</div>' +
+            '<p class="text-sm text-green-700 font-bold">👉 ដូចនេះ៖ ចម្ងាយផ្លូវដែលទទួលបានគឺ ' + dOut + ' ' + dUnit + '។</p>' +
+          '</div>';
+
+        // Update Distance Bus UI
+        const vehicle = document.getElementById('sim-dist-vehicle');
+        const liveKm = document.getElementById('lbl-live-km');
+        const destLabel = document.getElementById('lbl-dest-dist');
+
+        destLabel.textContent = "ផ្ទះ (" + dOut + " " + dUnit + ")";
+
+        let progress = 0;
+        animId = setInterval(() => {
+          progress += 1.5;
+          if (progress >= 85) {
+            clearInterval(animId);
+            vehicle.style.left = '85%';
+            liveKm.textContent = dOut + " " + dUnit;
+          } else {
+            vehicle.style.left = progress + '%';
+            const currentVal = ((progress / 85) * d).toFixed(1);
+            liveKm.textContent = currentVal + " " + dUnit;
+          }
+        }, 30);
+
+      } else if (basicType === 't') {
+        const valD = parseFloat(document.getElementById('basic-d').value);
+        const valV = parseFloat(document.getElementById('basic-v').value);
+
+        if (isNaN(valD) || isNaN(valV) || valD <= 0 || valV <= 0) {
+          solBox.innerHTML = '<span class="text-red-600 font-bold">⚠️ សូមបញ្ចូលចម្ងាយ និងល្បឿនជាលេខវិជ្ជមាន។</span>';
+          return;
+        }
+
+        const t = valD / valV;
+        const tOut = t.toFixed(2);
+
+        solBox.innerHTML = 
+          '<div class="p-4 bg-red-50 rounded-2xl border border-red-100 space-y-3 font-semibold text-slate-800">' +
+            '<p class="text-red-800 text-sm md:text-base font-bold">🔍 ដំណោះស្រាយ៖</p>' +
+            '<p>១. រូបមន្តគ្រឹះរកពេលវេលា៖ <span class="text-blue-700">t = d ÷ v</span></p>' +
+            '<p>២. ជំនួសលេខចូល៖</p>' +
+            '<ul class="list-disc pl-6 text-slate-700 font-normal space-y-1">' +
+              '<li>ចម្ងាយ <strong class="font-bold text-slate-800">d = ' + valD + ' ' + dUnit + '</strong></li>' +
+              '<li>ល្បឿន <strong class="font-bold text-slate-800">v = ' + valV + ' ' + vUnit + '</strong></li>' +
+            '</ul>' +
+            '<p>៣. គណនាផលចែក៖</p>' +
+            '<div class="bg-white p-3 rounded-xl border border-dashed text-center font-bold text-red-700 text-base">' +
+              't = ' + valD + ' ÷ ' + valV + ' = ' + tOut + ' ' + tUnit +
+            '</div>' +
+            '<p class="text-sm text-green-700 font-bold">👉 ដូចនេះ៖ ពេលវេលាទទួលបានគឺ ' + formatTimeLabel(t) + ' (' + tOut + ' ' + tUnit + ')។</p>' +
+          '</div>';
+
+        // Update Clock UI
+        const clkHour = document.getElementById('clock-hour');
+        const clkMin = document.getElementById('clock-minute');
+        const clkSec = document.getElementById('clock-second');
+        const clkTimeText = document.getElementById('sim-time-text');
+
+        let curTime = 0;
+        if (currentUnitSystem === 'km-h') {
+          const targetSecAngle = t * 3600 * 6;
+          const targetMinAngle = t * 60 * 6;
+          const targetHourAngle = t * 30;
+
+          animId = setInterval(() => {
+            curTime += t / 100;
+            if (curTime >= t) {
+              clearInterval(animId);
+              clkHour.style.transform = "rotate(" + targetHourAngle + "deg)";
+              clkMin.style.transform = "rotate(" + targetMinAngle + "deg)";
+              clkSec.style.transform = "rotate(" + targetSecAngle + "deg)";
+              clkTimeText.textContent = formatHoursToKhmer(t);
+            } else {
+              clkHour.style.transform = "rotate(" + (curTime * 30) + "deg)";
+              clkMin.style.transform = "rotate(" + (curTime * 60 * 6) + "deg)";
+              clkSec.style.transform = "rotate(" + (curTime * 3600 * 6) + "deg)";
+              clkTimeText.textContent = formatHoursToKhmer(curTime);
+            }
+          }, 20);
+        } else {
+          const targetSecAngle = t * 6;
+          animId = setInterval(() => {
+            curTime += t / 50;
+            if (curTime >= t) {
+              clearInterval(animId);
+              clkSec.style.transform = "rotate(" + targetSecAngle + "deg)";
+              clkTimeText.textContent = Math.round(t) + " វិនាទី";
+            } else {
+              clkSec.style.transform = "rotate(" + (curTime * 6) + "deg)";
+              clkTimeText.textContent = Math.round(curTime) + " វិនាទី";
+            }
+          }, 40);
+        }
+      }
+    }
+
+    // 2. Same Direction (ចលនាស្របទិស) - Fixed to Standard string concatenation!
+    function handleSameDirCalc(solBox) {
+      const valV1 = parseFloat(document.getElementById('same-v1').value);
+      const valV2 = parseFloat(document.getElementById('same-v2').value);
+      const valTAhead = parseFloat(document.getElementById('same-t-ahead').value);
+
+      const dUnit = getUnit('d');
+      const tUnit = getUnit('t');
+      const vUnit = getUnit('v');
+
+      if (isNaN(valV1) || isNaN(valV2) || isNaN(valTAhead) || valV1 <= 0 || valV2 <= 0 || valTAhead < 0) {
+        solBox.innerHTML = '<span class="text-red-600 font-bold">⚠️ សូមបញ្ចូលល្បឿន និងរយៈពេលចេញមុនឱ្យបានត្រឹមត្រូវ។</span>';
+        return;
+      }
+
+      if (valV2 <= valV1) {
+        solBox.innerHTML = 
+          '<div class="p-4 bg-yellow-50 rounded-2xl border border-yellow-200 text-yellow-800 space-y-2 font-medium">' +
+            '<p class="font-bold">⚠️ មិនអាចដេញតាមទាន់ឡើយ៖</p>' +
+            '<p>ល្បឿនវត្ថុក្រោយ (v₂ = ' + valV2 + ' ' + vUnit + ') យឺតជាង ឬស្មើ វត្ថុទី១ (v₁ = ' + valV1 + ' ' + vUnit + ') ដូចនេះគ្មានថ្ងៃដេញទាន់ឡើយ។ ល្បឿនឡានក្រោយត្រូវតែលឿនជាង។</p>' +
+          '</div>';
+        resetRoadVisualizer();
+        return;
+      }
+
+      const dLead = valV1 * valTAhead; 
+      const vDiff = valV2 - valV1;     
+      const tCatch = dLead / vDiff;    
+      const dTotal = valV2 * tCatch;   
+
+      solBox.innerHTML = 
+        '<div class="bg-white rounded-2xl border border-gray-200 p-4 space-y-4 shadow-sm text-slate-800">' +
+          '<div class="bg-red-800 text-yellow-300 text-xs font-bold py-1.5 px-3 rounded-lg text-center">' +
+            'ចម្លើយគណនាតាមលំនាំសៀវភៅពុម្ភក្រសួង' +
+          '</div>' +
+
+          '<div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">' +
+            '<!-- Method 1 -->' +
+            '<div class="border-b md:border-b-0 md:border-r border-gray-200 pb-4 md:pb-0 md:pr-4 space-y-3">' +
+              '<h4 class="font-bold text-red-800 border-b pb-1">👉 របៀបទី ១</h4>' +
+              '<p class="font-semibold text-slate-600 underline text-[11px]">រកចម្ងាយដែលវត្ថុទី១ ចេញមុនបានក្នុងរយៈពេល ' + valTAhead + ' ' + tUnit + '៖</p>' +
+              '<p class="pl-2 text-xs font-bold text-slate-800">' + valV1 + vUnit + ' × ' + valTAhead + tUnit + ' = <span class="text-blue-600">' + dLead.toFixed(1) + ' ' + dUnit + '</span></p>' +
+              
+              '<p class="font-semibold text-slate-600 underline text-[11px]">ក្នុងរយៈពេល 1 ' + tUnit + ' វត្ថុទី២ ដេញជិតវត្ថុទី១ បាន៖</p>' +
+              '<p class="pl-2 text-xs font-bold text-slate-800">' + valV2 + dUnit + ' - ' + valV1 + dUnit + ' = <span class="text-blue-600">' + vDiff.toFixed(1) + ' ' + dUnit + '</span></p>' +
+              
+              '<p class="font-semibold text-slate-600 underline text-[11px]">រកថេរវេលាដែលវត្ថុទី២ ប្រើដើម្បីដេញទាន់៖</p>' +
+              '<p class="pl-2 text-xs font-bold text-slate-800">' +
+                '1 ' + tUnit + ' × ' + dLead.toFixed(1) + dUnit + ' / ' + vDiff.toFixed(1) + dUnit + ' = <span class="text-blue-600">' + tCatch.toFixed(2) + ' ' + tUnit + '</span>' +
+              '</p>' +
+              '<p class="text-xs font-bold text-green-700 mt-2">ដូចនេះ៖ ប្រើរយៈពេលដេញទាន់អស់ <span class="underline">' + formatTimeLabel(tCatch) + '</span>។</p>' +
+            '</div>' +
+
+            '<!-- Method 2 -->' +
+            '<div class="space-y-3">' +
+              '<h4 class="font-bold text-red-800 border-b pb-1">👉 របៀបទី ២</h4>' +
+              '<p class="font-semibold text-[11px] text-slate-600">តាង <strong class="text-blue-600">t</strong> ជាថេរវេលាដែលវត្ថុទី២ ដេញទាន់វត្ថុទី១</p>' +
+              '<p class="text-xs">វត្ថុទី១ ចរបានចម្ងាយ៖ <strong class="text-slate-800">' + valV1 + '(t + ' + valTAhead + ')</strong></p>' +
+              '<p class="text-xs">វត្ថុទី២ ចរបានចម្ងាយ៖ <strong class="text-slate-800">' + valV2 + 't</strong></p>' +
+              '<p class="text-xs font-semibold text-slate-600 underline">ចម្ងាយទាំងពីរត្រូវស្មើគ្នា៖</p>' +
+              '<div class="bg-gray-50 p-2 rounded-lg text-[11px] space-y-1 font-mono font-bold text-slate-700 border">' +
+                '<p>' + valV2 + 't = ' + valV1 + '(t + ' + valTAhead + ')</p>' +
+                '<p>' + valV2 + 't = ' + valV1 + 't + ' + dLead.toFixed(1) + '</p>' +
+                '<p>' + valV2 + 't - ' + valV1 + 't = ' + dLead.toFixed(1) + '</p>' +
+                '<p>' + vDiff.toFixed(1) + 't = ' + dLead.toFixed(1) + ' => t = ' + dLead.toFixed(1) + ' / ' + vDiff.toFixed(1) + ' = ' + tCatch.toFixed(2) + '</p>' +
+              '</div>' +
+              '<p class="text-xs font-bold text-green-700 mt-2">ដូចនេះ៖ នឹងជួបគ្នាប្រើរយៈពេល <strong class="text-blue-600">' + tCatch.toFixed(2) + ' ' + tUnit + '</strong> ក្រោយមក។</p>' +
+            '</div>' +
+          '</div>' +
+
+          '<!-- Verification -->' +
+          '<div class="border-t border-dashed border-gray-200 pt-3 space-y-2">' +
+            '<h4 class="font-bold text-green-800 text-xs">✔️ ផ្ទៀងផ្ទាត់ឡើងវិញ៖</h4>' +
+            '<ul class="list-disc pl-6 text-xs text-gray-700 space-y-1">' +
+              '<li>វត្ថុទី១ ចរបានចម្ងាយ៖ ' + valV1 + ' × (' + tCatch.toFixed(2) + ' + ' + valTAhead + ') = <strong class="text-slate-800">' + (valV1 * (tCatch + valTAhead)).toFixed(1) + ' ' + dUnit + '</strong></li>' +
+              '<li>វត្ថុទី២ ចរបានចម្ងាយ៖ ' + valV2 + ' × ' + tCatch.toFixed(2) + ' = <strong class="text-slate-800">' + (valV2 * tCatch).toFixed(1) + ' ' + dUnit + '</strong></li>' +
+            '</ul>' +
+            '<div class="text-xs font-bold text-blue-700 text-center bg-blue-50 py-1.5 rounded-lg border border-blue-100">' +
+              (valV1 * (tCatch + valTAhead)).toFixed(1) + ' ' + dUnit + ' = ' + (valV2 * tCatch).toFixed(1) + ' ' + dUnit + ' (ចម្ងាយទាំងពីរស្មើគ្នាពិតប្រាកដ)' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      // Setup road animations
+      const car1 = document.getElementById('vehicle1');
+      const car2 = document.getElementById('vehicle2');
+      const car1Badge = document.getElementById('v1-km-badge');
+      const car2Badge = document.getElementById('v2-km-badge');
+      const flag = document.getElementById('meeting-flag');
+      const liveTimer = document.getElementById('live-timer');
+
+      liveTimer.classList.remove('hidden');
+      flag.classList.add('hidden');
+
+      document.getElementById('road-start-label').textContent = "ចំណុច A (0 " + dUnit + ")";
+      document.getElementById('road-end-label').textContent = "ទាន់គ្នាត្រង់៖ " + dTotal.toFixed(1) + " " + dUnit;
+
+      let startTime = null;
+      const animationDuration = 5000; 
+
+      const endLeftPercent = 80; 
+      const car1StartPercent = (1 - (valV1 / valV2)) * endLeftPercent; 
+
+      function run(timestamp) {
+        if (!startTime) startTime = timestamp;
+        const elapsed = timestamp - startTime;
+        const progress = Math.min(elapsed / animationDuration, 1);
+
+        const p2 = progress * endLeftPercent;
+        const p1 = car1StartPercent + (progress * (endLeftPercent - car1StartPercent));
+
+        car1.style.left = p1 + '%';
+        car2.style.left = p2 + '%';
+
+        const liveT = progress * tCatch;
+        const liveD1 = dLead + (valV1 * liveT);
+        const liveD2 = valV2 * liveT;
+
+        car1Badge.textContent = liveD1.toFixed(1) + " " + dUnit;
+        car2Badge.textContent = liveD2.toFixed(1) + " " + dUnit;
+        liveTimer.textContent = "ម៉ោង៖ " + formatTimeLabel(liveT);
+
+        if (progress < 1) {
+          animId = requestAnimationFrame(run);
+        } else {
+          flag.style.left = (endLeftPercent + 2) + '%';
+          flag.classList.remove('hidden');
+          car1Badge.textContent = dTotal.toFixed(1) + " " + dUnit;
+          car2Badge.textContent = dTotal.toFixed(1) + " " + dUnit;
+          liveTimer.textContent = "ដេញទាន់គ្នានៅម៉ោង៖ " + formatTimeLabel(tCatch);
+        }
+      }
+
+      animId = requestAnimationFrame(run);
+    }
+
+    // 3. Opposite Direction (ចលនាច្រាសទិស) - Fixed to Standard string concatenation!
+    function handleOppositeDirCalc(solBox) {
+      const valD = parseFloat(document.getElementById('opp-total-d').value);
+      const valV1 = parseFloat(document.getElementById('opp-v1').value);
+      const valV2 = parseFloat(document.getElementById('opp-v2').value);
+      const valTAhead = parseFloat(document.getElementById('opp-t-ahead').value);
+
+      const dUnit = getUnit('d');
+      const tUnit = getUnit('t');
+      const vUnit = getUnit('v');
+
+      if (isNaN(valD) || isNaN(valV1) || isNaN(valV2) || isNaN(valTAhead) || valD <= 0 || valV1 <= 0 || valV2 <= 0 || valTAhead < 0) {
+        solBox.innerHTML = '<span class="text-red-600 font-bold">⚠️ សូមបញ្ចូលព័ត៌មានឱ្យបានគ្រប់ជ្រុងជ្រោយ។</span>';
+        return;
+      }
+
+      const dLead = valV1 * valTAhead; 
+
+      if (dLead >= valD) {
+        solBox.innerHTML = 
+          '<div class="p-4 bg-yellow-50 rounded-2xl border border-yellow-200 text-yellow-800 space-y-2 font-medium">' +
+            '<p class="font-bold">⚠️ ទិន្នន័យមិនត្រឹមត្រូវ៖</p>' +
+            '<p>ចម្ងាយដែលឡានទី១ ចេញមុនបាន (v₁ × t_មុន = ' + dLead.toFixed(1) + ' ' + dUnit + ') គឺហួសចម្ងាយផ្លូវសរុប (' + valD + ' ' + dUnit + ')។ សូមបញ្ចូលរយៈពេលចេញមុនឱ្យតូចជាងនេះ។</p>' +
+          '</div>';
+        resetRoadVisualizer();
+        return;
+      }
+
+      const dRemaining = valD - dLead; 
+      const vSum = valV1 + valV2;      
+      const tMeet = dRemaining / vSum;   
+      const dMeetA = dLead + (valV1 * tMeet); 
+
+      let aheadHTML = "";
+      if (valTAhead > 0) {
+        aheadHTML = '<p class="font-semibold text-slate-600 underline text-[11px]">រកចម្ងាយដែលអ្នកទី១ ចេញមុនបាន៖</p>' +
+                    '<p class="pl-2 text-xs font-bold text-slate-800">' + valV1 + vUnit + ' × ' + valTAhead + tUnit + ' = <span class="text-blue-600">' + dLead.toFixed(1) + dUnit + '</span></p>' +
+                    '<p class="font-semibold text-slate-600 underline text-[11px]">ចម្ងាយផ្លូវដែលនៅសល់៖</p>' +
+                    '<p class="pl-2 text-xs font-bold text-slate-800">' + valD + dUnit + ' - ' + dLead.toFixed(1) + dUnit + ' = <span class="text-blue-600">' + dRemaining.toFixed(1) + dUnit + '</span></p>';
+      }
+
+      solBox.innerHTML = 
+        '<div class="bg-white rounded-2xl border border-gray-200 p-4 space-y-4 shadow-sm text-slate-800">' +
+          '<div class="bg-red-800 text-yellow-300 text-xs font-bold py-1.5 px-3 rounded-lg text-center">' +
+            'ចម្លើយគណនាតាមលំនាំសៀវភៅពុម្ភក្រសួង (ទំព័រទី ៩៦)' +
+          '</div>' +
+
+          '<div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">' +
+            '<!-- Method 1 -->' +
+            '<div class="border-b md:border-b-0 md:border-r border-gray-200 pb-4 md:pb-0 md:pr-4 space-y-3">' +
+              '<h4 class="font-bold text-red-800 border-b pb-1">👉 របៀបទី ១</h4>' +
+              aheadHTML +
+
+              '<p class="font-semibold text-slate-600 underline text-[11px]">រកចម្ងាយផ្លូវដែលអ្នកទាំងពីរជិះជិតគ្នាជួបគ្នាក្នុង 1 ' + tUnit + '៖</p>' +
+              '<p class="pl-2 text-xs font-bold text-slate-800">' + valV1 + dUnit + ' + ' + valV2 + dUnit + ' = <span class="text-blue-600">' + vSum.toFixed(1) + dUnit + '</span></p>' +
+              
+              '<p class="font-semibold text-slate-600 underline text-[11px]">រកថេរវេលាដែលអ្នកទាំងពីរប្រើដើម្បីមកជួបគ្នា៖</p>' +
+              '<div class="pl-2 text-xs font-bold text-slate-800">' +
+                '1 ' + tUnit + ' × ' + dRemaining.toFixed(1) + dUnit + ' / ' + vSum.toFixed(1) + dUnit + ' = <span class="text-blue-600">' + tMeet.toFixed(2) + tUnit + '</span>' +
+              '</div>' +
+              '<p class="text-xs font-bold text-green-700 mt-2">ដូចនេះ៖ អ្នកទាំងពីរជួបគ្នាដោយប្រើរយៈពេលអស់ <span class="underline">' + formatTimeLabel(tMeet) + '</span>។</p>' +
+            '</div>' +
+
+            '<!-- Method 2 -->' +
+            '<div class="space-y-3">' +
+              '<h4 class="font-bold text-red-800 border-b pb-1">👉 របៀបទី ២</h4>' +
+              '<p class="font-semibold text-[11px] text-slate-600">តាង <strong class="text-blue-600">t</strong> ជាថេរវេលាកង់ និងម៉ូតូជួបគ្នា</p>' +
+              '<p class="text-xs">កង់ចរបានចម្ងាយ៖ <strong class="text-slate-800">' + valV1 + 't</strong></p>' +
+              '<p class="text-xs">ម៉ូតូចរបានចម្ងាយ៖ <strong class="text-slate-800">' + valV2 + 't</strong></p>' +
+              '<p class="text-xs font-semibold text-slate-600 underline">ផលបូកចម្ងាយទាំងពីរត្រូវស្មើនឹងចម្ងាយសរុប៖</p>' +
+              '<div class="bg-gray-50 p-2 rounded-lg text-[11px] space-y-1 font-mono font-bold text-slate-700 border">' +
+                '<p>' + valV1 + 't + ' + valV2 + 't = ' + valD + '</p>' +
+                '<p>' + vSum.toFixed(1) + 't = ' + valD + '</p>' +
+                '<p>t = ' + valD + ' / ' + vSum.toFixed(1) + ' = ' + tMeet.toFixed(2) + '</p>' +
+              '</div>' +
+              '<p class="text-xs font-bold text-green-700 mt-2">ដូចនេះ៖ អ្នកទាំងពីរនឹងជួបគ្នានៅ <strong class="text-blue-600">' + tMeet.toFixed(2) + ' ' + tUnit + '</strong> ក្រោយមក។</p>' +
+            '</div>' +
+          '</div>' +
+
+          '<!-- Verification -->' +
+          '<div class="border-t border-dashed border-gray-200 pt-3 space-y-2">' +
+            '<h4 class="font-bold text-green-800 text-xs">✔️ ផ្ទៀងផ្ទាត់ឡើងវិញ៖</h4>' +
+            '<ul class="list-disc pl-6 text-xs text-gray-700 space-y-1">' +
+              '<li>កង់ចរបានចម្ងាយ៖ ' + valV1 + ' × ' + tMeet.toFixed(2) + ' = <strong class="text-slate-800">' + (valV1 * tMeet).toFixed(1) + ' ' + dUnit + '</strong></li>' +
+              '<li>ម៉ូតូចរបានចម្ងាយ៖ ' + valV2 + ' × ' + tMeet.toFixed(2) + ' = <strong class="text-slate-800">' + (valV2 * tMeet).toFixed(1) + ' ' + dUnit + '</strong></li>' +
+            '</ul>' +
+            '<div class="text-xs font-bold text-blue-700 text-center bg-blue-50 py-1.5 rounded-lg border border-blue-100">' +
+              (valV1 * tMeet).toFixed(1) + ' ' + dUnit + ' + ' + (valV2 * tMeet).toFixed(1) + ' ' + dUnit + ' = ' + ((valV1 * tMeet) + (valV2 * tMeet)).toFixed(1) + ' ' + dUnit + ' (ស្មើនឹងចម្ងាយសរុបពិតប្រាកដ)' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      // Setup Road Animations
+      const car1 = document.getElementById('vehicle1');
+      const car2 = document.getElementById('vehicle2');
+      const car1Badge = document.getElementById('v1-km-badge');
+      const car2Badge = document.getElementById('v2-km-badge');
+      const flag = document.getElementById('meeting-flag');
+      const liveTimer = document.getElementById('live-timer');
+
+      liveTimer.classList.remove('hidden');
+      flag.classList.add('hidden');
+
+      document.getElementById('road-start-label').textContent = "A (0 " + dUnit + ")";
+      document.getElementById('road-end-label').textContent = "B (" + valD.toFixed(1) + " " + dUnit + ")";
+
+      const endRightPercent = 80;
+      const meetPercent = (dMeetA / valD) * endRightPercent;
+      const car1AheadPercent = (dLead / valD) * endRightPercent;
+
+      const totalAnimTime = 5000;
+      const phase1Ratio = valTAhead > 0 ? (valTAhead / (valTAhead + tMeet)) : 0;
+      const phase1Duration = totalAnimTime * phase1Ratio;
+      const phase2Duration = totalAnimTime - phase1Duration;
+
+      let startTime = null;
+
+      function run(timestamp) {
+        if (!startTime) startTime = timestamp;
+        const elapsed = timestamp - startTime;
+        const progress = Math.min(elapsed / totalAnimTime, 1);
+
+        if (elapsed < phase1Duration && valTAhead > 0) {
+          const phase1Progress = elapsed / phase1Duration;
+          const p1 = phase1Progress * car1AheadPercent;
+          
+          car1.style.left = p1 + '%';
+          car2.style.left = endRightPercent + '%';
+
+          const liveT = phase1Progress * valTAhead;
+          const liveD1 = valV1 * liveT;
+
+          car1Badge.textContent = liveD1.toFixed(1) + " " + dUnit;
+          car2Badge.textContent = "0 " + dUnit;
+          liveTimer.textContent = "ម៉ោង៖ " + formatTimeLabel(liveT) + " (កង់ចេញមុន)";
+        } else {
+          const phase2Progress = valTAhead > 0 
+            ? Math.min((elapsed - phase1Duration) / phase2Duration, 1)
+            : progress;
+
+          const p1 = car1AheadPercent + (phase2Progress * (meetPercent - car1AheadPercent));
+          const p2 = endRightPercent - (phase2Progress * (endRightPercent - meetPercent));
+
+          car1.style.left = p1 + '%';
+          car2.style.left = p2 + '%';
+
+          const liveTPhase2 = phase2Progress * tMeet;
+          const liveT = valTAhead + liveTPhase2;
+          const liveD1 = dLead + (valV1 * liveTPhase2);
+          const liveD2 = valV2 * liveTPhase2;
+
+          car1Badge.textContent = liveD1.toFixed(1) + " " + dUnit;
+          car2Badge.textContent = liveD2.toFixed(1) + " " + dUnit;
+          liveTimer.textContent = "ម៉ោង៖ " + formatTimeLabel(liveT) + " (កំពុងធ្វើដំណើរជួបគ្នា)";
+        }
+
+        if (progress < 1) {
+          animId = requestAnimationFrame(run);
+        } else {
+          flag.style.left = (meetPercent + 2) + '%';
+          flag.classList.remove('hidden');
+          
+          car1Badge.textContent = dMeetA.toFixed(1) + " " + dUnit;
+          car2Badge.textContent = (valD - dMeetA).toFixed(1) + " " + dUnit;
+          liveTimer.textContent = "ជួបគ្នានៅម៉ោង៖ " + formatTimeLabel(valTAhead + tMeet);
+        }
+      }
+
+      animId = requestAnimationFrame(run);
+    }
+
+    function formatHoursToKhmer(h) {
+      if (h < 0) return "0 វិនាទី";
+      const hours = Math.floor(h);
+      const remMin = (h - hours) * 60;
+      const minutes = Math.floor(remMin);
+      const seconds = Math.round((remMin - minutes) * 60);
+      
+      let out = "";
+      if (hours > 0) out += hours + " ម៉ោង ";
+      if (minutes > 0) out += minutes + " នាទី ";
+      if (seconds > 0) out += seconds + " វិនាទី";
+      if (hours === 0 && minutes === 0 && seconds === 0) out = "0 វិនាទី";
+      return out.trim();
+    }
+  </script>
+</body>
+</html>

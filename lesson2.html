@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>គណិតវិទ្យា ថ្នាក់ទី៦ | ឧបករណ៍ជំនួយការបង្រៀន លោកគ្រូ មិច សំអូន</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Khmer -->
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Kantumruy Pro', 'Inter', sans-serif;
+        }
+        .bg-banner {
+            background-color: #0d3493;
+            background-image: radial-gradient(#1e4ed8 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen">
+
+    <!-- ==================== ផ្នែកក្បាលកម្មវិធី (HEADER BANNER) ==================== -->
+    <div class="bg-banner p-6 text-white text-center shadow-lg relative border-b-4 border-yellow-400">
+        <div class="inline-flex items-center bg-yellow-400 text-slate-950 px-5 py-1.5 rounded-full text-sm font-bold shadow-md mb-4 gap-2">
+            <span>🎓</span> ឧបករណ៏ជំនួយការបង្រៀនរបស់ លោកគ្រូ មិច សំអូន
+        </div>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-yellow-400 tracking-wide mb-3">
+            ចំនួនទសភាគ <span class="text-white">||</span> ថ្នាក់ទី៦
+        </h1>
+        <p class="text-sm md:text-lg text-blue-100 font-medium max-w-2xl mx-auto mb-2">
+            មេរៀនទី២៖ ចំនួនទសភាគ (អំណាន សំណេរ និងការប្តូរប្រភាគ)
+        </p>
+        <p class="text-xs md:text-sm text-yellow-300 font-semibold">
+            រៀបចំ និងបង្រៀនដោយ៖ លោកគ្រូ មិច សំអូន
+        </p>
+    </div>
+
+    <!-- ==================== ផ្នែកមាតិកាកម្មវិធី ==================== -->
+    <div class="max-w-6xl mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- ផ្នែកខាងឆ្វេង៖ ប្រអប់ឧបករណ៍គណនា និងបង្ហាញរូបភាព (២ ភាគ ៣ នៃអេក្រង់) -->
+        <div class="lg:col-span-2 space-y-6">
+            
+            <!-- ក្តារជ្រើសរើសផ្ទាំងឧបករណ៍ -->
+            <div class="bg-white p-2 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap gap-1">
+                <button onclick="switchTab('visualizer')" id="tabVisualizer" class="flex-1 py-2.5 px-4 rounded-xl font-bold text-sm transition bg-blue-600 text-white shadow-sm">
+                    📦 គំរូប្រអប់មេត្រីត្រីមាត្រ (3D Cubes)
+                </button>
+                <button onclick="switchTab('converter')" id="tabConverter" class="flex-1 py-2.5 px-4 rounded-xl font-bold text-sm transition text-slate-600 hover:bg-slate-50">
+                    🔄 ប្តូរប្រភាគជាទសភាគ
+                </button>
+                <button onclick="switchTab('reader')" id="tabReader" class="flex-1 py-2.5 px-4 rounded-xl font-bold text-sm transition text-slate-600 hover:bg-slate-50">
+                    ✍️ ក្តារអានចំនួនទសភាគ
+                </button>
+            </div>
+
+            <!-- ផ្ទាំងទី ១៖ គំរូប្រអប់មេត្រី (3D Cubes Visualizer) -->
+            <div id="panelVisualizer" class="bg-white p-5 rounded-2xl shadow-md border border-slate-200 space-y-6">
+                <h2 class="text-lg font-bold text-blue-900 border-b pb-2">📦 ម៉ូដែលប្រអប់មេត្រី 3D (១ដុំស្មើ ១០០០គ្រាប់)</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    
+                    <!-- ផ្នែកគ្រប់គ្រងការបញ្ជូលលេខ -->
+                    <div class="space-y-3">
+                        
+                        <!-- ដុំពេញ -->
+                        <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl border border-slate-200 shadow-sm">
+                            <div class="flex flex-col">
+                                <span class="font-bold text-slate-700 text-sm">ដុំពេញ (Whole Blocks):</span>
+                                <span class="text-[10px] text-slate-400">១ដុំស្មើ ១០០០គ្រាប់</span>
+                            </div>
+                            <div class="flex items-center gap-1 bg-white p-1 rounded-lg border border-slate-300">
+                                <button onclick="changeVal('Whole', -1)" class="w-8 h-8 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition flex items-center justify-center select-none">-</button>
+                                <input type="number" id="inpWhole" value="1" oninput="updateVisualizerFromInput('Whole')" class="w-12 text-center font-bold text-lg text-blue-600 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
+                                <button onclick="changeVal('Whole', 1)" class="w-8 h-8 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition flex items-center justify-center select-none">+</button>
+                            </div>
+                        </div>
+
+                        <!-- បន្ទះរយ -->
+                        <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl border border-slate-200 shadow-sm">
+                            <div class="flex flex-col">
+                                <span class="font-bold text-slate-700 text-sm">បន្ទះរយ (Slices of 100):</span>
+                                <span class="text-[10px] text-slate-400">១បន្ទះស្មើ ១០០គ្រាប់</span>
+                            </div>
+                            <div class="flex items-center gap-1 bg-white p-1 rounded-lg border border-slate-300">
+                                <button onclick="changeVal('Slices', -1)" class="w-8 h-8 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition flex items-center justify-center select-none">-</button>
+                                <input type="number" id="inpSlices" value="3" oninput="updateVisualizerFromInput('Slices')" class="w-12 text-center font-bold text-lg text-blue-600 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
+                                <button onclick="changeVal('Slices', 1)" class="w-8 h-8 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition flex items-center justify-center select-none">+</button>
+                            </div>
+                        </div>
+
+                        <!-- សរសរដប់ -->
+                        <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl border border-slate-200 shadow-sm">
+                            <div class="flex flex-col">
+                                <span class="font-bold text-slate-700 text-sm">សរសរដប់ (Columns of 10):</span>
+                                <span class="text-[10px] text-slate-400">១សរសរស្មើ ១០គ្រាប់</span>
+                            </div>
+                            <div class="flex items-center gap-1 bg-white p-1 rounded-lg border border-slate-300">
+                                <button onclick="changeVal('Columns', -1)" class="w-8 h-8 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition flex items-center justify-center select-none">-</button>
+                                <input type="number" id="inpColumns" value="5" oninput="updateVisualizerFromInput('Columns')" class="w-12 text-center font-bold text-lg text-blue-600 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
+                                <button onclick="changeVal('Columns', 1)" class="w-8 h-8 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition flex items-center justify-center select-none">+</button>
+                            </div>
+                        </div>
+
+                        <!-- គ្រាប់រាយ -->
+                        <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl border border-slate-200 shadow-sm">
+                            <div class="flex flex-col">
+                                <span class="font-bold text-slate-700 text-sm">គ្រាប់រាយ (Individual Cubes):</span>
+                                <span class="text-[10px] text-slate-400">១គ្រាប់ទោល</span>
+                            </div>
+                            <div class="flex items-center gap-1 bg-white p-1 rounded-lg border border-slate-300">
+                                <button onclick="changeVal('Cubes', -1)" class="w-8 h-8 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition flex items-center justify-center select-none">-</button>
+                                <input type="number" id="inpCubes" value="9" oninput="updateVisualizerFromInput('Cubes')" class="w-12 text-center font-bold text-lg text-blue-600 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
+                                <button onclick="changeVal('Cubes', 1)" class="w-8 h-8 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition flex items-center justify-center select-none">+</button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- ផ្នែកគំនូរតាង 3D និងរូបមន្ត -->
+                    <div class="flex flex-col items-center justify-center p-4 bg-slate-50 rounded-xl border border-slate-200 w-full overflow-hidden">
+                        
+                        <!-- កែសម្រួល៖ គំនូរប្រអប់មេត្រី 3D បង្ហាញដុំទាំងអស់តម្រៀបគ្នា (HTML Canvases Container) -->
+                        <div class="flex flex-wrap gap-3 mb-4 justify-center items-center w-full">
+                            <!-- ផ្នែកប្រអប់ដុំពេញទាំងអស់នឹងត្រូវបានបង្កើតឡើងដោយកូដ JS ស្វ័យប្រវត្តិតាមចំនួនលេខ -->
+                            <div id="wholeBlocksWrapper" class="flex flex-wrap gap-3 justify-center items-center"></div>
+                            
+                            <!-- ផ្នែកទសភាគ 3D (បង្ហាញជានិច្ច) -->
+                            <div class="flex flex-col items-center">
+                                <span class="text-[10px] text-slate-500 font-bold mb-1">ផ្នែកទសភាគ</span>
+                                <canvas id="fractionCanvas" width="160" height="150" class="border border-slate-200 rounded-lg bg-white shadow-sm"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- រូបមន្តគណនា និងប៊ូតុងសំឡេង -->
+                        <div class="text-center space-y-2 w-full">
+                            <div class="flex items-center justify-center text-sm font-bold text-slate-700">
+                                សរសេរជាប្រភាគ៖ <span id="visFraction" class="ml-2 font-bold text-blue-600">1359/1000</span>
+                            </div>
+                            <div class="text-sm font-bold text-slate-700">
+                                សរសេរជាទសភាគ៖ <span id="visDecimal" class="ml-2 font-bold text-emerald-600">1.359</span>
+                            </div>
+                            
+                            <!-- ប្រអប់អំណានជាមួយប៊ូតុងសំឡេង Google TTS -->
+                            <div class="bg-yellow-100 text-slate-900 font-bold text-sm px-4 py-2 rounded-xl border border-yellow-200 flex items-center justify-between gap-3 shadow-sm">
+                                <div class="text-left leading-relaxed">🔊 អានថា៖ <br><span id="visReading" class="text-blue-900 font-bold">មួយចុចបីរយហាសិបប្រាំបួន</span></div>
+                                <button onclick="speakCurrentText('visReading')" class="bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-2.5 py-1.5 text-xs font-bold transition flex items-center gap-1 shadow shrink-0">
+                                    📢 និយាយ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ប៊ូតុងរហ័សសម្រាប់លំហាត់ទី ១ ក្នុងមេរៀន -->
+                <div class="pt-3 border-t border-slate-100">
+                    <span class="block text-xs font-semibold text-slate-500 mb-2">ចុចលីករហ័សតាមគំរូបង្រៀន ឬលំហាត់៖</span>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="setVisPreset(1, 0, 2, 5)" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded font-medium transition">គំរូ ១៖ 1.025</button>
+                        <button onclick="setVisPreset(0, 1, 3, 5)" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded font-medium transition">គំរូ ២៖ 0.135</button>
+                        <button onclick="setVisPreset(0, 2, 0, 0)" class="px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs rounded font-medium transition">លំហាត់ ១.ក (0.200)</button>
+                        <button onclick="setVisPreset(0, 1, 5, 0)" class="px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs rounded font-medium transition">លំហាត់ ១.ខ (0.150)</button>
+                        <button onclick="setVisPreset(0, 4, 0, 0)" class="px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs rounded font-medium transition">លំហាត់ ១.គ (0.400)</button>
+                    </div>
+                </div>
+
+                <!-- ផ្នែករក្សាទុកទិន្នន័យ -->
+                <div class="pt-4 border-t border-slate-200 flex gap-2">
+                    <input type="text" id="visTitle" class="flex-grow px-3 py-2 border rounded-xl text-sm focus:outline-none focus:border-blue-500" placeholder="បញ្ចូលចំណងជើងលំហាត់...">
+                    <button onclick="saveVisualizer()" class="bg-yellow-500 hover:bg-yellow-600 text-slate-950 font-bold px-4 py-2 text-xs rounded-xl transition shrink-0">
+                        💾 រក្សាទុកក្នុងបញ្ជី
+                    </button>
+                </div>
+            </div>
+
+            <!-- ផ្ទាំងទី ២៖ ប្តូរប្រភាគជាទសភាគ (Fraction to Decimal Converter) -->
+            <div id="panelConverter" class="bg-white p-5 rounded-2xl shadow-md border border-slate-200 space-y-4 hidden">
+                <h2 class="text-lg font-bold text-blue-900 border-b pb-2">🔄 ប្តូរប្រភាគទៅជាចំនួនទសភាគ</h2>
+                
+                <div class="flex items-center justify-center gap-6 py-4 bg-slate-50 rounded-2xl border border-slate-200">
+                    <div class="flex flex-col items-center">
+                        <!-- ភាគយក -->
+                        <input type="number" id="convNum" class="w-24 p-2 text-center font-bold text-2xl border-b-2 border-slate-400 focus:border-blue-500 focus:outline-none bg-white rounded-t-lg shadow-sm" value="152">
+                        <div class="w-20 border-t-2 border-slate-400 my-1.5"></div>
+                        <!-- ភាគបែង -->
+                        <input type="number" id="convDen" class="w-24 p-2 text-center font-bold text-2xl border-2 border-slate-300 focus:border-blue-500 focus:outline-none bg-white rounded-b-lg shadow-sm" value="10">
+                    </div>
+                    <span class="text-3xl font-bold text-slate-400">=</span>
+                    <div class="bg-blue-50 px-5 py-4 rounded-2xl border-2 border-blue-200 shadow-sm min-w-[120px] text-center">
+                        <span id="convResult" class="text-3xl font-extrabold text-blue-800">15.2</span>
+                    </div>
+                </div>
+
+                <!-- ប្រអប់បង្ហាញអំណានជាមួយប៊ូតុងសំឡេង -->
+                <div class="bg-slate-50 p-4 rounded-xl space-y-3">
+                    <div class="text-sm font-bold text-slate-700 flex items-center justify-between bg-white p-3 rounded-lg border">
+                        <div class="leading-relaxed">🔊 អំណានខ្មែរ៖ <br><span id="convKhmer" class="text-blue-900 font-bold">-</span></div>
+                        <button onclick="speakCurrentText('convKhmer')" class="bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-2.5 py-1.5 text-xs font-bold transition flex items-center gap-1 shadow shrink-0">
+                            📢 និយាយ
+                        </button>
+                    </div>
+                    <div class="text-sm font-bold text-slate-700 flex items-center justify-between bg-white p-3 rounded-lg border">
+                        <div class="leading-relaxed">🔊 English Read: <br><span id="convEnglish" class="text-emerald-800 font-semibold">-</span></div>
+                        <button onclick="speakCurrentText('convEnglish', 'en')" class="bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg px-2.5 py-1.5 text-xs font-bold transition flex items-center gap-1 shadow shrink-0">
+                            📢 Speak
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ប៊ូតុងគំរូ លំហាត់ទី ២ -->
+                <div class="pt-2 border-t border-slate-100">
+                    <span class="block text-xs font-semibold text-slate-500 mb-2">លំហាត់គំរូទី ២៖</span>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="setConvPreset(152, 1000)" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded font-medium transition">ក. 152/1000</button>
+                        <button onclick="setConvPreset(75, 1000)" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded font-medium transition">ខ. 75/1000</button>
+                        <button onclick="setConvPreset(2630, 1000)" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded font-medium transition">គ. 2630/1000</button>
+                        <button onclick="setConvPreset(35421, 1000)" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded font-medium transition">ឃ. 35421/1000</button>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-slate-200 flex gap-2">
+                    <input type="text" id="convTitle" class="flex-grow px-3 py-2 border rounded-xl text-sm focus:outline-none" placeholder="បញ្ចូលចំណងជើងលំហាត់...">
+                    <button onclick="saveConverter()" class="bg-yellow-500 hover:bg-yellow-600 text-slate-950 font-bold px-4 py-2 text-xs rounded-xl transition">
+                        💾 រក្សាទុក
+                    </button>
+                </div>
+            </div>
+
+            <!-- ផ្ទាំងទី ៣៖ ក្តារអានចំនួនទសភាគ (Decimal Number Reader) -->
+            <div id="panelReader" class="bg-white p-5 rounded-2xl shadow-md border border-slate-200 space-y-4 hidden">
+                <h2 class="text-lg font-bold text-blue-900 border-b pb-2">✍️ ក្តារអាន និងសរសេរចំនួនទសភាគ</h2>
+                
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">បញ្ចូលចំនួនទសភាគ៖</label>
+                    <input type="text" id="readerInput" class="w-full px-4 py-3 text-2xl border-2 border-slate-200 rounded-xl focus:outline-none focus:border-blue-500 tracking-wider text-center font-bold text-blue-800" value="2.523" oninput="processReader()">
+                </div>
+
+                <!-- ប្រអប់បង្ហាញអំណានជាមួយប៊ូតុងសំឡេង -->
+                <div class="bg-slate-50 p-4 rounded-xl space-y-3">
+                    <div class="text-sm font-bold text-slate-700 flex items-center justify-between bg-white p-3 rounded-lg border">
+                        <div class="leading-relaxed">🔊 អំណានខ្មែរ៖ <br><span id="readerKhmer" class="text-blue-900 font-bold">-</span></div>
+                        <button onclick="speakCurrentText('readerKhmer')" class="bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-2.5 py-1.5 text-xs font-bold transition flex items-center gap-1 shadow shrink-0">
+                            📢 និយាយ
+                        </button>
+                    </div>
+                    <div class="text-sm font-bold text-slate-700 flex items-center justify-between bg-white p-3 rounded-lg border">
+                        <div class="leading-relaxed">🔊 English Read: <br><span id="readerEnglish" class="text-emerald-800 font-semibold">-</span></div>
+                        <button onclick="speakCurrentText('readerEnglish', 'en')" class="bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg px-2.5 py-1.5 text-xs font-bold transition flex items-center gap-1 shadow shrink-0">
+                            📢 Speak
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ប៊ូតុងគំរូ លំហាត់ទី ៣ -->
+                <div class="pt-2 border-t border-slate-100">
+                    <span class="block text-xs font-semibold text-slate-500 mb-2">លំហាត់គំរូទី ៣៖</span>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="setReaderPreset('2.523')" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded font-medium transition">ក. 2.523</button>
+                        <button onclick="setReaderPreset('0.075')" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded font-medium transition">ខ. 0.075</button>
+                        <button onclick="setReaderPreset('40.360')" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded font-medium transition">គ. 40.360</button>
+                        <button onclick="setReaderPreset('68.005')" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded font-medium transition">ឃ. 68.005</button>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-slate-200 flex gap-2">
+                    <input type="text" id="readerTitle" class="flex-grow px-3 py-2 border rounded-xl text-sm focus:outline-none" placeholder="បញ្ចូលចំណងជើងលំហាត់...">
+                    <button onclick="saveReader()" class="bg-yellow-500 hover:bg-yellow-600 text-slate-950 font-bold px-4 py-2 text-xs rounded-xl transition">
+                        💾 រក្សាទុក
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ==================== ផ្នែកខាងស្តាំ៖ កន្លែងរក្សាទុក (STORAGE PANEL) ==================== -->
+        <div class="space-y-6">
+            <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200 h-full flex flex-col">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
+                    <h2 class="text-base font-bold text-slate-800 flex items-center gap-1.5">
+                        🗄️ បញ្ជីលំហាត់ដែលរក្សាទុក
+                    </h2>
+                    <button onclick="clearAllSaved()" class="text-xs text-red-500 hover:underline font-semibold">
+                        លុបទាំងអស់
+                    </button>
+                </div>
+
+                <!-- បញ្ជីលំហាត់ដែលរក្សាទុក -->
+                <div id="savedList" class="space-y-3 max-h-[460px] overflow-y-auto pr-1 flex-grow">
+                    <div class="text-center py-8 text-slate-400 text-sm">
+                        មិនទាន់មានលំហាត់រក្សាទុកឡើយ
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==================== ផ្នែកកូដបញ្ជាអាន និងដំណើរការលេខ (JavaScript) ==================== -->
+    <script>
+        const KHMER_DIGITS = ["សូន្យ", "មួយ", "ពីរ", "បី", "បួន", "ប្រាំ", "ប្រាំមួយ", "ប្រាំពីរ", "ប្រាំបី", "ប្រាំបួន"];
+        let savedItems = [];
+
+        // ==================== ប្រព័ន្ធការពារសន្តិសុខ localStorage សម្រាប់ឯកសារបើកផ្ទាល់ (file://) ====================
+        const db = {
+            getItem: function(key) {
+                try {
+                    return localStorage.getItem(key);
+                } catch (e) {
+                    console.warn("Storage access denied for file:// protocol. Using fallback memory.");
+                    return this.fallback[key] || null;
+                }
+            },
+            setItem: function(key, val) {
+                try {
+                    localStorage.setItem(key, val);
+                } catch (e) {
+                    console.warn("Storage access denied for file:// protocol. Using fallback memory.");
+                    this.fallback[key] = val;
+                }
+            },
+            removeItem: function(key) {
+                try {
+                    localStorage.removeItem(key);
+                } catch (e) {
+                    console.warn("Storage access denied for file:// protocol. Using fallback memory.");
+                    delete this.fallback[key];
+                }
+            },
+            fallback: {}
+        };
+
+        window.onload = function() {
+            switchTab('visualizer');
+            try {
+                const stored = db.getItem("teacherMichSavedDecimals");
+                if (stored) {
+                    savedItems = JSON.parse(stored);
+                }
+            } catch (e) {
+                console.error("Error loading saved items", e);
+                savedItems = [];
+            }
+            if (!savedItems || !Array.isArray(savedItems)) {
+                savedItems = [];
+            }
+            renderSavedList();
+        };
+
+        // ប្តូរផ្ទាំងទំព័រ
+        function switchTab(tab) {
+            const pVis = document.getElementById("panelVisualizer");
+            const pConv = document.getElementById("panelConverter");
+            const pRead = document.getElementById("panelReader");
+
+            if (pVis) pVis.classList.add("hidden");
+            if (pConv) pConv.classList.add("hidden");
+            if (pRead) pRead.classList.add("hidden");
+            
+            const tVis = document.getElementById("tabVisualizer");
+            const tConv = document.getElementById("tabConverter");
+            const tRead = document.getElementById("tabReader");
+
+            if (tVis) tVis.className = "flex-1 py-2.5 px-4 rounded-xl font-bold text-sm transition text-slate-600 hover:bg-slate-50";
+            if (tConv) tConv.className = "flex-1 py-2.5 px-4 rounded-xl font-bold text-sm transition text-slate-600 hover:bg-slate-50";
+            if (tRead) tRead.className = "flex-1 py-2.5 px-4 rounded-xl font-bold text-sm transition text-slate-600 hover:bg-slate-50";
+
+            if (tab === 'visualizer') {
+                if (pVis) pVis.classList.remove("hidden");
+                if (tVis) tVis.className = "flex-1 py-2.5 px-4 rounded-xl font-bold text-sm transition bg-blue-600 text-white shadow-sm";
+                updateVisualizer();
+            } else if (tab === 'converter') {
+                if (pConv) pConv.classList.remove("hidden");
+                if (tConv) tConv.className = "flex-1 py-2.5 px-4 rounded-xl font-bold text-sm transition bg-blue-600 text-white shadow-sm";
+                processConverter();
+            } else if (tab === 'reader') {
+                if (pRead) pRead.classList.remove("hidden");
+                if (tRead) tRead.className = "flex-1 py-2.5 px-4 rounded-xl font-bold text-sm transition bg-blue-600 text-white shadow-sm";
+                processReader();
+            }
+        }
+
+        // ==================== ប្រព័ន្ធគ្រប់គ្រងការបញ្ជូលលេខ ====================
+        
+        function changeVal(type, delta) {
+            const inp = document.getElementById("inp" + type);
+            if (!inp) return;
+            let val = parseInt(inp.value) || 0;
+            val += delta;
+
+            let max = 9;
+            let min = 0;
+
+            if (val < min) val = min;
+            if (val > max) val = max;
+
+            inp.value = val;
+            updateVisualizer();
+        }
+
+        function updateVisualizerFromInput(type) {
+            const inp = document.getElementById("inp" + type);
+            if (!inp) return;
+            let val = parseInt(inp.value);
+
+            let max = 9;
+            let min = 0;
+
+            if (isNaN(val)) val = 0;
+            if (val < min) val = min;
+            if (val > max) val = max;
+
+            inp.value = val;
+            updateVisualizer();
+        }
+
+        // មុខងារគូរប្រអប់គូប 3D Isometric (Painter's Algorithm)
+        function draw3DBlock(canvasId, shadedCount) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const size = 6.8; 
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2 - 5; 
+
+            const h = size * 0.5; 
+            const w = size * 0.866; 
+
+            for (let z = 0; z < 10; z++) { 
+                for (let y = 0; y < 10; y++) { 
+                    for (let x = 0; x < 10; x++) { 
+                        
+                        const s = 9 - x;      
+                        const col = 9 - y;    
+                        const idx = s * 100 + col * 10 + z;
+                        
+                        const isShaded = idx < shadedCount;
+                        drawIsoCube(ctx, cx, cy, x, y, z, size, w, h, isShaded);
+                    }
+                }
+            }
+        }
+
+        function drawIsoCube(ctx, cx, cy, x, y, z, size, w, h, isShaded) {
+            const screenX = cx + (x - y) * w;
+            const screenY = cy + (x + y) * h - z * size;
+
+            let topColor, leftColor, rightColor, strokeColor;
+
+            if (isShaded) {
+                topColor = "#9ca3af";    
+                leftColor = "#6b7280";   
+                rightColor = "#4b5563";  
+                strokeColor = "#374151"; 
+            } else {
+                topColor = "#ffffff";    
+                leftColor = "#f9fafb";   
+                rightColor = "#f3f4f6";  
+                strokeColor = "#e5e7eb"; 
+            }
+
+            ctx.strokeStyle = strokeColor;
+            ctx.lineWidth = 0.4;
+
+            // ១. គូរផ្ទៃខាងលើ (Top Face)
+            ctx.fillStyle = topColor;
+            ctx.beginPath();
+            ctx.moveTo(screenX, screenY - size);
+            ctx.lineTo(screenX + w, screenY - h);
+            ctx.lineTo(screenX, screenY);
+            ctx.lineTo(screenX - w, screenY - h);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // ២. គូរផ្ទៃខាងឆ្វេង (Left Face)
+            ctx.fillStyle = leftColor;
+            ctx.beginPath();
+            ctx.moveTo(screenX - w, screenY - h);
+            ctx.lineTo(screenX, screenY);
+            ctx.lineTo(screenX, screenY + size);
+            ctx.lineTo(screenX - w, screenY + size - h);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // ៣. គូរផ្ទៃខាងស្តាំ (Right Face)
+            ctx.fillStyle = rightColor;
+            ctx.beginPath();
+            ctx.moveTo(screenX, screenY);
+            ctx.lineTo(screenX + w, screenY - h);
+            ctx.lineTo(screenX + w, screenY + size - h);
+            ctx.lineTo(screenX, screenY + size);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+        }
+
+        // កែសម្រួល៖ គូរប្រអប់ដុំពេញទាំងអស់តម្រៀបគ្នាជាក់ស្តែង
+        function updateVisualizer() {
+            const inpW = document.getElementById("inpWhole");
+            const inpS = document.getElementById("inpSlices");
+            const inpCol = document.getElementById("inpColumns");
+            const inpCub = document.getElementById("inpCubes");
+
+            const whole = inpW ? (parseInt(inpW.value) || 0) : 0;
+            const slices = inpS ? (parseInt(inpS.value) || 0) : 0;
+            const columns = inpCol ? (parseInt(inpCol.value) || 0) : 0;
+            const cubes = inpCub ? (parseInt(inpCub.value) || 0) : 0;
+
+            const totalCubes = (slices * 100) + (columns * 10) + cubes;
+            const decimalVal = whole + (totalCubes / 1000);
+
+            const totalNumerator = (whole * 1000) + totalCubes;
+            
+            const visFrac = document.getElementById("visFraction");
+            const visDec = document.getElementById("visDecimal");
+            const visRead = document.getElementById("visReading");
+
+            if (visFrac) visFrac.innerText = `${totalNumerator}/1000`;
+            if (visDec) visDec.innerText = decimalVal.toFixed(3).replace(/\.?0+$/, "");
+
+            // បង្ហាញ និងគូរប្រអប់គូបដុំពេញទាំងអស់ដោយស្វ័យប្រវត្តិតាមចំនួនលេខ
+            const wholeWrapper = document.getElementById("wholeBlocksWrapper");
+            if (wholeWrapper) {
+                wholeWrapper.innerHTML = ""; // លុបផ្ទាំងចាស់ៗចោលជាមុន
+
+                for (let i = 1; i <= whole; i++) {
+                    const blockDiv = document.createElement("div");
+                    blockDiv.className = "flex flex-col items-center";
+
+                    const label = document.createElement("span");
+                    label.className = "text-[10px] text-slate-500 font-bold mb-1";
+                    label.innerText = `ដុំពេញ ទី${i}`;
+
+                    const canvas = document.createElement("canvas");
+                    canvas.id = `wholeCanvas_${i}`;
+                    canvas.width = 160;
+                    canvas.height = 150;
+                    canvas.className = "border border-slate-200 rounded-lg bg-white shadow-sm";
+
+                    blockDiv.appendChild(label);
+                    blockDiv.appendChild(canvas);
+                    wholeWrapper.appendChild(blockDiv);
+
+                    // គូរគូបពេញ ១០០០ គ្រាប់ក្នុង Canvas នីមួយៗ
+                    draw3DBlock(`wholeCanvas_${i}`, 1000);
+                }
+            }
+
+            draw3DBlock("fractionCanvas", totalCubes); 
+
+            if (visRead) {
+                visRead.innerText = readDecimalKhmer(decimalVal.toFixed(3));
+            }
+        }
+
+        function setVisPreset(whole, slices, columns, cubes) {
+            const inpW = document.getElementById("inpWhole");
+            const inpS = document.getElementById("inpSlices");
+            const inpCol = document.getElementById("inpColumns");
+            const inpCub = document.getElementById("inpCubes");
+
+            if (inpW) inpW.value = whole;
+            if (inpS) inpS.value = slices;
+            if (inpCol) inpCol.value = columns;
+            if (inpCub) inpCub.value = cubes;
+            updateVisualizer();
+        }
+
+        // ==================== ប្រព័ន្ធគ្រប់គ្រង Converter (Fraction to Decimal) ====================
+        
+        function processConverter() {
+            const numEl = document.getElementById("convNum");
+            const denEl = document.getElementById("convDen");
+            if (!numEl || !denEl) return;
+
+            const num = parseFloat(numEl.value);
+            const den = parseFloat(denEl.value);
+            
+            const resEl = document.getElementById("convResult");
+            const khmerEl = document.getElementById("convKhmer");
+            const engEl = document.getElementById("convEnglish");
+
+            if (isNaN(num) || isNaN(den) || den === 0) {
+                if (resEl) resEl.innerText = "-";
+                if (khmerEl) khmerEl.innerText = "-";
+                if (engEl) engEl.innerText = "-";
+                return;
+            }
+
+            const result = num / den;
+            
+            let precision = 4;
+            if (den.toString().match(/^1(0)+$/)) {
+                precision = den.toString().length - 1;
+            }
+
+            let formattedResult = result.toFixed(precision);
+            formattedResult = parseFloat(formattedResult).toString();
+
+            if (resEl) resEl.innerText = formattedResult;
+            if (khmerEl) khmerEl.innerText = readDecimalKhmer(formattedResult);
+            if (engEl) engEl.innerText = readDecimalEnglish(formattedResult);
+        }
+
+        const convNumEl = document.getElementById("convNum");
+        const convDenEl = document.getElementById("convDen");
+        if (convNumEl) convNumEl.addEventListener("input", processConverter);
+        if (convDenEl) convDenEl.addEventListener("input", processConverter);
+
+        function setConvPreset(num, den) {
+            const numEl = document.getElementById("convNum");
+            const denEl = document.getElementById("convDen");
+            if (numEl) numEl.value = num;
+            if (denEl) denEl.value = den;
+            processConverter();
+        }
+
+        // ==================== ប្រព័ន្ធគ្រប់គ្រង Reader ====================
+        
+        function processReader() {
+            const readerInp = document.getElementById("readerInput");
+            if (!readerInp) return;
+            let input = readerInp.value;
+            input = input.replace(/[^0-9.]/g, '');
+            readerInp.value = input;
+
+            const khmerEl = document.getElementById("readerKhmer");
+            const engEl = document.getElementById("readerEnglish");
+
+            if (input === "" || input === ".") {
+                if (khmerEl) khmerEl.innerText = "-";
+                if (engEl) engEl.innerText = "-";
+                return;
+            }
+
+            if (khmerEl) khmerEl.innerText = readDecimalKhmer(input);
+            if (engEl) engEl.innerText = readDecimalEnglish(input);
+        }
+
+        function setReaderPreset(val) {
+            const readerInp = document.getElementById("readerInput");
+            if (readerInp) readerInp.value = val;
+            processReader();
+        }
+
+        // ==================== មុខងារនិយាយសំឡេងជឿនលឿន (Text-to-Speech Engine) ====================
+        
+        function speakCurrentText(elementId, langCode = 'km') {
+            const element = document.getElementById(elementId);
+            if (!element) return;
+            const textToSpeak = element.innerText.trim();
+            if (textToSpeak === "" || textToSpeak === "-") return;
+
+            if (langCode === 'en') {
+                speakEnglishSpeech(textToSpeak);
+            } else {
+                speakKhmerSpeech(textToSpeak);
+            }
+        }
+
+        function speakKhmerSpeech(text) {
+            try {
+                const googleTtsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&tl=km&client=tw-ob&q=${encodeURIComponent(text)}`;
+                const audio = new Audio(googleTtsUrl);
+                audio.play().then(() => {
+                    console.log("ឡេីងសំឡេងជោគជ័យតាម Google TTS");
+                }).catch((err) => {
+                    console.warn("Google TTS ត្រូវបានទប់ស្កាត់ ឬគ្មានអ៊ីនធឺណិត។ កំពុងប្តូរទៅកាន់ប្រព័ន្ធ Browser ធម្មតា...", err);
+                    speakNativeBrowserSpeech(text, 'km-KH');
+                });
+            } catch (e) {
+                console.warn("មិនអាចដំណើរការ Audio Player បានទេ កំពុងប្រើប្រាស់ប្រព័ន្ធបន្ទាប់បន្សំ", e);
+                speakNativeBrowserSpeech(text, 'km-KH');
+            }
+        }
+
+        function speakEnglishSpeech(text) {
+            speakNativeBrowserSpeech(text, 'en-US');
+        }
+
+        function speakNativeBrowserSpeech(text, lang) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = lang;
+                
+                if (lang.startsWith('km')) {
+                    const voices = window.speechSynthesis.getVoices();
+                    const khmerVoice = voices.find(v => v.lang.startsWith('km') || v.lang.includes('KH'));
+                    if (khmerVoice) {
+                        utterance.voice = khmerVoice;
+                    }
+                }
+                utterance.rate = 0.85;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("កម្មវិធីរុករករបស់អ្នកមិនគាំទ្រមុខងារនិយាយសំឡេងទេ!");
+            }
+        }
+
+        // ==================== ប្រព័ន្ធស្វែងរកអំណានខ្មែរ (Khmer Pronunciation Engine) ====================
+        
+        function readTwoDigitsKhmer(num) {
+            if (num < 10) return KHMER_DIGITS[num];
+            if (num === 10) return "ដប់";
+            if (num < 20) return "ដប់" + KHMER_DIGITS[num % 10];
+            if (num === 20) return "ម្ភៃ";
+            if (num < 30) return "ម្ភៃ" + KHMER_DIGITS[num % 10];
+            const prefixMap = {
+                3: "សាមសិប", 4: "សែសិប", 5: "ហាសិប", 
+                6: "ហុកសិប", 7: "ចិតសិប", 8: "ប៉ែតសិប", 9: "កៅសិប"
+            };
+            const tens = Math.floor(num / 10);
+            const ones = num % 10;
+            if (ones === 0) return prefixMap[tens];
+            return prefixMap[tens] + KHMER_DIGITS[ones];
+        }
+
+        function readThreeDigitsKhmer(num) {
+            const hundreds = Math.floor(num / 100);
+            const remainder = num % 100;
+            let result = [];
+            if (hundreds > 0) {
+                result.push(KHMER_DIGITS[hundreds] + "រយ");
+            }
+            if (remainder > 0) {
+                if (remainder < 10 && hundreds > 0) {
+                    result.push(KHMER_DIGITS[remainder]);
+                } else {
+                    result.push(readTwoDigitsKhmer(remainder));
+                }
+            }
+            return result.join("");
+        }
+
+        function readWholeNumberKhmer(numStr) {
+            numStr = numStr.replace(/^0+/, "");
+            if (numStr === "") return "សូន្យ";
+            const val = parseInt(numStr, 10);
+            
+            if (numStr.length > 3) {
+                let parts = [];
+                const thousandsPart = numStr.slice(0, -3);
+                const unitsPart = numStr.slice(-3);
+                
+                if (parseInt(thousandsPart, 10) > 0) {
+                    parts.push(readWholeNumberKhmer(thousandsPart) + "ពាន់");
+                }
+                if (parseInt(unitsPart, 10) > 0) {
+                    parts.push(readThreeDigitsKhmer(parseInt(unitsPart, 10)));
+                }
+                return parts.join(" ");
+            }
+            return readThreeDigitsKhmer(val);
+        }
+
+        function readDecimalKhmer(numStr) {
+            if (!numStr.includes('.')) {
+                return readWholeNumberKhmer(numStr);
+            }
+            let parts = numStr.split('.');
+            let integerPart = parts[0];
+            let decimalPart = parts[1];
+
+            let intWord = readWholeNumberKhmer(integerPart);
+            if (intWord === "") intWord = "សូន្យ";
+
+            if (!decimalPart || /^0+$/.test(decimalPart)) {
+                if (!decimalPart) return intWord;
+                let zeros = "";
+                for (let i = 0; i < decimalPart.length; i++) zeros += "សូន្យ";
+                return intWord + "ចុច" + zeros;
+            }
+
+            let leadingZeros = 0;
+            for (let i = 0; i < decimalPart.length; i++) {
+                if (decimalPart[i] === '0') leadingZeros++;
+                else break;
+            }
+
+            let decimalWord = "";
+            for (let i = 0; i < leadingZeros; i++) {
+                decimalWord += "សូន្យ";
+            }
+
+            let restOfDecimal = decimalPart.slice(leadingZeros);
+            if (restOfDecimal !== "") {
+                decimalWord += readWholeNumberKhmer(restOfDecimal);
+            }
+
+            return intWord + "ចុច" + decimalWord;
+        }
+
+        // --- English Pronunciation Engine ---
+        const EN_ONES = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+        const EN_TEENS = ["ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+        const EN_TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+
+        function readThreeDigitsEnglish(num) {
+            let result = "";
+            let hundreds = Math.floor(num / 100);
+            let remainder = num % 100;
+            if (hundreds > 0) {
+                result += EN_ONES[hundreds] + " hundred";
+                if (remainder > 0) result += " and ";
+            }
+            if (remainder > 0) {
+                if (remainder < 10) {
+                    result += EN_ONES[remainder];
+                } else if (remainder < 20) {
+                    result += EN_TEENS[remainder - 10];
+                } else {
+                    let tens = Math.floor(remainder / 10);
+                    let ones = remainder % 10;
+                    result += EN_TENS[tens];
+                    if (ones > 0) result += "-" + EN_ONES[ones];
+                }
+            }
+            return result;
+        }
+
+        function readWholeNumberEnglish(numStr) {
+            numStr = numStr.replace(/^0+/, "");
+            if (numStr === "") return "zero";
+            let val = parseInt(numStr, 10);
+            
+            if (numStr.length > 3) {
+                let parts = [];
+                const thousandsPart = numStr.slice(0, -3);
+                const unitsPart = numStr.slice(-3);
+                if (parseInt(thousandsPart, 10) > 0) {
+                    parts.push(readWholeNumberEnglish(thousandsPart) + " thousand");
+                }
+                if (parseInt(unitsPart, 10) > 0) {
+                    parts.push(readThreeDigitsEnglish(parseInt(unitsPart, 10)));
+                }
+                return parts.join(", ");
+            }
+            return readThreeDigitsEnglish(val);
+        }
+
+        function readDecimalEnglish(numStr) {
+            if (!numStr.includes('.')) {
+                return readWholeNumberEnglish(numStr);
+            }
+            let parts = numStr.split('.');
+            let integerPart = parts[0];
+            let decimalPart = parts[1];
+
+            let intWord = readWholeNumberEnglish(integerPart);
+            if (intWord === "") intWord = "zero";
+
+            let decimalWord = "";
+            for (let i = 0; i < decimalPart.length; i++) {
+                let digit = decimalPart[i];
+                if (digit === '0') decimalWord += " zero";
+                else decimalWord += " " + EN_ONES[parseInt(digit)];
+            }
+
+            return intWord + " point" + decimalWord;
+        }
+
+        // ==================== ប្រព័ន្ធគ្រប់គ្រងការរក្សាទុក (Local Storage) ====================
+        
+        function saveVisualizer() {
+            const titleInput = document.getElementById("visTitle");
+            if (!titleInput) return;
+            let title = titleInput.value.trim();
+            if (title === "") title = "គំរូប្រអប់ទសភាគ";
+
+            const inpW = document.getElementById("inpWhole");
+            const inpS = document.getElementById("inpSlices");
+            const inpCol = document.getElementById("inpColumns");
+            const inpCub = document.getElementById("inpCubes");
+
+            const whole = inpW ? inpW.value : "0";
+            const slices = inpS ? inpS.value : "0";
+            const columns = inpCol ? inpCol.value : "0";
+            const cubes = inpCub ? inpCub.value : "0";
+
+            const totalNumerator = (parseInt(whole) * 1000) + (parseInt(slices) * 100) + (parseInt(columns) * 10) + parseInt(cubes);
+
+            saveItem({
+                id: Date.now(),
+                title: title,
+                type: 'visualizer',
+                display: `${totalNumerator}/1000`,
+                data: { whole, slices, columns, cubes }
+            });
+            titleInput.value = "";
+        }
+
+        function saveConverter() {
+            const titleInput = document.getElementById("convTitle");
+            if (!titleInput) return;
+            let title = titleInput.value.trim();
+            if (title === "") title = "ប្តូរប្រភាគទសភាគ";
+
+            const numEl = document.getElementById("convNum");
+            const denEl = document.getElementById("convDen");
+            const num = numEl ? numEl.value : "0";
+            const den = denEl ? denEl.value : "1000";
+
+            saveItem({
+                id: Date.now(),
+                title: title,
+                type: 'converter',
+                display: `${num}/${den}`,
+                data: { num, den }
+            });
+            titleInput.value = "";
+        }
+
+        function saveReader() {
+            const titleInput = document.getElementById("readerTitle");
+            if (!titleInput) return;
+            let title = titleInput.value.trim();
+            if (title === "") title = "អំណានទសភាគ";
+
+            const readerInp = document.getElementById("readerInput");
+            const val = readerInp ? readerInp.value : "";
+            if (val === "") return;
+
+            saveItem({
+                id: Date.now(),
+                title: title,
+                type: 'reader',
+                display: `ទសភាគ៖ ${val}`,
+                data: { val }
+            });
+            titleInput.value = "";
+        }
+
+        function saveItem(item) {
+            savedItems.unshift(item);
+            db.setItem("teacherMichSavedDecimals", JSON.stringify(savedItems));
+            renderSavedList();
+        }
+
+        function renderSavedList() {
+            const container = document.getElementById("savedList");
+            if (!container) return;
+            if (savedItems.length === 0) {
+                container.innerHTML = `
+                <div class="text-center py-8 text-slate-400 text-sm">
+                    មិនទាន់មានលំហាត់រក្សាទុកឡើយ
+                </div>`;
+                return;
+            }
+
+            container.innerHTML = "";
+            savedItems.forEach(item => {
+                let div = document.createElement("div");
+                div.className = "p-3 border border-slate-200 bg-slate-50 hover:bg-slate-100 rounded-xl transition flex flex-col gap-1.5 shadow-sm";
+                
+                let typeBadge = "";
+                if (item.type === 'visualizer') typeBadge = "គំរូប្រអប់";
+                else if (item.type === 'converter') typeBadge = "ប្តូរប្រភាគ";
+                else typeBadge = "ក្តារអាន";
+
+                div.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-slate-800 text-xs truncate max-w-[130px]">${item.title}</span>
+                        <span class="px-2 py-0.5 bg-blue-100 text-blue-700 text-[9px] font-bold rounded">${typeBadge}</span>
+                    </div>
+                    <div class="font-bold text-center text-blue-800 text-sm bg-white p-1.5 rounded border border-slate-100">
+                        ${item.display}
+                    </div>
+                    <div class="flex items-center justify-end gap-1.5 mt-1">
+                        <button onclick="loadSavedItem(${item.id})" class="px-2.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-[10px] rounded transition">
+                            📥 បើក
+                        </button>
+                        <button onclick="deleteItem(${item.id})" class="px-2.5 py-1.5 bg-red-100 hover:bg-red-200 text-red-600 font-bold text-[10px] rounded transition">
+                            លុប
+                        </button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function loadSavedItem(id) {
+            const found = savedItems.find(item => item.id === id);
+            if (!found) return;
+
+            switchTab(found.type);
+
+            if (found.type === 'visualizer') {
+                const inpW = document.getElementById("inpWhole");
+                const inpS = document.getElementById("inpSlices");
+                const inpCol = document.getElementById("inpColumns");
+                const inpCub = document.getElementById("inpCubes");
+
+                if (inpW) inpW.value = found.data.whole;
+                if (inpS) inpS.value = found.data.slices;
+                if (inpCol) inpCol.value = found.data.columns;
+                if (inpCub) inpCub.value = found.data.cubes;
+                updateVisualizer();
+            } else if (found.type === 'converter') {
+                const numEl = document.getElementById("convNum");
+                const denEl = document.getElementById("convDen");
+                if (numEl) numEl.value = found.data.num;
+                if (denEl) denEl.value = found.data.den;
+                processConverter();
+            } else if (found.type === 'reader') {
+                const readerInp = document.getElementById("readerInput");
+                if (readerInp) readerInp.value = found.data.val;
+                processReader();
+            }
+        }
+
+        function deleteItem(id) {
+            savedItems = savedItems.filter(item => item.id !== id);
+            db.setItem("teacherMichSavedDecimals", JSON.stringify(savedItems));
+            renderSavedList();
+        }
+
+        function clearAllSaved() {
+            if (confirm("តើលោកគ្រូពិតជាចង់លុបបញ្ជីលំហាត់រក្សាទុកទាំងអស់មែនទេ?")) {
+                savedItems = [];
+                db.removeItem("teacherMichSavedDecimals");
+                renderSavedList();
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>គណិតវិទ្យា ថ្នាក់ទី៦ | ការជំនួសលេខដោយអក្សរ - លោកគ្រូ មិច សំអូន</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Khmer -->
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Kantumruy Pro', 'Inter', sans-serif;
+        }
+        .chalkboard {
+            background-color: #0d2c1d;
+            background-image: radial-gradient(#153e2a 1px, transparent 0);
+            background-size: 16px 16px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 10px 15px -3px rgba(0,0,0,0.3);
+            border: 12px solid #5c4033; /* គែមឈើ */
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+    <!-- ==================== កែសម្រួល៖ ផ្នែកក្បាលកម្មវិធី ដោយបញ្ចូលពណ៌ផ្ទាល់ (HEADER BANNER WITH DIRECT BACKGROUND COLOR) ==================== -->
+    <div class="p-6 text-white text-center shadow-lg relative border-b-4 border-yellow-400" 
+         style="background-color: #0d3493; background-image: radial-gradient(#1e4ed8 1.5px, transparent 1.5px); background-size: 24px 24px;">
+        
+        <!-- គ្រាប់ថ្នាំពណ៌លឿងខាងលើ -->
+        <div class="inline-flex items-center bg-yellow-400 text-slate-950 px-5 py-1.5 rounded-full text-sm font-bold shadow-md mb-4 gap-2">
+            <span>🎓</span> ឧបករណ៏ជំនួយការបង្រៀនរបស់ លោកគ្រូ មិច សំអូន
+        </div>
+        
+        <!-- ចំណងជើងធំ -->
+        <h1 class="text-3xl md:text-5xl font-extrabold text-yellow-400 tracking-wide mb-3">
+            ការជំនួសលេខដោយអក្សរ <span class="text-white">||</span> ថ្នាក់ទី៦
+        </h1>
+        
+        <!-- ចំណងជើងរង ១ -->
+        <p class="text-sm md:text-lg text-blue-100 font-medium max-w-2xl mx-auto mb-2">
+            មេរៀនទី៥ [ទំព័រ ២៥-២៨]៖ កន្សោមអក្សរ, សមភាព, និងវិធីដោះស្រាយសមីការជញ្ជីងស្មើគ្នា និងចំណោទ
+        </p>
+        
+        <!-- ចំណងជើងរង ២ -->
+        <p class="text-xs md:text-sm text-yellow-300 font-semibold">
+            រៀបចំ និងបង្រៀនដោយ៖ លោកគ្រូ មិច សំអូន
+        </p>
+    </div>
+
+    <!-- ==================== ផ្នែកមាតិកាកម្មវិធី ==================== -->
+    <div class="max-w-7xl mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- ផ្នែកខាងឆ្វេង (២ ភាគ ៣ នៃអេក្រង់) -->
+        <div class="lg:col-span-2 space-y-4">
+            
+            <!-- ក្តារជ្រើសរើសផ្ទាំងមេរៀន -->
+            <div class="bg-white p-2 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap gap-1 items-center justify-between">
+                <div class="flex flex-wrap gap-1 flex-grow">
+                    <button onclick="switchTab('expression')" id="tabExpression" class="flex-1 py-2.5 px-4 rounded-xl font-bold text-xs transition bg-blue-600 text-white shadow-sm">
+                        📊 កន្សោមអក្សរ និងការជំនួស
+                    </button>
+                    <button onclick="switchTab('scale')" id="tabScale" class="flex-1 py-2.5 px-4 rounded-xl font-bold text-xs transition text-slate-600 hover:bg-slate-50">
+                        ⚖️ ជញ្ជីងសមីការស្មើគ្នា
+                    </button>
+                    <button onclick="switchTab('solver')" id="tabSolver" class="flex-1 py-2.5 px-4 rounded-xl font-bold text-xs transition text-slate-600 hover:bg-slate-50">
+                        📝 ដោះស្រាយលំហាត់ & ចំណោទ
+                    </button>
+                </div>
+            </div>
+
+            <!-- ផ្ទាំងទី ១៖ កន្សោមអក្សរ និងការជំនួស (Expression Board) -->
+            <div id="panelExpression" class="bg-white p-5 rounded-2xl shadow-md border border-slate-200 space-y-6">
+                <h2 class="text-lg font-bold text-blue-900 border-b pb-2">📊 ផលបូកដូចគ្នា និងវិធីបូក/ដកកន្សោមអក្សរ</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="space-y-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <span class="block text-xs font-bold text-slate-500 mb-2">កំណត់តួលេខ៖</span>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-700">មេគុណ (Coefficient):</span>
+                            <div class="flex items-center gap-1 bg-white p-1 rounded-lg border border-slate-300">
+                                <button onclick="changeExprVal('Coef', -1)" class="w-8 h-8 rounded-md bg-slate-100 hover:bg-slate-200 font-bold flex items-center justify-center">-</button>
+                                <input type="number" id="inpCoef" value="4" class="w-10 text-center font-bold text-blue-600 focus:outline-none" readonly>
+                                <button onclick="changeExprVal('Coef', 1)" class="w-8 h-8 rounded-md bg-slate-100 hover:bg-slate-200 font-bold flex items-center justify-center">+</button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-700">តម្លៃអថេរ a (Value of a):</span>
+                            <div class="flex items-center gap-1 bg-white p-1 rounded-lg border border-slate-300">
+                                <button onclick="changeExprVal('Var', -1)" class="w-8 h-8 rounded-md bg-slate-100 hover:bg-slate-200 font-bold flex items-center justify-center">-</button>
+                                <input type="number" id="inpVar" value="5" class="w-10 text-center font-bold text-blue-600 focus:outline-none" readonly>
+                                <button onclick="changeExprVal('Var', 1)" class="w-8 h-8 rounded-md bg-slate-100 hover:bg-slate-200 font-bold flex items-center justify-center">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 border border-blue-100 rounded-2xl bg-blue-50/30 space-y-3">
+                        <div class="text-sm"><strong>• វិធីបូកដូចគ្នា៖</strong> <span id="exprAddition" class="font-bold text-blue-800">5 + 5 + 5 + 5 = 4 x 5</span></div>
+                        <div class="text-sm"><strong>• កន្សោមអក្សរ៖</strong> <span id="exprLetters" class="font-bold text-emerald-800">a + a + a + a = 4a</span></div>
+                        
+                        <!-- ហាយឡាយមេគុណ និងកត្តា -->
+                        <div class="flex gap-2 justify-center pt-2 border-t">
+                            <div class="bg-blue-100 text-blue-900 px-3 py-1.5 rounded-lg text-center font-bold text-xs">
+                                <span class="block text-[10px] text-blue-600">មេគុណ (Coefficient)</span>
+                                <span id="lblCoef" class="text-lg">4</span>
+                            </div>
+                            <div class="bg-emerald-100 text-emerald-900 px-3 py-1.5 rounded-lg text-center font-bold text-xs">
+                                <span class="block text-[10px] text-emerald-600">កត្តា/អថេរ (Variable)</span>
+                                <span class="text-lg">a</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- វិធីបូក និងដកកន្សោមអក្សរ -->
+                <div class="pt-4 border-t border-slate-100 space-y-3">
+                    <span class="block text-sm font-bold text-slate-800">➕ វិធីបូក និងដកកន្សោមអក្សរ៖</span>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-3 bg-slate-50 border rounded-xl flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-600">2n + 4n = (2 + 4)n</span>
+                            <span class="text-sm font-bold text-blue-600">= 6n</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 border rounded-xl flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-600">5n - 3n = (5 - 3)n</span>
+                            <span class="text-sm font-bold text-red-600">= 2n</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ផ្ទាំងទី ២៖ ជញ្ជីងសមីការស្មើគ្នា (Equation Balance Scale) -->
+            <div id="panelScale" class="bg-white p-5 rounded-2xl shadow-md border border-slate-200 space-y-4 hidden">
+                <h2 class="text-lg font-bold text-blue-900 border-b pb-2">⚖️ ជញ្ជីងសមីការរកតម្លៃអថេរ (Equation Balance Scale)</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <!-- ប្រអប់កំណត់សមីការសេរី -->
+                    <div class="space-y-3 bg-slate-50 p-4 rounded-xl border">
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 mb-1">ជ្រើសរើសអក្សរអថេរ៖</label>
+                                <select id="eqVarLetter" class="w-full bg-white border border-slate-300 p-2 rounded-xl text-xs font-bold text-slate-700" onchange="updateEquation()">
+                                    <option value="n">n (លំហាត់ ១)</option>
+                                    <option value="x" selected>x (លំហាត់ ២)</option>
+                                    <option value="t">t (លំហាត់ ៣)</option>
+                                    <option value="a">a (លំហាត់ ៤)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 mb-1">ជ្រើសរើសប្រភេទសមីការ៖</label>
+                                <select id="eqType" class="w-full bg-white border border-slate-300 p-2 rounded-xl text-xs font-bold text-slate-700" onchange="updateEquation()">
+                                    <option value="add">Var + A = B (វិធីបូក)</option>
+                                    <option value="sub">Var - A = B (វិធីដក)</option>
+                                    <option value="mul">A x Var = B (វិធីគុណ)</option>
+                                    <option value="div" selected>Var / A = B (វិធីចែក)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 mb-1">តម្លៃលេខ A៖</label>
+                                <input type="number" id="eqA" value="3" min="1" max="50" class="w-full p-2 border rounded-xl font-bold text-center text-blue-600" oninput="updateEquation()">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 mb-1">តម្លៃលេខ B៖</label>
+                                <input type="number" id="eqB" value="12" min="1" max="200" class="w-full p-2 border rounded-xl font-bold text-center text-blue-600" oninput="updateEquation()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ជញ្ជីងគំនូរ Canvas -->
+                    <div class="flex flex-col items-center justify-center p-4 bg-slate-50 border rounded-2xl">
+                        <canvas id="scaleCanvas" width="360" height="180" class="max-w-full bg-white border rounded-xl"></canvas>
+                    </div>
+                </div>
+
+                <!-- ដំណោះស្រាយសមីការបែបក្តារខៀនសាលារៀន -->
+                <div class="chalkboard p-5 text-white">
+                    <div class="text-xs font-bold text-yellow-300 tracking-wider uppercase border-b border-dashed border-emerald-800 pb-2 mb-3">
+                        🎓 ដំណោះស្រាយជាជំហានៗ (ច្បាប់សមភាព)
+                    </div>
+                    <div id="equationSteps" class="font-mono text-lg space-y-2 text-center flex flex-col items-center">
+                        <!-- បង្ហាញដោយកូដ JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ផ្ទាំងទី ៣៖ ដោះស្រាយលំហាត់ & ចំណោទ (Chalkboard Solver) -->
+            <div id="panelSolver" class="bg-white p-5 rounded-2xl shadow-md border border-slate-200 space-y-4 hidden">
+                <h2 class="text-lg font-bold text-blue-900 border-b pb-2">📝 ក្តារដោះស្រាយលំហាត់ និងចំណោទតាមសៀវភៅពុម្ព</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- បញ្ជីលំហាត់ និងចំណោទទាំងអស់ក្នុងសៀវភៅពុម្ព (ទំព័រ ២៧-២៨) -->
+                    <div class="space-y-2">
+                        <span class="block text-xs font-bold text-slate-500">សូមជ្រើសរើសលំហាត់ ឬចំណោទ៖</span>
+                        <div class="space-y-1.5 max-h-[300px] overflow-y-auto pr-1">
+                            <!-- ផ្នែកលំហាត់ទំព័រ ២៧ -->
+                            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1 mt-2">លំហាត់ ទំព័រ ២៧ (រក n, x, t, a)</div>
+                            <button onclick="loadProblem('eq_1_a')" class="w-full text-left bg-slate-50 hover:bg-blue-50 p-2.5 rounded-xl border border-slate-200 transition text-xs font-semibold text-slate-700 flex justify-between items-center">
+                                <span>ក. រក n នៃ៖ n + 7 = 9</span> <span class="text-[9px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-bold">លំហាត់ ១</span>
+                            </button>
+                            <button onclick="loadProblem('eq_1_b')" class="w-full text-left bg-slate-50 hover:bg-blue-50 p-2.5 rounded-xl border border-slate-200 transition text-xs font-semibold text-slate-700 flex justify-between items-center">
+                                <span>ខ. រក n នៃ៖ 3 + n = 20</span> <span class="text-[9px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-bold">លំហាត់ ១</span>
+                            </button>
+                            <button onclick="loadProblem('eq_1_c')" class="w-full text-left bg-slate-50 hover:bg-blue-50 p-2.5 rounded-xl border border-slate-200 transition text-xs font-semibold text-slate-700 flex justify-between items-center">
+                                <span>គ. រក n នៃ៖ 13 = 5 + n</span> <span class="text-[9px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-bold">លំហាត់ ១</span>
+                            </button>
+                            <button onclick="loadProblem('eq_1_d')" class="w-full text-left bg-slate-50 hover:bg-blue-50 p-2.5 rounded-xl border border-slate-200 transition text-xs font-semibold text-slate-700 flex justify-between items-center">
+                                <span>ឃ. រក n នៃ៖ 17 = n + 1</span> <span class="text-[9px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-bold">លំហាត់ ១</span>
+                            </button>
+                            <button onclick="loadProblem('eq_2_a')" class="w-full text-left bg-slate-50 hover:bg-blue-50 p-2.5 rounded-xl border border-slate-200 transition text-xs font-semibold text-slate-700 flex justify-between items-center">
+                                <span>ង. រក x នៃ៖ 3x + 1 = 13</span> <span class="text-[9px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-bold">លំហាត់ ២</span>
+                            </button>
+                            <button onclick="loadProblem('eq_2_b')" class="w-full text-left bg-slate-50 hover:bg-blue-50 p-2.5 rounded-xl border border-slate-200 transition text-xs font-semibold text-slate-700 flex justify-between items-center">
+                                <span>ច. រក x នៃ៖ 7 + 2x = 15</span> <span class="text-[9px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-bold">លំហាត់ ២</span>
+                            </button>
+                            <button onclick="loadProblem('eq_3_a')" class="w-full text-left bg-slate-50 hover:bg-blue-50 p-2.5 rounded-xl border border-slate-200 transition text-xs font-semibold text-slate-700 flex justify-between items-center">
+                                <span>ឆ. រក t នៃ៖ 5t = 3t + 6</span> <span class="text-[9px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-bold">លំហាត់ ៣</span>
+                            </button>
+                            <button onclick="loadProblem('eq_4_a')" class="w-full text-left bg-slate-50 hover:bg-blue-50 p-2.5 rounded-xl border border-slate-200 transition text-xs font-semibold text-slate-700 flex justify-between items-center">
+                                <span>ជ. រក a នៃ៖ 2(5 + a) = 15</span> <span class="text-[9px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-bold">លំហាត់ ៤</span>
+                            </button>
+
+                            <!-- ផ្នែកចំណោទទំព័រ ២៨ -->
+                            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1 mt-3">ចំណោទ ទំព័រ ២៨</div>
+                            <button onclick="loadProblem('prob_1')" class="w-full text-left bg-slate-50 hover:bg-amber-50 p-2.5 rounded-xl border border-slate-200 transition text-xs font-semibold text-slate-700 flex justify-between items-center">
+                                <span>ឈ. បីដងនៃមួយចំនួនស្មើនឹង 15</span> <span class="text-[9px] bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded font-bold">ចំណោទ ១</span>
+                            </button>
+                            <button onclick="loadProblem('prob_2')" class="w-full text-left bg-slate-50 hover:bg-amber-50 p-2.5 rounded-xl border border-slate-200 transition text-xs font-semibold text-slate-700 flex justify-between items-center">
+                                <span>ញ. 5 ថែមនឹងពីរដងនៃ n ស្មើនឹង 13</span> <span class="text-[9px] bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded font-bold">ចំណោទ ២</span>
+                            </button>
+                            <button onclick="loadProblem('prob_3')" class="w-full text-left bg-slate-50 hover:bg-amber-50 p-2.5 rounded-xl border border-slate-200 transition text-xs font-semibold text-slate-700 flex justify-between items-center">
+                                <span>ដ. ផលបូកនៃបីចំនួនគត់បន្តគ្នាស្មើ 36</span> <span class="text-[9px] bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded font-bold">ចំណោទ ៣</span>
+                            </button>
+                            <button onclick="loadProblem('prob_4')" class="w-full text-left bg-slate-50 hover:bg-amber-50 p-2.5 rounded-xl border border-slate-200 transition text-xs font-semibold text-slate-700 flex justify-between items-center">
+                                <span>ឋ. ចំនួន n ថែមឱ្យ 5 ដកនឹង 1 ស្មើ 11</span> <span class="text-[9px] bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded font-bold">ចំណោទ ៤</span>
+                            </button>
+                            <button onclick="loadProblem('prob_5')" class="w-full text-left bg-slate-50 hover:bg-amber-50 p-2.5 rounded-xl border border-slate-200 transition text-xs font-semibold text-slate-700 flex justify-between items-center">
+                                <span>ឌ. ចំនួន m គុណនឹង 3 ដកនឹង 2 ស្មើ 4</span> <span class="text-[9px] bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded font-bold">ចំណោទ ៥</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ក្តារខៀនបង្ហាញដោះស្រាយលម្អិត -->
+                    <div class="chalkboard p-5 text-white flex flex-col justify-center min-h-[300px]">
+                        <div id="solverTitle" class="text-xs font-bold text-yellow-300 tracking-wider border-b border-dashed border-emerald-800 pb-2 mb-3 w-full">
+                            🎓 របៀបដោះស្រាយលំហាត់
+                        </div>
+                        <div id="solverOutput" class="text-base space-y-3 leading-relaxed flex flex-col items-center w-full font-bold">
+                            <span class="text-slate-400 text-xs text-center block py-8">សូមជ្រើសរើសលំហាត់នៅចំហៀង ដើម្បីបង្ហាញដោះស្រាយ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ==================== ផ្នែកខាងស្តាំ៖ កន្លែងរក្សាទុក (STORAGE PANEL) ==================== -->
+        <div class="space-y-6">
+            <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200 h-full flex flex-col">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
+                    <h2 class="text-base font-bold text-slate-800 flex items-center gap-1.5">
+                        🗄️ បញ្ជីសមីការដែលរក្សាទុក
+                    </h2>
+                    <button onclick="clearAllSaved()" class="text-xs text-red-500 hover:underline font-semibold">
+                        លុបទាំងអស់
+                    </button>
+                </div>
+
+                <!-- បញ្ជីរក្សាទុក -->
+                <div id="savedList" class="space-y-3 max-h-[480px] overflow-y-auto pr-1 flex-grow">
+                    <div class="text-center py-8 text-slate-400 text-sm">
+                        មិនទាន់មានសមីការរក្សាទុកឡើយ
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==================== ផ្នែកកូដបញ្ជាអាន និងដំណើរការលេខ (JavaScript) ==================== -->
+    <script>
+        let savedItems = [];
+        let currentTab = 'expression';
+
+        // ==================== ប្រព័ន្ធការពារសន្តិសុខ localStorage សម្រាប់ឯកសារ file:// ====================
+        const db = {
+            getItem: function(key) {
+                try { return localStorage.getItem(key); } 
+                catch (e) { return this.fallback[key] || null; }
+            },
+            setItem: function(key, val) {
+                try { localStorage.setItem(key, val); } 
+                catch (e) { this.fallback[key] = val; }
+            },
+            removeItem: function(key) {
+                try { localStorage.removeItem(key); } 
+                catch (e) { delete this.fallback[key]; }
+            },
+            fallback: {}
+        };
+
+        window.onload = function() {
+            switchTab('expression');
+            try {
+                const stored = db.getItem("teacherMichSaved_L5");
+                if (stored) {
+                    savedItems = JSON.parse(stored);
+                    if(!savedItems) savedItems = [];
+                }
+            } catch (e) { savedItems = []; }
+            renderSavedList();
+        };
+
+        // មុខងារគូរប្រភាគផ្តេកស្អាតត្រឹមត្រូវតាមលំនាំសៀវភៅពុម្ព
+        function htmlFraction(num, den) {
+            return `
+            <div class="inline-flex flex-col items-center justify-center align-middle mx-1 leading-none text-center">
+                <span class="px-1 pb-1 font-bold border-b border-white">${num}</span>
+                <span class="px-1 pt-1 font-bold">${den}</span>
+            </div>
+            `;
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            const tExp = document.getElementById("tabExpression");
+            const tSca = document.getElementById("tabScale");
+            const tSol = document.getElementById("tabSolver");
+
+            const pExp = document.getElementById("panelExpression");
+            const pSca = document.getElementById("panelScale");
+            const pSol = document.getElementById("panelSolver");
+
+            if(tExp) tExp.className = "flex-1 py-2.5 px-4 rounded-xl font-bold text-sm transition text-slate-600 hover:bg-slate-50";
+            if(tSca) tSca.className = "flex-1 py-2.5 px-4 rounded-xl font-bold text-sm transition text-slate-600 hover:bg-slate-50";
+            if(tSol) tSol.className = "flex-1 py-2.5 px-4 rounded-xl font-bold text-sm transition text-slate-600 hover:bg-slate-50";
+
+            if(pExp) pExp.classList.add("hidden");
+            if(pSca) pSca.classList.add("hidden");
+            if(pSol) pSol.classList.add("hidden");
+
+            if (tab === 'expression') {
+                if(tExp) tExp.className = "flex-1 py-2.5 px-4 rounded-xl font-bold text-sm transition bg-blue-600 text-white shadow-sm";
+                if(pExp) pExp.classList.remove("hidden");
+                updateExpression();
+            } else if (tab === 'scale') {
+                if(tSca) tSca.className = "flex-1 py-2.5 px-4 rounded-xl font-bold text-sm transition bg-blue-600 text-white shadow-sm";
+                if(pSca) pSca.classList.remove("hidden");
+                updateEquation();
+            } else if (tab === 'solver') {
+                if(tSol) tSol.className = "flex-1 py-2.5 px-4 rounded-xl font-bold text-sm transition bg-blue-600 text-white shadow-sm";
+                if(pSol) pSol.classList.remove("hidden");
+            }
+        }
+
+        // ==================== ប្រព័ន្ធគ្រប់គ្រងផ្ទាំងកន្សោមអក្សរ ====================
+
+        function changeExprVal(type, delta) {
+            const inp = document.getElementById("inp" + type);
+            if (!inp) return;
+            let val = parseInt(inp.value) || 0;
+            val += delta;
+
+            let max = type === 'Coef' ? 10 : 20;
+            let min = 1;
+
+            if (val < min) val = min;
+            if (val > max) val = max;
+
+            inp.value = val;
+            updateExpression();
+        }
+
+        function updateExpression() {
+            const coef = parseInt(document.getElementById("inpCoef").value) || 4;
+            const variable = parseInt(document.getElementById("inpVar").value) || 5;
+
+            document.getElementById("lblCoef").innerText = coef;
+
+            let additions = Array(coef).fill(variable).join(" + ");
+            document.getElementById("exprAddition").innerText = `${additions} = ${coef} x ${variable} = ${coef * variable}`;
+
+            let letters = Array(coef).fill("a").join(" + ");
+            document.getElementById("exprLetters").innerText = `${letters} = ${coef}a`;
+        }
+
+        // ==================== ប្រព័ន្ធជញ្ជីងសមីការស្មើគ្នា ====================
+
+        function updateEquation() {
+            const type = document.getElementById("eqType").value;
+            const varL = document.getElementById("eqVarLetter").value;
+            const eqA = parseInt(document.getElementById("eqA").value) || 3;
+            const eqB = parseInt(document.getElementById("eqB").value) || 5;
+
+            const canvas = document.getElementById("scaleCanvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const cx = canvas.width / 2;
+            const cy = 45;
+            const py = cy + 50;
+
+            // ១. គូរសសរជញ្ជីងគ្រឹះ
+            ctx.strokeStyle = "#475569";
+            ctx.lineWidth = 6;
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx, 140);
+            ctx.stroke();
+
+            // ជើងជញ្ជីង
+            ctx.lineWidth = 12;
+            ctx.beginPath();
+            ctx.moveTo(cx - 25, 140);
+            ctx.lineTo(cx + 25, 140);
+            ctx.stroke();
+
+            // ២. របារផ្តេក
+            ctx.strokeStyle = "#64748b";
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.moveTo(cx - 90, cy);
+            ctx.lineTo(cx + 90, cy);
+            ctx.stroke();
+
+            // ផ្ចិតចលនា
+            ctx.fillStyle = "#fbbf24";
+            ctx.beginPath();
+            ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // ៣. ជញ្ជីងឆ្វេង (តំណាងអង្គទី១)
+            const lx = cx - 90;
+            ctx.strokeStyle = "#94a3b8";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(lx, cy); ctx.lineTo(lx - 20, py);
+            ctx.moveTo(lx, cy); ctx.lineTo(lx + 20, py);
+            ctx.stroke();
+
+            ctx.strokeStyle = "#334155";
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(lx - 25, py); ctx.lineTo(lx + 25, py);
+            ctx.stroke();
+
+            // ៤. ជញ្ជីងស្តាំ (តំណាងអង្គទី២)
+            const rx = cx + 90;
+            ctx.strokeStyle = "#94a3b8";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(rx, cy); ctx.lineTo(rx - 20, py);
+            ctx.moveTo(rx, cy); ctx.lineTo(rx + 20, py);
+            ctx.stroke();
+
+            ctx.strokeStyle = "#334155";
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(rx - 25, py); ctx.lineTo(rx + 25, py);
+            ctx.stroke();
+
+            // ៥. គូរតំណាងទម្ងន់លើជញ្ជីងអន្តរកម្ម
+            ctx.font = "bold 9px sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+
+            if (type === 'add' || type === 'sub') {
+                // ប្រអប់អថេរ
+                ctx.fillStyle = "#3b82f6";
+                ctx.fillRect(lx - 18, py - 18, 16, 16);
+                ctx.fillStyle = "#ffffff";
+                ctx.fillText(varL, lx - 10, py - 10);
+
+                // ប្រអប់ A
+                ctx.fillStyle = "#ef4444";
+                ctx.fillRect(lx + 2, py - 18, 16, 16);
+                ctx.fillStyle = "#ffffff";
+                ctx.fillText((type === 'add' ? "+" : "-") + eqA, lx + 10, py - 10);
+            } else if (type === 'mul') {
+                // ប្រអប់ An
+                ctx.fillStyle = "#3b82f6";
+                ctx.fillRect(lx - 16, py - 18, 32, 16);
+                ctx.fillStyle = "#ffffff";
+                ctx.fillText(`${eqA}${varL}`, lx, py - 10);
+            } else if (type === 'div') {
+                // កែសម្រួល៖ គូរប្រភាគផ្ដេកស្អាតត្រឹមត្រូវលើជញ្ជីង Canvas
+                ctx.fillStyle = "#3b82f6";
+                ctx.fillRect(lx - 16, py - 20, 32, 22);
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 9px sans-serif";
+                ctx.fillText(varL, lx, py - 14); // ភាគយក
+
+                ctx.strokeStyle = "#ffffff";
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(lx - 10, py - 9);
+                ctx.lineTo(lx + 10, py - 9);
+                ctx.stroke(); // របារប្រភាគ
+
+                ctx.fillText(eqA, lx, py - 4); // ភាគបែង
+            }
+
+            // ៦. គូរប្រអប់លទ្ធផល B លើជញ្ជីងស្តាំ
+            ctx.fillStyle = "#10b981";
+            ctx.fillRect(rx - 16, py - 20, 32, 20);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 11px sans-serif";
+            ctx.fillText(eqB, rx, py - 10);
+
+            // បង្ហាញដោះស្រាយជំហានគណនាតាមរូបមន្តគណិតវិទ្យា
+            const stepsDiv = document.getElementById("equationSteps");
+            let stepsHtml = "";
+
+            if (type === 'add') {
+                let ans = eqB - eqA;
+                stepsHtml = `
+                    <div class="flex items-center">${varL} + ${eqA} = ${eqB}</div>
+                    <div class="text-sm text-yellow-300">• ដក ${eqA} ពីអង្គទាំងពីរ (ច្បាប់សមភាព)</div>
+                    <div class="flex items-center">${varL} + ${eqA} <span class="text-red-400 mx-1"> - ${eqA}</span> = ${eqB} <span class="text-red-400 mx-1"> - ${eqA}</span></div>
+                    <div class="text-emerald-400 font-bold">👉 ${varL} = ${ans}</div>
+                `;
+            } else if (type === 'sub') {
+                let ans = eqB + eqA;
+                stepsHtml = `
+                    <div class="flex items-center">${varL} - ${eqA} = ${eqB}</div>
+                    <div class="text-sm text-yellow-300">• បូក ${eqA} ទៅអង្គទាំងពីរ (ច្បាប់សមភាព)</div>
+                    <div class="flex items-center">${varL} - ${eqA} <span class="text-emerald-400 mx-1"> + ${eqA}</span> = ${eqB} <span class="text-emerald-400 mx-1"> + ${eqA}</span></div>
+                    <div class="text-emerald-400 font-bold">👉 ${varL} = ${ans}</div>
+                `;
+            } else if (type === 'mul') {
+                let ans = (eqB / eqA).toFixed(2).replace(/\.00$/, "");
+                stepsHtml = `
+                    <div class="flex items-center">${eqA}${varL} = ${eqB}</div>
+                    <div class="text-sm text-yellow-300">• ចែកនឹង ${eqA} លើអង្គទាំងពីរ (ច្បាប់សមភាព)</div>
+                    <div class="flex items-center">${htmlFraction(`${eqA}${varL}`, eqA)} = ${htmlFraction(eqB, eqA)}</div>
+                    <div class="text-emerald-400 font-bold">👉 ${varL} = ${ans}</div>
+                `;
+            } else if (type === 'div') {
+                let ans = eqB * eqA;
+                stepsHtml = `
+                    <div class="flex items-center">${htmlFraction(varL, eqA)} = ${eqB}</div>
+                    <div class="text-sm text-yellow-300">• គុណនឹង ${eqA} លើអង្គទាំងពីរ (ច្បាប់សមភាព)</div>
+                    <div class="flex items-center">${htmlFraction(varL, eqA)} <span class="text-emerald-400 mx-1">x ${eqA}</span> = ${eqB} <span class="text-emerald-400 mx-1">x ${eqA}</span></div>
+                    <div class="text-emerald-400 font-bold">👉 ${varL} = ${ans}</div>
+                `;
+            }
+            stepsDiv.innerHTML = stepsHtml;
+        }
+
+        // ==================== ប្រព័ន្ធដោះស្រាយលំហាត់ និងចំណោទមេរៀន ====================
+
+        const PROBLEMS_DATA = {
+            eq_1_a: {
+                title: "លំហាត់ ១.ក (ទំព័រ ២៧)៖ រក n នៃ n + 7 = 9",
+                html: `
+                    <div>• <b>សមីការ៖</b> n + 7 = 9</div>
+                    <div>• <b>ច្បាប់សមភាព៖</b> ដកចំនួន 7 ពីអង្គទាំងពីរ</div>
+                    <div class="flex items-center pl-4">n + 7 <span class="text-red-400 mx-1">- 7</span> = 9 <span class="text-red-400 mx-1">- 7</span></div>
+                    <div class="pl-4">n = 9 - 7</div>
+                    <div class="text-yellow-300 font-bold">👉 ដូចនេះ n = 2</div>
+                `
+            },
+            eq_1_b: {
+                title: "លំហាត់ ១.ខ (ទំព័រ ២៧)៖ រក n នៃ 3 + n = 20",
+                html: `
+                    <div>• <b>សមីការ៖</b> 3 + n = 20</div>
+                    <div>• <b>ច្បាប់សមភាព៖</b> ដកចំនួន 3 ពីអង្គទាំងពីរ</div>
+                    <div class="flex items-center pl-4">3 + n <span class="text-red-400 mx-1">- 3</span> = 20 <span class="text-red-400 mx-1">- 3</span></div>
+                    <div class="pl-4">n = 20 - 3</div>
+                    <div class="text-yellow-300 font-bold">👉 ដូចនេះ n = 17</div>
+                `
+            },
+            eq_1_c: {
+                title: "លំហាត់ ១.គ (ទំព័រ ២៧)៖ រក n នៃ 13 = 5 + n",
+                html: `
+                    <div>• <b>សមីការ៖</b> 13 = 5 + n</div>
+                    <div>• <b>ច្បាប់សមភាព៖</b> ដកចំនួន 5 ពីអង្គទាំងពីរ</div>
+                    <div class="flex items-center pl-4">13 <span class="text-red-400 mx-1">- 5</span> = 5 + n <span class="text-red-400 mx-1">- 5</span></div>
+                    <div class="pl-4">8 = n</div>
+                    <div class="text-yellow-300 font-bold">👉 ដូចនេះ n = 8</div>
+                `
+            },
+            eq_1_d: {
+                title: "លំហាត់ ១.ឃ (ទំព័រ ២៧)៖ រក n នៃ 17 = n + 1",
+                html: `
+                    <div>• <b>សមីការ៖</b> 17 = n + 1</div>
+                    <div>• <b>ច្បាប់សមភាព៖</b> ដកចំនួន 1 ពីអង្គទាំងពីរ</div>
+                    <div class="flex items-center pl-4">17 <span class="text-red-400 mx-1">- 1</span> = n + 1 <span class="text-red-400 mx-1">- 1</span></div>
+                    <div class="pl-4">16 = n</div>
+                    <div class="text-yellow-300 font-bold">👉 ដូចនេះ n = 16</div>
+                `
+            },
+            eq_2_a: {
+                title: "លំហាត់ ២.ក (ទំព័រ ២៧)៖ រក x នៃ 3x + 1 = 13",
+                html: `
+                    <div>• <b>សមីការ៖</b> 3x + 1 = 13</div>
+                    <div>• <b>ច្បាប់សមភាព ១៖</b> ដកចំនួន 1 ពីអង្គទាំងពីរ</div>
+                    <div class="flex items-center pl-4">3x + 1 <span class="text-red-400 mx-1">- 1</span> = 13 <span class="text-red-400 mx-1">- 1</span></div>
+                    <div class="pl-4">3x = 12</div>
+                    <div>• <b>ច្បាប់សមភាព ២៖</b> ចែកនឹងចំនួន 3 លើអង្គទាំងពីរ</div>
+                    <div class="flex items-center pl-4">${htmlFraction("3x", "3")} = ${htmlFraction("12", "3")}</div>
+                    <div class="pl-4">x = 4</div>
+                    <div class="text-yellow-300 font-bold">👉 ដូចនេះ x = 4</div>
+                `
+            },
+            eq_2_b: {
+                title: "លំហាត់ ២.ខ (ទំព័រ ២៧)៖ រក x នៃ 7 + 2x = 15",
+                html: `
+                    <div>• <b>សមីការ៖</b> 7 + 2x = 15</div>
+                    <div>• <b>ច្បាប់សមភាព ១៖</b> ដកចំនួន 7 ពីអង្គទាំងពីរ</div>
+                    <div class="flex items-center pl-4">7 + 2x <span class="text-red-400 mx-1">- 7</span> = 15 <span class="text-red-400 mx-1">- 7</span></div>
+                    <div class="pl-4">2x = 8</div>
+                    <div>• <b>ច្បាប់សមភាព ២៖</b> ចែកនឹងចំនួន 2 លើអង្គទាំងពីរ</div>
+                    <div class="flex items-center pl-4">${htmlFraction("2x", "2")} = ${htmlFraction("8", "2")}</div>
+                    <div class="pl-4">x = 4</div>
+                    <div class="text-yellow-300 font-bold">👉 ដូចនេះ x = 4</div>
+                `
+            },
+            eq_3_a: {
+                title: "លំហាត់ ៣.ក (ទំព័រ ២៧)៖ រក t នៃ 5t = 3t + 6",
+                html: `
+                    <div>• <b>សមីការ៖</b> 5t = 3t + 6</div>
+                    <div>• <b>ច្បាប់សមភាព៖</b> ដកចំនួន 3t ពីអង្គទាំងពីរ</div>
+                    <div class="flex items-center pl-4">5t <span class="text-red-400 mx-1">- 3t</span> = 3t + 6 <span class="text-red-400 mx-1">- 3t</span></div>
+                    <div class="pl-4">2t = 6</div>
+                    <div class="flex items-center pl-4">${htmlFraction("2t", "2")} = ${htmlFraction("6", "2")}</div>
+                    <div class="pl-4">t = 3</div>
+                    <div class="text-yellow-300 font-bold">👉 ដូចនេះ t = 3</div>
+                `
+            },
+            eq_4_a: {
+                title: "លំហាត់ ៤.ក (ទំព័រ ២៧)៖ រក a នៃ 2(5 + a) = 15",
+                html: `
+                    <div>• <b>សមីការ៖</b> 2(5 + a) = 15</div>
+                    <div>• <b>ច្បាប់សមភាព ១៖</b> ចែកនឹងចំនួន 2 លើអង្គទាំងពីរ</div>
+                    <div class="flex items-center pl-4">5 + a = ${htmlFraction("15", "2")} = 7.5</div>
+                    <div>• <b>ច្បាប់សមភាព ២៖</b> ដកចំនួន 5 ពីអង្គទាំងពីរ</div>
+                    <div class="pl-4">a = 7.5 - 5</div>
+                    <div class="pl-4">a = 2.5</div>
+                    <div class="text-yellow-300 font-bold">👉 ដូចនេះ a = 2.5</div>
+                `
+            },
+            prob_1: {
+                title: "ចំណោទ ១ (ទំព័រ ២៨)៖ បីដងនៃមួយចំនួនស្មើនឹង 15។ រកចំនួននោះ",
+                html: `
+                    <div>• <b>តាង៖</b> n ជាចំនួនដែលត្រូវរក</div>
+                    <div>• <b>សមីការ៖</b> 3n = 15</div>
+                    <div>• <b>ដោះស្រាយ៖</b> ចែកនឹង 3 លើអង្គទាំងសងខាង</div>
+                    <div class="flex items-center pl-4">${htmlFraction("3n", "3")} = ${htmlFraction("15", "3")}</div>
+                    <div class="pl-4">n = 5</div>
+                    <div class="text-yellow-300 font-bold">👉 ដូចនេះ ចំនួននោះគឺ 5</div>
+                `
+            },
+            prob_2: {
+                title: "ចំណោទ ២ (ទំព័រ ២៨)៖ 5 ថែមនឹងពីរដងនៃ n ស្មើនឹង 13។ រក n",
+                html: `
+                    <div>• <b>សមីការ៖</b> 5 + 2n = 13</div>
+                    <div>• <b>ដោះស្រាយ៖</b></div>
+                    <div class="pl-4">2n = 13 - 5 = 8</div>
+                    <div class="flex items-center pl-4">n = ${htmlFraction("8", "2")} = 4</div>
+                    <div class="text-yellow-300 font-bold">👉 ដូចនេះ n = 4</div>
+                `
+            },
+            prob_3: {
+                title: "ចំណោទ ៣ (ទំព័រ ២៨)៖ ផលបូកនៃបីចំនួនគត់បន្តបន្ទាប់គ្នាស្មើនឹង 36។ រកបីចំនួននោះ",
+                html: `
+                    <div>• <b>តាង៖</b> ចំនួនទាំងបីគឺ n, n+1, n+2</div>
+                    <div>• <b>សមីការ៖</b> n + (n+1) + (n+2) = 36</div>
+                    <div class="pl-4">3n + 3 = 36</div>
+                    <div class="pl-4">3n = 36 - 3 = 33</div>
+                    <div class="flex items-center pl-4">n = ${htmlFraction("33", "3")} = 11</div>
+                    <div class="text-yellow-300 font-bold">👉 ដូចនេះ ចំនួនទាំងបីនោះគឺ 11, 12, 13</div>
+                `
+            },
+            prob_4: {
+                title: "ចំណោទ ៤ (ទំព័រ ២៨)៖ ចំនួន n ថែមឱ្យ 5 ដកនឹង 1 ស្មើនឹង 11។ រក n",
+                html: `
+                    <div>• <b>សមីការ៖</b> (n + 5) - 1 = 11</div>
+                    <div class="pl-4">n + 4 = 11</div>
+                    <div class="pl-4">n = 11 - 4</div>
+                    <div class="pl-4">n = 7</div>
+                    <div class="text-yellow-300 font-bold">👉 ដូចនេះ n = 7</div>
+                `
+            },
+            prob_5: {
+                title: "ចំណោទ ៥ (ទំព័រ ២៨)៖ ចំនួន m គុណនឹង 3 ដកនឹង 2 ស្មើនឹង 4។ រក m",
+                html: `
+                    <div>• <b>សមីការ៖</b> 3m - 2 = 4</div>
+                    <div class="pl-4">3m = 4 + 2 = 6</div>
+                    <div class="flex items-center pl-4">m = ${htmlFraction("6", "3")} = 2</div>
+                    <div class="text-yellow-300 font-bold">👉 ដូចនេះ m = 2</div>
+                `
+            }
+        };
+
+        let currentActiveProblemKey = null;
+
+        function loadProblem(key) {
+            currentActiveProblemKey = key;
+            const data = PROBLEMS_DATA[key];
+            if (!data) return;
+
+            document.getElementById("solverTitle").innerText = data.title;
+            document.getElementById("solverOutput").innerHTML = typeof data.html === 'function' ? data.html() : data.html;
+        }
+
+        // ==================== ប្រព័ន្ធកត់ត្រា និងរក្សាទុកសមីការ (LocalStorage System) ====================
+
+        function saveCurrent() {
+            const titleInput = document.getElementById("saveTitle");
+            let title = titleInput.value.trim();
+            if (title === "") title = "ប្លង់សមីការសេរី";
+
+            const type = document.getElementById("eqType").value;
+            const varL = document.getElementById("eqVarLetter").value;
+            const eqA = document.getElementById("eqA").value;
+            const eqB = document.getElementById("eqB").value;
+
+            let item = {
+                id: Date.now(),
+                title: title,
+                type: type,
+                varL: varL,
+                eqA: eqA,
+                eqB: eqB
+            };
+
+            savedItems.unshift(item);
+            db.setItem("teacherMichSaved_L5", JSON.stringify(savedItems));
+            titleInput.value = "";
+            renderSavedList();
+        }
+
+        function renderSavedList() {
+            const container = document.getElementById("savedList");
+            if (!container) return;
+            if (savedItems.length === 0) {
+                container.innerHTML = `<div class="text-center py-4 text-slate-400 text-xs">គ្មានសមីការរក្សាទុកឡើយ</div>`;
+                return;
+            }
+
+            container.innerHTML = "";
+            savedItems.forEach(item => {
+                let div = document.createElement("div");
+                div.className = "p-2 bg-slate-50 border rounded-xl flex items-center justify-between text-xs shadow-sm";
+                
+                let eqChar = item.type === 'add' ? "+" : item.type === 'sub' ? "-" : item.type === 'mul' ? "x" : "/";
+                let displayVal = `${item.varL} ${eqChar} ${item.eqA} = ${item.eqB}`;
+                if (item.type === 'mul') displayVal = `${item.eqA}${item.varL} = ${item.eqB}`;
+
+                div.innerHTML = `
+                    <div class="truncate max-w-[120px] font-bold text-slate-700">${item.title}</div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-[9px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-bold">${displayVal}</span>
+                        <button onclick="loadSavedItem(${item.id})" class="px-2 py-1 bg-blue-600 hover:bg-blue-700 text-white font-bold text-[10px]">បើក</button>
+                        <button onclick="deleteItem(${item.id})" class="px-2 py-1 bg-red-100 hover:bg-red-200 text-red-600 rounded font-bold text-[10px]">លុប</button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function loadSavedItem(id) {
+            let found = savedItems.find(item => item.id === id);
+            if (!found) return;
+
+            switchTab('scale');
+            document.getElementById("eqType").value = found.type;
+            document.getElementById("eqVarLetter").value = found.varL || "n";
+            document.getElementById("eqA").value = found.eqA;
+            document.getElementById("eqB").value = found.eqB;
+            updateEquation();
+        }
+
+        function deleteItem(id) {
+            savedItems = savedItems.filter(item => item.id !== id);
+            db.setItem("teacherMichSaved_L5", JSON.stringify(savedItems));
+            renderSavedList();
+        }
+
+        function clearAllSaved() {
+            if (confirm("តើលោកគ្រូពិតជាចង់លុបសមីការរក្សាទុកទាំងអស់មែនទេ?")) {
+                savedItems = [];
+                db.removeItem("teacherMichSaved_L5");
+                renderSavedList();
+            }
+        }
+    </script>
+</body>
+</html>

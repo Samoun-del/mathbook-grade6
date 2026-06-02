@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>គណិតវិទ្យា ថ្នាក់ទី៦ | ឧបករណ៍ជំនួយការបង្រៀន លោកគ្រូ មិច សំអូន</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Khmer -->
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Kantumruy Pro', 'Inter', sans-serif;
+        }
+        /* ផ្ទៃខាងក្រោយជាលំនាំក្រឡាចំណុចដូចក្នុងរូបភាពបដា */
+        .bg-banner {
+            background-color: #0d3493;
+            background-image: radial-gradient(#1e4ed8 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen">
+ <div style="padding: 20px; background-color: #f1f5f9;">
+    <a href="index.html" style="padding: 10px 20px; background-color: #2563eb; color: white; border-radius: 8px; text-decoration: none; font-weight: bold;">
+        ⬅️ ត្រឡប់ទៅមាតិកាវិញ
+    </a>
+</div>
+    <!-- ==================== ផ្នែកក្បាលកម្មវិធី (HEADER BANNER) ==================== -->
+    <div class="bg-banner p-6 text-white text-center shadow-lg relative border-b-4 border-yellow-400">
+        <!-- គ្រាប់ថ្នាំពណ៌លឿងខាងលើ -->
+        <div class="inline-flex items-center bg-yellow-400 text-slate-950 px-5 py-1.5 rounded-full text-sm font-bold shadow-md mb-4 gap-2">
+            <span>🎓</span> ឧបករណ៏ជំនួយការបង្រៀនរបស់ លោកគ្រូ មិច សំអូន
+        </div>
+       
+        <!-- ចំណងជើងធំ -->
+        <h1 class="text-3xl md:text-5xl font-extrabold text-yellow-400 tracking-wide mb-3">
+            កម្មវិធីអានចំនួនគត់ <span class="text-white">||</span> ថ្នាក់ទី៦
+        </h1>
+        
+        <!-- ចំណងជើងរង ១ -->
+        <p class="text-sm md:text-lg text-blue-100 font-medium max-w-2xl mx-auto mb-2">
+            អានចំនួនតាមខ្ទង់ និងតាមថ្នាក់ (ខ្មែរ - អង់គ្លេស)
+        </p>
+        
+        <!-- ចំណងជើងរង ២ -->
+        <p class="text-xs md:text-sm text-yellow-300 font-semibold">
+            រៀបចំ និងបង្រៀនដោយ៖ លោកគ្រូ មិច សំអូន
+        </p>
+    </div>
+
+    <!-- ==================== ផ្នែកមាតិកាកម្មវិធី ==================== -->
+    <div class="max-w-6xl mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- ផ្នែកខាងឆ្វេង៖ ប្រអប់បញ្ចូល និងអានចំនួន (២ ភាគ ៣ នៃអេក្រង់) -->
+        <div class="lg:col-span-2 space-y-6">
+            
+            <!-- បញ្ចូលចំនួនលេខ -->
+            <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200">
+                <label for="numberInput" class="block text-slate-700 text-base font-semibold mb-2">បញ្ចូលចំនួនលេខដែលចង់អាន៖</label>
+                <input type="text" id="numberInput" placeholder="ឧទាហរណ៍៖ 870465250" 
+                    class="w-full px-4 py-3 text-2xl border-2 border-slate-200 rounded-xl focus:outline-none focus:border-blue-500 tracking-wider text-center font-semibold"
+                    maxlength="12" oninput="processNumber()">
+                
+                <div class="flex items-center justify-between mt-2 text-xs text-slate-500">
+                    <span>* បញ្ចូលបានរហូតដល់ ១២ ខ្ទង់ (ពាន់លាន)</span>
+                    <span id="formattedDisplay" class="font-bold text-blue-600 text-sm"></span>
+                </div>
+
+                <!-- ប៊ូតុងគំរូពីរូបភាពមេរៀន (លំហាត់ទី១) -->
+                <div class="mt-4 pt-3 border-t border-slate-100">
+                    <span class="block text-xs font-semibold text-slate-500 mb-2">លំហាត់គំរូក្នុងសៀវភៅពុម្ព៖</span>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="setPreset('125243102', 'លំហាត់ ១.ក')" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-lg font-medium transition">125 243 102</button>
+                        <button onclick="setPreset('248180035', 'លំហាត់ ១.ខ')" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-lg font-medium transition">248 180 035</button>
+                        <button onclick="setPreset('405276930', 'លំហាត់ ១.គ')" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-lg font-medium transition">405 276 930</button>
+                        <button onclick="setPreset('2871135463', 'លំហាត់ ១.ឃ')" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-lg font-medium transition">2 871 135 463</button>
+                        <button onclick="setPreset('4376718360', 'លំហាត់ ១.ង')" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-lg font-medium transition">4 376 718 360</button>
+                    </div>
+                </div>
+
+                <!-- ផ្នែករក្សាទុកចំនួន -->
+                <div class="mt-4 pt-4 border-t border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-2">
+                    <div class="md:col-span-2 flex border border-slate-300 rounded-xl p-1 bg-white">
+                        <input type="text" id="saveTitle" class="w-full px-2 text-sm focus:outline-none" placeholder="សរសេរឈ្មោះចំណងជើងលំហាត់...">
+                        <button onclick="saveNumber()" class="bg-yellow-500 hover:bg-yellow-600 text-slate-950 font-bold px-4 py-1.5 text-xs rounded-lg transition shrink-0">
+                            💾 រក្សាទុកចំនួននេះ
+                        </button>
+                    </div>
+                    <button onclick="clearInput()" class="w-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2 rounded-xl text-xs transition">
+                        🧹 លុបសម្អាតប្រអប់
+                    </button>
+                </div>
+            </div>
+
+            <!-- តំបន់បង្ហាញលទ្ធផលអាន (ខ្មែរ-អង់គ្លេស) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                
+                <!-- ផ្នែកភាសាខ្មែរ -->
+                <div class="border border-blue-100 rounded-2xl bg-blue-50/50 p-5 shadow-sm space-y-4">
+                    <h2 class="text-base font-bold text-blue-800 pb-2 border-b border-blue-200 flex items-center">
+                        <span class="mr-2">🇰🇭</span> ភាសាខ្មែរ (Khmer)
+                    </h2>
+                    
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="block text-xs font-semibold text-slate-500 uppercase tracking-wider">អានតាមខ្ទង់ (By Place Value)</span>
+                            <button onclick="speakCurrentText('khmerPlaceValue', 'km')" class="bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-2.5 py-1 text-[11px] font-bold transition flex items-center gap-1 shadow shrink-0">
+                                📢 និយាយ
+                            </button>
+                        </div>
+                        <div id="khmerPlaceValue" class="mt-1 text-slate-800 font-bold text-base min-h-[3rem] bg-white p-3 rounded-lg border border-slate-200">-</div>
+                    </div>
+                    
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="block text-xs font-semibold text-slate-500 uppercase tracking-wider">អានតាមថ្នាក់ (By Class)</span>
+                            <button onclick="speakCurrentText('khmerClass', 'km')" class="bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-2.5 py-1 text-[11px] font-bold transition flex items-center gap-1 shadow shrink-0">
+                                📢 និយាយ
+                            </button>
+                        </div>
+                        <div id="khmerClass" class="mt-1 text-slate-800 font-bold text-base min-h-[3rem] bg-white p-3 rounded-lg border border-slate-200">-</div>
+                    </div>
+                </div>
+
+                <!-- ផ្នែកភាសាអង់គ្លេស -->
+                <div class="border border-emerald-100 rounded-2xl bg-emerald-50/50 p-5 shadow-sm space-y-4">
+                    <h2 class="text-base font-bold text-emerald-800 pb-2 border-b border-emerald-200 flex items-center">
+                        <span class="mr-2">🇬🇧</span> ភាសាអង់គ្លេស (English)
+                    </h2>
+                    
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="block text-xs font-semibold text-slate-500 uppercase tracking-wider">Read by Place Value</span>
+                            <button onclick="speakCurrentText('englishPlaceValue', 'en')" class="bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg px-2.5 py-1 text-[11px] font-bold transition flex items-center gap-1 shadow shrink-0">
+                                📢 Speak
+                            </button>
+                        </div>
+                        <div id="englishPlaceValue" class="mt-1 text-slate-800 font-medium text-sm min-h-[3rem] bg-white p-3 rounded-lg border border-slate-200">-</div>
+                    </div>
+                    
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="block text-xs font-semibold text-slate-500 uppercase tracking-wider">Read by Class (Standard)</span>
+                            <button onclick="speakCurrentText('englishClass', 'en')" class="bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg px-2.5 py-1 text-[11px] font-bold transition flex items-center gap-1 shadow shrink-0">
+                                📢 Speak
+                            </button>
+                        </div>
+                        <div id="englishClass" class="mt-1 text-slate-800 font-semibold text-base min-h-[3rem] bg-white p-3 rounded-lg border border-slate-200">-</div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ==================== ផ្នែកខាងស្តាំ៖ កន្លែងរក្សាទុក (STORAGE PANEL) ==================== -->
+        <div class="space-y-6">
+            <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200 h-full flex flex-col">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
+                    <h2 class="text-base font-bold text-slate-800 flex items-center gap-1.5">
+                        🗄️ បញ្ជីលំហាត់ដែលរក្សាទុក
+                    </h2>
+                    <button onclick="clearAllSaved()" class="text-xs text-red-500 hover:underline font-semibold">
+                        លុបទាំងអស់
+                    </button>
+                </div>
+
+                <!-- បញ្ជីលំហាត់ដែលរក្សាទុក -->
+                <div id="savedList" class="space-y-3 max-h-[420px] overflow-y-auto pr-1 flex-grow">
+                    <div class="text-center py-8 text-slate-400 text-sm">
+                        មិនទាន់មានចំនួនរក្សាទុកឡើយ
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==================== ផ្នែកកូដបញ្ជាអាន និងដំណើរការលេខ (JavaScript) ==================== -->
+    <script>
+        const KHMER_DIGITS = ["សូន្យ", "មួយ", "ពីរ", "បី", "បួន", "ប្រាំ", "ប្រាំមួយ", "ប្រាំពីរ", "ប្រាំបី", "ប្រាំបួន"];
+        let savedNumbers = [];
+
+        // ផ្ទុកទិន្នន័យពី LocalStorage ពេលបើកកម្មវិធី
+        window.onload = function() {
+            if (localStorage.getItem("teacherMichSavedNumbers")) {
+                savedNumbers = JSON.parse(localStorage.getItem("teacherMichSavedNumbers"));
+                renderSavedList();
+            }
+        };
+
+        // មុខងារសម្អាតប្រអប់
+        function clearInput() {
+            document.getElementById("numberInput").value = "";
+            document.getElementById("saveTitle").value = "";
+            processNumber();
+        }
+
+        // ផ្ទុកទិន្នន័យគំរូ
+        function setPreset(val, title) {
+            document.getElementById("numberInput").value = val;
+            document.getElementById("saveTitle").value = title;
+            processNumber();
+        }
+
+        // គណនាអានលេខពេលវាយបញ្ចូល
+        function processNumber() {
+            let input = document.getElementById("numberInput").value;
+            // សម្អាតយកតែលេខ
+            input = input.replace(/\D/g, '');
+            document.getElementById("numberInput").value = input;
+
+            const formattedDisplay = document.getElementById("formattedDisplay");
+            
+            if (input === "") {
+                formattedDisplay.innerText = "";
+                document.getElementById("khmerPlaceValue").innerText = "-";
+                document.getElementById("khmerClass").innerText = "-";
+                document.getElementById("englishPlaceValue").innerText = "-";
+                document.getElementById("englishClass").innerText = "-";
+                return;
+            }
+
+            // បង្ហាញការបំបែកចន្លោះ (Space) ៣ខ្ទង់ៗ
+            formattedDisplay.innerText = "ក្រុមខ្ទង់៖ " + input.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+
+            // បង្ហាញលទ្ធផលអាន
+            document.getElementById("khmerPlaceValue").innerText = readByPlaceValueKhmer(input);
+            document.getElementById("khmerClass").innerText = readByClassKhmer(input);
+            document.getElementById("englishPlaceValue").innerText = readByPlaceValueEnglish(input);
+            document.getElementById("englishClass").innerText = readByClassEnglish(input);
+        }
+
+        // --- កូដអានជាភាសាខ្មែរ ---
+        function readTwoDigitsKhmer(num) {
+            if (num < 10) return KHMER_DIGITS[num];
+            if (num === 10) return "ដប់";
+            if (num < 20) return "ដប់" + KHMER_DIGITS[num % 10];
+            if (num === 20) return "ម្ភៃ";
+            if (num < 30) return "ម្ភៃ" + KHMER_DIGITS[num % 10];
+            const prefixMap = {
+                3: "សាមសិប", 4: "សែសិប", 5: "ហាសិប", 
+                6: "ហុកសិប", 7: "ចិតសិប", 8: "ប៉ែតសិប", 9: "កៅសិប"
+            };
+            const tens = Math.floor(num / 10);
+            const ones = num % 10;
+            if (ones === 0) return prefixMap[tens];
+            return prefixMap[tens] + KHMER_DIGITS[ones];
+        }
+
+        function readSimpleNumberKhmer(numStr) {
+            const val = parseInt(numStr, 10);
+            if (isNaN(val) || val === 0) return "";
+            
+            if (numStr.length > 3) {
+                let parts = [];
+                const thousandsPart = numStr.slice(0, -3);
+                const thousandsVal = parseInt(thousandsPart, 10);
+                if (thousandsVal > 0) {
+                    parts.push(readSimpleNumberKhmer(thousandsPart) + "ពាន់");
+                }
+                const unitsPart = numStr.slice(-3);
+                const unitsVal = parseInt(unitsPart, 10);
+                if (unitsVal > 0) {
+                    parts.push(readSimpleNumberKhmer(unitsPart));
+                }
+                return parts.join(" ");
+            }
+            
+            const hundreds = Math.floor(val / 100);
+            const remainder = val % 100;
+            let result = [];
+            if (hundreds > 0) {
+                result.push(KHMER_DIGITS[hundreds] + "រយ");
+            }
+            if (remainder > 0) {
+                if (remainder < 10 && hundreds > 0) {
+                    result.push(KHMER_DIGITS[remainder]);
+                } else {
+                    result.push(readTwoDigitsKhmer(remainder));
+                }
+            }
+            return result.join("");
+        }
+
+        function readByClassKhmer(numStr) {
+            numStr = numStr.replace(/\D/g, '').replace(/^0+/, "");
+            if (numStr === "") return "សូន្យ";
+            
+            const len = numStr.length;
+            let parts = [];
+            
+            if (len > 6) {
+                const millionStr = numStr.slice(0, -6);
+                const millionVal = parseInt(millionStr, 10);
+                if (millionVal > 0) {
+                    parts.push(readSimpleNumberKhmer(millionStr) + "លាន");
+                }
+            }
+            if (len > 3) {
+                const thousandStr = numStr.slice(-6, -3);
+                const thousandVal = parseInt(thousandStr, 10);
+                if (thousandVal > 0) {
+                    parts.push(readSimpleNumberKhmer(thousandStr) + "ពាន់");
+                }
+            }
+            const unitStr = numStr.slice(-3);
+            const unitVal = parseInt(unitStr, 10);
+            if (unitVal > 0) {
+                parts.push(readSimpleNumberKhmer(unitStr));
+            }
+            
+            return parts.join(" ");
+        }
+
+        function readByPlaceValueKhmer(numStr) {
+            numStr = numStr.replace(/\D/g, '').replace(/^0+/, "");
+            if (numStr === "") return "សូន្យ";
+            
+            const len = numStr.length;
+            let parts = [];
+            
+            if (len > 6) {
+                const millionStr = numStr.slice(0, -6);
+                const millionVal = parseInt(millionStr, 10);
+                if (millionVal > 0) {
+                    parts.push(readSimpleNumberKhmer(millionStr) + "លាន");
+                }
+            }
+            
+            const lowerStr = numStr.slice(-6).padStart(6, '0');
+            
+            const d5 = parseInt(lowerStr[0], 10);
+            if (d5 > 0) parts.push(KHMER_DIGITS[d5] + "សែន");
+            
+            const d4 = parseInt(lowerStr[1], 10);
+            if (d4 > 0) parts.push(KHMER_DIGITS[d4] + "ម៉ឺន");
+            
+            const d3 = parseInt(lowerStr[2], 10);
+            if (d3 > 0) parts.push(KHMER_DIGITS[d3] + "ពាន់");
+            
+            const d2 = parseInt(lowerStr[3], 10);
+            if (d2 > 0) parts.push(KHMER_DIGITS[d2] + "រយ");
+            
+            const lastTwo = parseInt(lowerStr.slice(4), 10);
+            if (lastTwo > 0) {
+                parts.push(readTwoDigitsKhmer(lastTwo));
+            }
+            
+            return parts.join(" ");
+        }
+
+        // --- កូដអានជាភាសាអង់គ្លេស ---
+        const EN_ONES = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+        const EN_TEENS = ["ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+        const EN_TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+        const EN_SCALES = ["", "thousand", "million", "billion", "trillion"];
+
+        function readThreeDigitsEnglish(num) {
+            let result = "";
+            let hundreds = Math.floor(num / 100);
+            let remainder = num % 100;
+            if (hundreds > 0) {
+                result += EN_ONES[hundreds] + " hundred";
+                if (remainder > 0) result += " and ";
+            }
+            if (remainder > 0) {
+                if (remainder < 10) {
+                    result += EN_ONES[remainder];
+                } else if (remainder < 20) {
+                    result += EN_TEENS[remainder - 10];
+                } else {
+                    let tens = Math.floor(remainder / 10);
+                    let ones = remainder % 10;
+                    result += EN_TENS[tens];
+                    if (ones > 0) result += "-" + EN_ONES[ones];
+                }
+            }
+            return result;
+        }
+
+        function readByClassEnglish(numStr) {
+            numStr = numStr.replace(/\D/g, '').replace(/^0+/, "");
+            if (numStr === "") return "zero";
+            
+            let parts = [];
+            let scaleIndex = 0;
+            let tempStr = numStr;
+            
+            while (tempStr.length > 0) {
+                let chunk = tempStr.slice(-3);
+                tempStr = tempStr.slice(0, -3);
+                let chunkVal = parseInt(chunk, 10);
+                if (chunkVal > 0) {
+                    let chunkWords = readThreeDigitsEnglish(chunkVal);
+                    let scale = EN_SCALES[scaleIndex];
+                    if (scale) {
+                        parts.unshift(chunkWords + " " + scale);
+                    } else {
+                        parts.unshift(chunkWords);
+                    }
+                }
+                scaleIndex++;
+            }
+            return parts.join(", ");
+        }
+
+        function readByPlaceValueEnglish(numStr) {
+            numStr = numStr.replace(/\D/g, '').replace(/^0+/, "");
+            if (numStr === "") return "0 ones";
+            
+            const PLACE_NAMES = [
+                "ones", "tens", "hundreds", 
+                "thousands", "ten thousands", "hundred thousands", 
+                "millions", "ten millions", "hundred millions", 
+                "billions", "ten billions", "hundred billions"
+            ];
+            
+            let results = [];
+            let reversedStr = numStr.split("").reverse().join("");
+            for (let i = reversedStr.length - 1; i >= 0; i--) {
+                let digit = reversedStr[i];
+                let name = PLACE_NAMES[i] || `10^${i}`;
+                results.push(`${digit} ${name}`);
+            }
+            return results.join(" + ");
+        }
+
+        // ==================== មុខងារនិយាយសំឡេងជឿនលឿន (Text-to-Speech Engine) ====================
+        function speakCurrentText(elementId, langCode = 'km') {
+            const element = document.getElementById(elementId);
+            if (!element) return;
+            const textToSpeak = element.innerText.trim();
+            if (textToSpeak === "" || textToSpeak === "-") return;
+
+            if (langCode === 'en') {
+                speakEnglishSpeech(textToSpeak);
+            } else {
+                speakKhmerSpeech(textToSpeak);
+            }
+        }
+
+        function speakKhmerSpeech(text) {
+            try {
+                const googleTtsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&tl=km&client=tw-ob&q=${encodeURIComponent(text)}`;
+                const audio = new Audio(googleTtsUrl);
+                audio.play().then(() => {
+                    console.log("ឡេីងសំឡេងជោគជ័យតាម Google TTS");
+                }).catch((err) => {
+                    console.warn("Google TTS ត្រូវបានទប់ស្កាត់ ឬគ្មានអ៊ីនធឺណិត។ កំពុងប្តូរទៅកាន់ប្រព័ន្ធ Browser ធម្មតា...", err);
+                    speakNativeBrowserSpeech(text, 'km-KH');
+                });
+            } catch (e) {
+                console.warn("មិនអាចដំណើរការ Audio Player បានទេ កំពុងប្រើប្រាស់ប្រព័ន្ធបន្ទាប់បន្សំ", e);
+                speakNativeBrowserSpeech(text, 'km-KH');
+            }
+        }
+
+        function speakEnglishSpeech(text) {
+            // សម្អាតសញ្ញា "+" ចេញ ដើម្បីឱ្យភាសាអង់គ្លេសអានរលូនល្អ
+            const cleanedText = text.replace(/\+/g, ',');
+            speakNativeBrowserSpeech(cleanedText, 'en-US');
+        }
+
+        function speakNativeBrowserSpeech(text, lang) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = lang;
+                
+                if (lang.startsWith('km')) {
+                    const voices = window.speechSynthesis.getVoices();
+                    const khmerVoice = voices.find(v => v.lang.startsWith('km') || v.lang.includes('KH'));
+                    if (khmerVoice) {
+                        utterance.voice = khmerVoice;
+                    }
+                }
+                utterance.rate = 0.85;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("កម្មវិធីរុករករបស់អ្នកមិនគាំទ្រមុខងារនិយាយសំឡេងទេ!");
+            }
+        }
+
+        // ==================== ប្រព័ន្ធរក្សាទុកលំហាត់ (LOCAL STORAGE SYSTEM) ====================
+        function saveNumber() {
+            const titleInput = document.getElementById("saveTitle");
+            let title = titleInput.value.trim();
+            if (title === "") title = "ចំនួនគ្មានចំណងជើង";
+
+            const numInput = document.getElementById("numberInput").value;
+            const cleanNum = numInput.replace(/\D/g, '');
+
+            if (cleanNum === "") {
+                alert("សូមបញ្ចូលចំនួនលេខជាមុនសិន ទើបអាចរក្សាទុកបាន!");
+                return;
+            }
+
+            let item = {
+                id: Date.now(),
+                title: title,
+                num: cleanNum
+            };
+
+            savedNumbers.unshift(item);
+            localStorage.setItem("teacherMichSavedNumbers", JSON.stringify(savedNumbers));
+            titleInput.value = "";
+            renderSavedList();
+        }
+
+        function renderSavedList() {
+            const container = document.getElementById("savedList");
+            if (savedNumbers.length === 0) {
+                container.innerHTML = `
+                <div class="text-center py-8 text-slate-400 text-sm">
+                    មិនទាន់មានចំនួនរក្សាទុកឡើយ
+                </div>`;
+                return;
+            }
+
+            container.innerHTML = "";
+            savedNumbers.forEach(item => {
+                let div = document.createElement("div");
+                div.className = "p-3 border border-slate-200 bg-slate-50 hover:bg-slate-100 rounded-xl transition flex flex-col gap-1.5 shadow-sm";
+                
+                // បំបែកចន្លោះ (Space) រាល់ ៣ខ្ទង់ សម្រាប់បង្ហាញ
+                let formatted = item.num.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+
+                // កែសម្រួល៖ ប្រើប្រាស់លេខសម្គាល់ ID សម្រាប់ដំណើរការប៊ូតុង ដើម្បីកុំឱ្យមានបញ្ហា Error
+                div.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-slate-800 text-xs truncate max-w-[130px]">${item.title}</span>
+                    </div>
+                    <div class="font-mono text-center font-bold text-blue-800 text-base tracking-wider bg-white p-1.5 rounded border border-slate-100">
+                        ${formatted}
+                    </div>
+                    <div class="flex items-center justify-end gap-1.5 mt-1">
+                        <button onclick="loadSavedNumberById(${item.id})" class="px-2.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-[11px] rounded transition flex items-center gap-1">
+                            📥 បើកអាន
+                        </button>
+                        <button onclick="deleteNumber(${item.id})" class="px-2.5 py-1.5 bg-red-100 hover:bg-red-200 text-red-600 font-bold text-[11px] rounded transition">
+                            លុប
+                        </button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // កែសម្រួល៖ ទាញយកមកអានតាមរយៈ ID ធានាដំណើរការបានត្រឹមត្រូវ ១០០%
+        function loadSavedNumberById(id) {
+            const found = savedNumbers.find(item => item.id === id);
+            if (found) {
+                document.getElementById("numberInput").value = found.num;
+                processNumber();
+            }
+        }
+
+        function deleteNumber(id) {
+            savedNumbers = savedNumbers.filter(item => item.id !== id);
+            localStorage.setItem("teacherMichSavedNumbers", JSON.stringify(savedNumbers));
+            renderSavedList();
+        }
+
+        function clearAllSaved() {
+            if (confirm("តើលោកគ្រូពិតជាចង់លុបបញ្ជីលំហាត់រក្សាទុកទាំងអស់មែនទេ?")) {
+                savedNumbers = [];
+                localStorage.removeItem("teacherMichSavedNumbers");
+                renderSavedList();
+            }
+        }
+    </script>
+</body>
+</html>
